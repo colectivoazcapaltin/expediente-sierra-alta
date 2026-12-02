@@ -1,238 +1,346 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colectivo Azcapaltin | Expediente Sierra Alta & Proyecto YOLITLI</title>
-    <!-- Tailwind CSS CDN -->
+    <title>GACETA AZCAPALTIN | Expediente Sierra Alta & Proyecto YOLITLI</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Tipografías Editoriales y Técnicas -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                        display: ['Playfair Display', 'Georgia', 'serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        yolitli: '#1E3A2B',
-                        azcapaltin: '#000000',
-                        dorado: '#D4AF37',
+                        papel: '#F7F5F0',
+                        tinta: '#141413',
+                        yolitli: '#1B3B2B',
+                        dorado: '#9E7B2F',
+                        borde: '#D6D1C4'
                     }
                 }
             }
         }
     </script>
     <style>
-        @keyframes marquee {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
+        /* Optimización de nitidez para capturas de pantalla */
+        body {
+            background-color: #F7F5F0;
+            color: #141413;
+            -webkit-font-smoothing: antialiased;
         }
-        .animate-marquee {
-            display: inline-block;
-            white-space: nowrap;
-            animation: marquee 25s linear infinite;
+        .double-rule-top {
+            border-top: 3px solid #141413;
+            position: relative;
         }
-        .marquee-container:hover .animate-marquee {
-            animation-play-state: paused;
+        .double-rule-top::after {
+            content: '';
+            display: block;
+            border-top: 1px solid #141413;
+            margin-top: 2px;
+        }
+        .double-rule-bottom {
+            border-bottom: 1px solid #141413;
+            padding-bottom: 2px;
+            box-shadow: 0 3px 0 #141413;
         }
     </style>
 </head>
-<body class="bg-black text-zinc-100 font-sans antialiased selection:bg-dorado selection:text-black">
+<body class="font-serif selection:bg-yolitli selection:text-papel">
 
-    <!-- BARRA DE NOTICIAS / TICKER EN TIEMPO REAL -->
-    <div class="bg-yolitli border-b border-emerald-900 text-xs py-2 px-4 overflow-hidden marquee-container flex items-center">
-        <div class="bg-dorado text-black font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider mr-3 shrink-0 z-10 shadow">
-            Última Hora Cívica
+    <!-- CONTENEDOR PRINCIPAL TIPO PLANA DE PERIÓDICO -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-6">
+
+        <!-- CINTILLO SUPERIOR DE METADATOS (FECHA, EDICIÓN, CLAVE MATRIZ) -->
+        <div class="flex flex-wrap justify-between items-center text-[11px] font-mono uppercase tracking-wider text-zinc-700 border-b border-tinta pb-2 mb-4 gap-2">
+            <div><strong class="text-yolitli">● EDICIÓN DIGITAL ABIERTA</strong> | SIERRA ALTA DE HIDALGO</div>
+            <div id="fecha-editorial" class="font-bold text-tinta">CARGANDO FECHA...</div>
+            <div>CLAVE: <span class="bg-tinta text-papel px-1.5 py-0.5">AZC-YOL-V2</span></div>
         </div>
-        <div class="whitespace-nowrap overflow-hidden w-full">
-            <span class="animate-marquee font-mono text-emerald-200">
-                ⚡ [EXPEDIENTE CDHEH VT.H-0158-26]: Seguimiento activo de medidas cautelares y unificación en la Sierra Alta de Hidalgo &nbsp;&bull;&nbsp; 
-                📋 [FOLIO PNT 130224600003826]: Veeduría de obra pública y recursos municipales en Tepehuacán de Guerrero &nbsp;&bull;&nbsp; 
-                🌱 [PROYECTO YOLITLI]: Defensa y ordenamiento ambiental del Bosque Mesófilo de Montaña
-            </span>
+
+        <!-- CABECERA / MASTHEAD DEL DIARIO -->
+        <header class="text-center py-4 double-rule-bottom mb-6">
+            <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-yolitli font-bold mb-1">
+                Órgano de Fiscalización Cívica, Transparencia y Memoria Biocultural
+            </p>
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-black tracking-tight uppercase text-tinta leading-none">
+                EL EXPEDIENTE SIERRA ALTA
+            </h1>
+            <div class="flex flex-wrap justify-center items-center gap-4 mt-3 text-xs font-mono text-zinc-700">
+                <span>COLECTIVO AZCAPALTIN</span>
+                <span>&bull;</span>
+                <span>PROYECTO YOLITLI</span>
+                <span>&bull;</span>
+                <span>LUGAR DE HORMIGAS (EST. 2017)</span>
+            </div>
+        </header>
+
+        <!-- BARRA DE ÚLTIMA HORA (ESTÁTICA PARA CAPTURAS LIMPIAS) -->
+        <div class="bg-yolitli text-papel px-4 py-2.5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border border-tinta">
+            <div class="flex items-center gap-2">
+                <span class="bg-dorado text-white font-mono text-[10px] font-bold px-2 py-0.5 uppercase tracking-wider shrink-0">
+                    Boletín Activo
+                </span>
+                <p class="font-mono text-xs leading-snug">
+                    Seguimiento a Expediente CDHEH VT.H-0158-26 y veeduría de obra pública en Tepehuacán de Guerrero (PNT).
+                </p>
+            </div>
+            <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta" target="_blank" rel="noopener noreferrer"
+               class="font-mono text-[10px] underline hover:text-amber-300 shrink-0 uppercase">
+                Ver Acervo GitHub &rarr;
+            </a>
         </div>
+
+        <!-- CUERPO DE PRIMERA PLANA (GRID ASIMÉTRICO DE 12 COLUMNAS) -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b-2 border-tinta">
+
+            <!-- COLUMNA IZQUIERDA (8 COLUMNAS): NOTA PRINCIPAL + DESPACHOS DE REDES -->
+            <div class="lg:col-span-8 lg:border-r border-borde lg:pr-6 flex flex-col justify-between">
+                
+                <!-- NOTA DE PORTADA -->
+                <article class="pb-6 border-b border-borde">
+                    <div class="flex items-center gap-2 font-mono text-[11px] uppercase text-yolitli font-bold mb-2">
+                        <span>Informe Especial</span>
+                        <span>|</span>
+                        <span>Ordenamiento Ambiental y Gobernanza</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-tinta leading-tight mb-3">
+                        Veeduría ciudadana y defensa del Bosque Mesófilo de Montaña ante la opacidad municipal
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-800 leading-relaxed mb-4">
+                        Mediante auditorías documentales sustentadas en la Plataforma Nacional de Transparencia (PNT) y el marco del Acuerdo de Escazú, el Colectivo Azcapaltin consolida el archivo público de la Sierra Alta. La articulación entre <strong>Proyecto YOLITLI</strong> y la plataforma comunitaria <strong>Lugar de Hormigas</strong> garantiza trazabilidad jurídica sobre el ejercicio de recursos públicos y la protección de la UGA XIV.
+                    </p>
+                    <div class="flex flex-wrap gap-3 font-mono text-xs pt-2">
+                        <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta" target="_blank" rel="noopener noreferrer"
+                           class="bg-tinta text-papel hover:bg-yolitli px-4 py-2 transition flex items-center gap-2">
+                            <i class="fa-brands fa-github"></i> Repositorio Documental
+                        </a>
+                        <a href="https://discord.gg/EP7hhfhdd" target="_blank" rel="noopener noreferrer"
+                           class="border border-tinta text-tinta hover:bg-tinta hover:text-papel px-4 py-2 transition flex items-center gap-2">
+                            <i class="fa-brands fa-discord"></i> Mesa Abierta Discord
+                        </a>
+                    </div>
+                </article>
+
+                <!-- SECCIÓN DE DESPACHOS DE RED (REEMPLAZO NATIVO DE EMBEDS DE X Y FACEBOOK) -->
+                <section class="pt-6">
+                    <div class="flex items-center justify-between border-b border-tinta pb-2 mb-4">
+                        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-tinta">
+                            Despachos Oficiales & Bitácora Comunitaria
+                        </h3>
+                        <span class="font-mono text-[10px] text-zinc-600">Sincronización Directa</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Despacho X (@Azcapaltin) -->
+                        <div class="border border-tinta bg-white/60 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-borde pb-2 mb-2 font-mono text-[11px]">
+                                    <span class="font-bold text-tinta"><i class="fa-brands fa-x-twitter mr-1"></i> @Azcapaltin</span>
+                                    <span class="text-zinc-500">Hilo Institucional</span>
+                                </div>
+                                <p class="text-xs text-zinc-800 italic leading-relaxed mb-2">
+                                    "Tlayecancatzi: Ika nochi tlatepanitaliztli wan toyolo. Seguimiento puntual a los folios de transparencia sobre obra pública y preservación ecológica en la Sierra Alta."
+                                </p>
+                                <p class="font-mono text-[10px] text-yolitli">
+                                    Ref: Folio PNT 130224600003826
+                                </p>
+                            </div>
+                            <a href="https://x.com/Azcapaltin" target="_blank" rel="noopener noreferrer"
+                               class="mt-3 pt-2 border-t border-borde font-mono text-[11px] font-bold text-tinta hover:text-yolitli flex justify-between items-center">
+                                <span>Leer hilo completo en X</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </div>
+
+                        <!-- Despacho Facebook (Lugar de Hormigas) -->
+                        <div class="border border-tinta bg-white/60 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-borde pb-2 mb-2 font-mono text-[11px]">
+                                    <span class="font-bold text-tinta"><i class="fa-brands fa-facebook mr-1"></i> Lugar de Hormigas</span>
+                                    <span class="text-zinc-500">Crónica Territorial</span>
+                                </div>
+                                <p class="text-xs text-zinc-800 leading-relaxed mb-2">
+                                    Reporte ciudadano desde Otongo y comunidades de Tepehuacán de Guerrero: sistematización de denuncias vecinales sobre caminos rurales, agua potable y rendición de cuentas.
+                                </p>
+                                <p class="font-mono text-[10px] text-yolitli">
+                                    Archivo Comunitario Desde 2017
+                                </p>
+                            </div>
+                            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"
+                               class="mt-3 pt-2 border-t border-borde font-mono text-[11px] font-bold text-tinta hover:text-yolitli flex justify-between items-center">
+                                <span>Abrir boletín en Facebook</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- COLUMNA DERECHA (4 COLUMNAS): EFEMÉRIDES TÉCNICAS + RELOJ ELECTORAL + FONDO XMR -->
+            <aside class="lg:col-span-4 flex flex-col gap-6">
+
+                <!-- MÓDULO 1: EFEMÉRIDES TÉCNICAS DE LA RELATORÍA GENERAL -->
+                <div class="border-2 border-tinta bg-white/80 p-4">
+                    <div class="border-b border-tinta pb-2 mb-3 flex items-center justify-between">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-yolitli">
+                            <i class="fa-solid fa-book-bookmark mr-1"></i> Efeméride Técnica
+                        </span>
+                        <span id="efemeride-tag" class="font-mono text-[10px] bg-tinta text-papel px-1.5 py-0.5">
+                            RELATORÍA
+                        </span>
+                    </div>
+                    <h4 id="efemeride-titulo" class="font-display text-lg font-bold text-tinta leading-snug mb-2">
+                        Cargando registro histórico...
+                    </h4>
+                    <p id="efemeride-texto" class="text-xs text-zinc-800 leading-relaxed mb-3">
+                        Consultando base de datos de la Relatoría General del Colectivo Azcapaltin...
+                    </p>
+                    <div class="font-mono text-[10px] text-zinc-600 border-t border-borde pt-2">
+                        Fuente: Archivo de Relatoría General &bull; Matriz YOLITLI
+                    </div>
+                </div>
+
+                <!-- MÓDULO 2: RELOJ DE FISCALIZACIÓN ELECTORAL -->
+                <div class="border border-tinta p-4 bg-papel">
+                    <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider text-tinta border-b border-borde pb-2 mb-3">
+                        ⏳ Horizonte Electoral Municipal (2027)
+                    </h3>
+                    <div class="grid grid-cols-4 gap-1.5 text-center font-mono">
+                        <div class="border border-tinta bg-white py-2">
+                            <span id="days" class="text-lg font-bold text-tinta block">00</span>
+                            <span class="text-[9px] uppercase text-zinc-600">Días</span>
+                        </div>
+                        <div class="border border-tinta bg-white py-2">
+                            <span id="hours" class="text-lg font-bold text-tinta block">00</span>
+                            <span class="text-[9px] uppercase text-zinc-600">Hrs</span>
+                        </div>
+                        <div class="border border-tinta bg-white py-2">
+                            <span id="minutes" class="text-lg font-bold text-tinta block">00</span>
+                            <span class="text-[9px] uppercase text-zinc-600">Min</span>
+                        </div>
+                        <div class="border border-tinta bg-white py-2">
+                            <span id="seconds" class="text-lg font-bold text-yolitli block">00</span>
+                            <span class="text-[9px] uppercase text-zinc-600">Seg</span>
+                        </div>
+                    </div>
+                    <p class="font-mono text-[10px] text-zinc-600 mt-2 leading-tight">
+                        Cuenta regresiva para la renovación de ayuntamientos en Hidalgo.
+                    </p>
+                </div>
+
+                <!-- MÓDULO 3: SOSTENIMIENTO AUTÓNOMO (MONERO XMR) -->
+                <div class="border border-tinta p-4 bg-zinc-900 text-papel">
+                    <div class="flex items-center justify-between border-b border-zinc-700 pb-2 mb-2">
+                        <span class="font-mono text-[11px] font-bold uppercase text-amber-400">
+                            <i class="fa-brands fa-monero mr-1"></i> Fondo Autónomo (XMR)
+                        </span>
+                        <span class="font-mono text-[9px] uppercase border border-zinc-600 px-1.5 py-0.5 text-zinc-300">
+                            Criptografía Privada
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-zinc-300 leading-relaxed mb-3">
+                        Respaldo directo e independiente para auditorías ambientales y solicitudes de información pública.
+                    </p>
+                    <div id="xmr-address" class="bg-black p-2 border border-zinc-700 font-mono text-[9px] break-all text-zinc-300 mb-2">
+                        888t8T1234567890abcdefghijklmnopqrstuvwxyzMoneroAddressPlaceholder
+                    </div>
+                    <button onclick="copyXMR()" class="w-full bg-amber-500 hover:bg-amber-400 text-black font-mono font-bold py-1.5 text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copy-btn-text">Copiar Dirección XMR</span>
+                    </button>
+                </div>
+
+            </aside>
+        </main>
+
+        <!-- PIE DE PÁGINA EDITORIAL -->
+        <footer class="pt-4 flex flex-col sm:flex-row justify-between items-center text-[11px] font-mono text-zinc-700 gap-2">
+            <div>
+                © 2026 COLECTIVO AZCAPALTIN &bull; LICENCIA ABIERTA <strong>CC BY-NC-SA 4.0</strong> (INDAUTOR)
+            </div>
+            <div class="flex gap-4">
+                <a href="https://github.com/colectivoazcapaltin" target="_blank" rel="noopener noreferrer" class="hover:underline">GITHUB</a>
+                <a href="https://x.com/Azcapaltin" target="_blank" rel="noopener noreferrer" class="hover:underline">X (@AZCAPALTIN)</a>
+                <a href="https://discord.gg/EP7hhfhdd" target="_blank" rel="noopener noreferrer" class="hover:underline">DISCORD</a>
+            </div>
+        </footer>
+
     </div>
 
-    <!-- HEADER INSTITUCIONAL -->
-    <header class="border-b border-zinc-800 bg-zinc-950/90 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 bg-dorado text-yolitli font-extrabold flex items-center justify-center rounded-full text-lg tracking-tighter shadow-lg">
-                    AZ
-                </div>
-                <div>
-                    <h1 class="font-bold text-base md:text-lg leading-none uppercase tracking-wider text-white">Colectivo Azcapaltin</h1>
-                    <p class="text-xs text-dorado font-mono mt-1">Ecosistema YOLITLI & Lugar de Hormigas</p>
-                </div>
-            </div>
-            <nav class="hidden md:flex space-x-6 text-xs uppercase tracking-wider font-semibold text-zinc-400">
-                <a href="#redes" class="hover:text-white transition">Redes y Canales</a>
-                <a href="#elecciones" class="hover:text-dorado transition">Cuenta Regresiva</a>
-                <a href="#donaciones" class="hover:text-amber-400 transition">Donar (XMR)</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section class="relative px-6 py-16 max-w-5xl mx-auto text-center border-b border-zinc-900">
-        <span class="text-[10px] font-mono bg-emerald-950 text-emerald-400 border border-emerald-800/80 px-3 py-1 rounded-full uppercase tracking-widest">
-            Gobernanza Cívica & Conservación Territorial
-        </span>
-        <h2 class="text-3xl md:text-5xl font-extrabold mt-6 tracking-tight text-white leading-tight">
-            Expediente Sierra Alta & Proyecto YOLITLI
-        </h2>
-        <p class="text-zinc-400 max-w-2xl mx-auto mt-4 text-sm md:text-base leading-relaxed">
-            Mecanismo cívico de fiscalización, preservación del Bosque Mesófilo de Montaña y ordenamiento ambiental comunitario en Hidalgo[span_2](start_span)[span_2](end_span).
-        </p>
-
-        <!-- WIDGET DE CUENTA REGRESIVA ELECTORAL -->
-        <div id="elecciones" class="my-10 bg-zinc-900/80 border border-emerald-800/50 rounded-2xl p-6 max-w-xl mx-auto shadow-2xl">
-            <h3 class="text-xs font-mono uppercase tracking-widest text-dorado mb-3">⏳ Tiempo Restante para Elecciones Municipales</h3>
-            <div class="grid grid-cols-4 gap-2 text-center font-mono">
-                <div class="bg-black p-3 rounded-lg border border-zinc-800">
-                    <span id="days" class="text-xl md:text-2xl font-bold text-white">00</span>
-                    <span class="block text-[9px] text-zinc-400 uppercase">Días</span>
-                </div>
-                <div class="bg-black p-3 rounded-lg border border-zinc-800">
-                    <span id="hours" class="text-xl md:text-2xl font-bold text-white">00</span>
-                    <span class="block text-[9px] text-zinc-400 uppercase">Horas</span>
-                </div>
-                <div class="bg-black p-3 rounded-lg border border-zinc-800">
-                    <span id="minutes" class="text-xl md:text-2xl font-bold text-white">00</span>
-                    <span class="block text-[9px] text-zinc-400 uppercase">Min</span>
-                </div>
-                <div class="bg-black p-3 rounded-lg border border-zinc-800">
-                    <span id="seconds" class="text-xl md:text-2xl font-bold text-amber-400">00</span>
-                    <span class="block text-[9px] text-zinc-400 uppercase">Seg</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Botones de Acción Directa -->
-        <div class="flex flex-wrap justify-center gap-4 mt-6">
-            <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta" target="_blank" rel="noopener noreferrer"
-               class="flex items-center space-x-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-5 py-3 rounded-lg font-semibold text-xs tracking-wider uppercase transition text-white">
-                <i class="fa-brands fa-github text-lg"></i>
-                <span>Repositorio GitHub</span>
-            </a>
-            <a href="https://discord.gg/EP7hhfhdd" target="_blank" rel="noopener noreferrer"
-               class="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-500 px-5 py-3 rounded-lg font-semibold text-xs tracking-wider uppercase transition text-white shadow-lg shadow-indigo-600/20">
-                <i class="fa-brands fa-discord text-lg"></i>
-                <span>Comunidad Discord</span>
-            </a>
-        </div>
-    </section>
-
-    <!-- SECCIÓN DE WIDGETS Y CANALES -->
-    <section id="redes" class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-8">
-        
-        <!-- Tarjeta X / Twitter Feed -->
-        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-6 flex flex-col justify-between shadow-xl">
-            <div>
-                <div class="flex items-center justify-between pb-4 border-b border-zinc-800 mb-4">
-                    <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-300">Actualizaciones X (@Azcapaltin)</h3>
-                    <i class="fa-brands fa-x-twitter text-zinc-400 text-base"></i>
-                </div>
-                <p class="text-xs text-zinc-400 leading-relaxed mb-4">
-                    Seguimiento continuo de solicitudes PNT, dictámenes municipales y la agenda de desarrollo sostenible[span_3](start_span)[span_3](end_span).
-                </p>
-                <div class="bg-black rounded-lg p-3 border border-zinc-900 text-[11px] font-mono text-zinc-400 h-36 overflow-y-auto">
-                    <p class="text-emerald-400 mb-2">▶ Fijo oficial:</p>
-                    <p>"Tlayecancatzi: Ika nochi tlatepanitaliztli wan toyolo...[span_4](start_span)"[span_4](end_span)</p>
-                </div>
-            </div>
-            <a href="https://x.com/Azcapaltin" target="_blank" rel="noopener noreferrer" class="mt-6 inline-block text-center bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold py-2.5 rounded-lg transition text-zinc-200">
-                Visitar Perfil X[span_5](start_span)[span_5](end_span)
-            </a>
-        </div>
-
-        <!-- Tarjeta Facebook / Lugar de Hormigas -->
-        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-6 flex flex-col justify-between shadow-xl">
-            <div>
-                <div class="flex items-center justify-between pb-4 border-b border-zinc-800 mb-4">
-                    <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-300">Plataforma Lugar de Hormigas</h3>
-                    <i class="fa-brands fa-facebook text-blue-500 text-base"></i>
-                </div>
-                <p class="text-xs text-zinc-400 leading-relaxed mb-4">
-                    Comunidad de veeduría social originada en Otongo, Tepehuacán de Guerrero, Hidalgo[span_6](start_span)[span_6](end_span).
-                </p>
-                <div class="bg-black rounded-lg p-3 border border-zinc-900 text-[11px] font-mono text-zinc-400 h-36 flex items-center justify-center text-center">
-                    <span>Espacio de recopilación de datos y comentarios de la comunidad de la Sierra Alta[span_7](start_span)[span_7](end_span).</span>
-                </div>
-            </div>
-            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="mt-6 inline-block text-center bg-blue-950/40 hover:bg-blue-900/40 border border-blue-800/60 text-blue-300 text-xs font-semibold py-2.5 rounded-lg transition">
-                Consultar en Facebook
-            </a>
-        </div>
-
-        <!-- Módulo de Donación Monero (XMR) -->
-        <div id="donaciones" class="bg-gradient-to-b from-zinc-900 to-zinc-950 border border-amber-900/50 rounded-xl p-6 flex flex-col justify-between shadow-xl">
-            <div>
-                <div class="flex items-center justify-between pb-4 border-b border-zinc-800 mb-4">
-                    <h3 class="font-bold text-xs uppercase tracking-wider text-dorado">Fondo Autónomo Monero (XMR)</h3>
-                    <i class="fa-brands fa-monero text-amber-500 text-lg"></i>
-                </div>
-                <p class="text-xs text-zinc-400 leading-relaxed mb-4">
-                    Aportaciones incorruptibles y autónomas para respaldar investigaciones cívicas e inspección ambiental independiente.
-                </p>
-                <div id="xmr-address" class="bg-black p-3 rounded border border-zinc-800 font-mono text-[10px] break-all text-zinc-400">
-                    888t8T1234567890abcdefghijklmnopqrstuvwxyzMoneroAddressPlaceholder
-                </div>
-            </div>
-            <button onclick="copyXMR()" class="mt-4 w-full bg-amber-500/10 hover:bg-amber-500/20 text-dorado border border-amber-500/30 font-semibold py-2.5 rounded-lg text-xs transition flex items-center justify-center space-x-2">
-                <i class="fa-regular fa-copy"></i>
-                <span id="copy-btn-text">Copiar Dirección XMR</span>
-            </button>
-        </div>
-
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="border-t border-zinc-900 bg-zinc-950 text-xs text-zinc-500 py-8">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p>© 2026 Colectivo Azcapaltin. Derechos e Identidad Reservados bajo licencia CC BY-NC-SA 4.0[span_8](start_span)[span_8](end_span).</p>
-            <div class="flex space-x-6 text-zinc-400">
-                <a href="https://github.com/colectivoazcapaltin" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub[span_9](start_span)[span_9](end_span)</a>
-                <a href="https://x.com/Azcapaltin" target="_blank" rel="noopener noreferrer" class="hover:text-white">X / Twitter[span_10](start_span)[span_10](end_span)</a>
-                <a href="https://discord.gg/EP7hhfhdd" target="_blank" rel="noopener noreferrer" class="hover:text-white">Discord[span_11](start_span)[span_11](end_span)</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- SCRIPT DE INTERACCIÓN, COPIA XMR Y CUENTA REGRESIVA -->
+    <!-- SCRIPTS DE FUNCIONALIDAD EDITORIAL -->
     <script>
+        // 1. FECHA AUTOMÁTICA EN CABECERA
+        const opcionesFecha = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const hoy = new Date();
+        document.getElementById('fecha-editorial').innerText = hoy.toLocaleDateString('es-MX', opcionesFecha).toUpperCase();
+
+        // 2. BASE DE DATOS DE EFEMÉRIDES TÉCNICAS (RELATORÍA GENERAL)
+        // Formato clave: "MM-DD" (Mes-Día). Puedes agregar todas las fechas históricas del colectivo aquí.
+        const efemeridesRelatoria = {
+            "12-02": {
+                tag: "02 DIC • NORMATIVA",
+                titulo: "Consolidación del Acervo Digital Abierto (v2.0)",
+                texto: "Estandarización de protocolos de anonimización (Hard Guardrails) y estructuración pública del repositorio Expediente Sierra Alta para consulta ciudadana libre."
+            },
+            "03-15": {
+                tag: "15 MAR • COMUNIDAD",
+                titulo: "Fundación de la Plataforma Lugar de Hormigas (2017)",
+                texto: "Inicio de labores de periodismo comunitario, atención ciudadana y registro territorial desde Otongo, Tepehuacán de Guerrero, Hidalgo."
+            },
+            "04-22": {
+                tag: "22 ABR • AMBIENTAL",
+                titulo: "Marco de Protección del Bosque Mesófilo y Acuerdo de Escazú",
+                texto: "Adopción de estándares internacionales de acceso a la información ambiental y participación pública en la defensa de la UGA XIV."
+            },
+            "default": {
+                tag: "RELATORÍA GENERAL",
+                titulo: "Trazabilidad Documental y Soberanía Cívica en la Sierra Alta",
+                texto: "El Colectivo Azcapaltin mantiene activo el monitoreo permanente mediante la Plataforma Nacional de Transparencia (PNT) y el seguimiento de medidas cautelares ante organismos de derechos humanos."
+            }
+        };
+
+        function cargarEfemeride() {
+            const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+            const dia = String(hoy.getDate()).padStart(2, '0');
+            const claveHoy = `${mes}-${dia}`;
+            
+            const registro = efemeridesRelatoria[claveHoy] || efemeridesRelatoria["default"];
+            document.getElementById('efemeride-tag').innerText = registro.tag;
+            document.getElementById('efemeride-titulo').innerText = registro.titulo;
+            document.getElementById('efemeride-texto').innerText = registro.texto;
+        }
+        cargarEfemeride();
+
+        // 3. COPIAR DIRECCIÓN MONERO (XMR)
         function copyXMR() {
-            const address = document.getElementById('xmr-address').innerText;
+            const address = document.getElementById('xmr-address').innerText.trim();
             navigator.clipboard.writeText(address);
             const btnText = document.getElementById('copy-btn-text');
-            btnText.innerText = '¡Dirección Copiada!';
+            btnText.innerText = '¡DIRECCIÓN COPIADA!';
             setTimeout(() => {
                 btnText.innerText = 'Copiar Dirección XMR';
             }, 2000);
         }
 
-        // Script de Cuenta Regresiva (Ajustable a fecha objetivo electoral)
+        // 4. CUENTA REGRESIVA ELECTORAL
         const targetDate = new Date("June 6, 2027 00:00:00").getTime();
-        
         function updateCountdown() {
             const now = new Date().getTime();
             const difference = targetDate - now;
-
             if (difference > 0) {
-                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-                document.getElementById('days').innerText = String(days).padStart(2, '0');
-                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
-                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
-                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+                document.getElementById('days').innerText = String(Math.floor(difference / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById('hours').innerText = String(Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(Math.floor((difference % (1000 * 60)) / 1000)).padStart(2, '0');
             }
         }
         setInterval(updateCountdown, 1000);
