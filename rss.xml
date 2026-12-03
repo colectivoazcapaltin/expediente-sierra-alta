@@ -5,9 +5,24 @@
     <link>https://colectivoazcapaltin.github.io/expediente-sierra-alta/</link>
     <description>Crónica cívica, seguimiento documental y relatorías públicas de la Sierra Alta de Hidalgo.</description>
     <language>es-mx</language>
-    <lastBuildDate>Wed, 02 Dec 2026 20:30:00 -0600</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 21:21:00 -0600</lastBuildDate>
     <atom:link href="https://colectivoazcapaltin.github.io/expediente-sierra-alta/rss.xml" rel="self" type="application/rss+xml" />
 
-    <!-- Aquí iremos agregando cada <item> de nota periodística -->
+    <item>
+      <title>Entrega 01: El candado de cinco años sobre obra pública y la parálisis de comisiones en Tepehuacán de Guerrero</title>
+      <link>https://colectivoazcapaltin.github.io/expediente-sierra-alta/notas/2026-12-02-nota-01.html</link>
+      <guid isPermaLink="true">https://colectivoazcapaltin.github.io/expediente-sierra-alta/notas/2026-12-02-nota-01.html</guid>
+      <pubDate>Wed, 02 Dec 2026 20:50:00 -0600</pubDate>
+      <description>Auditorías documentales vía PNT (Folios 130224600003026 y 130224600003126) revelan la inexistencia de actas en comisiones clave del Cabildo y el acuerdo municipal (Oficio AMTG/UTM/2026/005) que reservó por cinco años obras en Tenango y Chilijapa.</description>
+    </item>
+
+    <item>
+      <title>Entrega 02: De Huejutla a la CNDH: impugnan consulta indígena y radican queja bajo reserva de identidad</title>
+      <link>https://colectivoazcapaltin.github.io/expediente-sierra-alta/notas/2026-12-02-nota-02.html</link>
+      <guid isPermaLink="true">https://colectivoazcapaltin.github.io/expediente-sierra-alta/notas/2026-12-02-nota-02.html</guid>
+      <pubDate>Wed, 02 Dec 2026 21:05:00 -0600</pubDate>
+      <description>Seguimiento a la asamblea regional de consulta previa en Huejutla (27/09/2026), la denuncia urgente del 28 de septiembre y el Oficio V4/058032 dentro del Expediente CNDH/4/2026/2820/R.</description>
+    </item>
+
   </channel>
 </rss>
