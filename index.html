@@ -3,12 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
     <title>GACETA AZCAPALTIN | Expediente Sierra Alta & Proyecto YOLITLI</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Tipografías Editoriales y Técnicas -->
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -31,21 +29,10 @@
         }
     </script>
     <style>
-        /* Optimización de nitidez para capturas de pantalla */
         body {
             background-color: #F7F5F0;
             color: #141413;
             -webkit-font-smoothing: antialiased;
-        }
-        .double-rule-top {
-            border-top: 3px solid #141413;
-            position: relative;
-        }
-        .double-rule-top::after {
-            content: '';
-            display: block;
-            border-top: 1px solid #141413;
-            margin-top: 2px;
         }
         .double-rule-bottom {
             border-bottom: 1px solid #141413;
@@ -56,17 +43,19 @@
 </head>
 <body class="font-serif selection:bg-yolitli selection:text-papel">
 
-    <!-- CONTENEDOR PRINCIPAL TIPO PLANA DE PERIÓDICO -->
     <div class="max-w-6xl mx-auto px-4 sm:px-8 py-6">
 
-        <!-- CINTILLO SUPERIOR DE METADATOS (FECHA, EDICIÓN, CLAVE MATRIZ) -->
+        <!-- CINTILLO SUPERIOR -->
         <div class="flex flex-wrap justify-between items-center text-[11px] font-mono uppercase tracking-wider text-zinc-700 border-b border-tinta pb-2 mb-4 gap-2">
             <div><strong class="text-yolitli">● EDICIÓN DIGITAL ABIERTA</strong> | SIERRA ALTA DE HIDALGO</div>
             <div id="fecha-editorial" class="font-bold text-tinta">CARGANDO FECHA...</div>
-            <div>CLAVE: <span class="bg-tinta text-papel px-1.5 py-0.5">AZC-YOL-V2</span></div>
+            <div class="flex items-center gap-3">
+                <a href="rss.xml" class="text-yolitli font-bold hover:underline"><i class="fa-solid fa-rss"></i> RSS</a>
+                <span>CLAVE: <strong class="bg-tinta text-papel px-1.5 py-0.5">AZC-YOL-V2</strong></span>
+            </div>
         </div>
 
-        <!-- CABECERA / MASTHEAD DEL DIARIO -->
+        <!-- CABECERA DEL DIARIO -->
         <header class="text-center py-4 double-rule-bottom mb-6">
             <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-yolitli font-bold mb-1">
                 Órgano de Fiscalización Cívica, Transparencia y Memoria Biocultural
@@ -83,14 +72,14 @@
             </div>
         </header>
 
-        <!-- BARRA DE ÚLTIMA HORA (ESTÁTICA PARA CAPTURAS LIMPIAS) -->
+        <!-- BOLETÍN ACTIVO -->
         <div class="bg-yolitli text-papel px-4 py-2.5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border border-tinta">
             <div class="flex items-center gap-2">
                 <span class="bg-dorado text-white font-mono text-[10px] font-bold px-2 py-0.5 uppercase tracking-wider shrink-0">
                     Boletín Activo
                 </span>
                 <p class="font-mono text-xs leading-snug">
-                    Seguimiento a Expediente CDHEH VT.H-0158-26 y veeduría de obra pública en Tepehuacán de Guerrero (PNT).
+                    Serie cronológica de relatorías y folios verificados sobre transparencia, derechos humanos y territorio.
                 </p>
             </div>
             <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta" target="_blank" rel="noopener noreferrer"
@@ -99,12 +88,12 @@
             </a>
         </div>
 
-        <!-- CUERPO DE PRIMERA PLANA (GRID ASIMÉTRICO DE 12 COLUMNAS) -->
+        <!-- CUERPO PRINCIPAL DE PORTADA -->
         <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b-2 border-tinta">
 
-            <!-- COLUMNA IZQUIERDA (8 COLUMNAS): NOTA PRINCIPAL + DESPACHOS DE REDES -->
-            <div class="lg:col-span-8 lg:border-r border-borde lg:pr-6 flex flex-col justify-between">
-                
+            <!-- COLUMNA IZQUIERDA (8 COLUMNAS): NOTA DE PORTADA + VISOR DE NOTAS + DESPACHOS -->
+            <div class="lg:col-span-8 lg:border-r border-borde lg:pr-6 flex flex-col gap-6">
+
                 <!-- NOTA DE PORTADA -->
                 <article class="pb-6 border-b border-borde">
                     <div class="flex items-center gap-2 font-mono text-[11px] uppercase text-yolitli font-bold mb-2">
@@ -130,8 +119,45 @@
                     </div>
                 </article>
 
-                <!-- SECCIÓN DE DESPACHOS DE RED (REEMPLAZO NATIVO DE EMBEDS DE X Y FACEBOOK) -->
-                <section class="pt-6">
+                <!-- VISOR INTERACTIVO DE NOTAS CRONOLÓGICAS (ANTERIOR / SIGUIENTE) -->
+                <section id="archivo-notas" class="border-2 border-tinta bg-white/70 p-4">
+                    <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-yolitli">
+                            <i class="fa-solid fa-newspaper mr-1"></i> Crónicas del Expediente (Navegación Cronológica)
+                        </span>
+                        <span id="nota-contador" class="font-mono text-[10px] bg-tinta text-papel px-2 py-0.5">
+                            NOTA 1 / 1
+                        </span>
+                    </div>
+
+                    <div id="nota-cuerpo" class="mb-4">
+                        <div id="nota-meta" class="font-mono text-[10px] uppercase text-zinc-600 mb-1"></div>
+                        <h3 id="nota-titulo" class="font-display text-xl sm:text-2xl font-bold text-tinta leading-snug mb-2"></h3>
+                        <p id="nota-resumen" class="text-xs sm:text-sm text-zinc-800 leading-relaxed mb-3"></p>
+                        <div id="nota-claves" class="font-mono text-[10px] text-yolitli bg-papel border border-borde p-2"></div>
+                    </div>
+
+                    <!-- CONTROLES ANTERIOR / SIGUIENTE Y LECTURA COMPLETA -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-borde font-mono text-xs">
+                        <div class="flex items-center gap-2">
+                            <button id="btn-prev-nota" onclick="cambiarNota(-1)"
+                                    class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-3 py-1.5 transition disabled:opacity-40">
+                                &larr; Anterior
+                            </button>
+                            <button id="btn-next-nota" onclick="cambiarNota(1)"
+                                    class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-3 py-1.5 transition disabled:opacity-40">
+                                Siguiente &rarr;
+                            </button>
+                        </div>
+                        <a id="nota-enlace-completo" href="notas/2026-12-02-nota-01.html"
+                           class="bg-yolitli text-papel hover:bg-tinta px-3 py-1.5 font-bold transition">
+                            Leer nota completa &rarr;
+                        </a>
+                    </div>
+                </section>
+
+                <!-- DESPACHOS DE RED -->
+                <section class="pt-2">
                     <div class="flex items-center justify-between border-b border-tinta pb-2 mb-4">
                         <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-tinta">
                             Despachos Oficiales & Bitácora Comunitaria
@@ -140,7 +166,6 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- Despacho X (@Azcapaltin) -->
                         <div class="border border-tinta bg-white/60 p-4 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center justify-between border-b border-borde pb-2 mb-2 font-mono text-[11px]">
@@ -150,9 +175,7 @@
                                 <p class="text-xs text-zinc-800 italic leading-relaxed mb-2">
                                     "Tlayecancatzi: Ika nochi tlatepanitaliztli wan toyolo. Seguimiento puntual a los folios de transparencia sobre obra pública y preservación ecológica en la Sierra Alta."
                                 </p>
-                                <p class="font-mono text-[10px] text-yolitli">
-                                    Ref: Folio PNT 130224600003826
-                                </p>
+                                <p class="font-mono text-[10px] text-yolitli">Ref: Folio PNT 130224600003826</p>
                             </div>
                             <a href="https://x.com/Azcapaltin" target="_blank" rel="noopener noreferrer"
                                class="mt-3 pt-2 border-t border-borde font-mono text-[11px] font-bold text-tinta hover:text-yolitli flex justify-between items-center">
@@ -161,7 +184,6 @@
                             </a>
                         </div>
 
-                        <!-- Despacho Facebook (Lugar de Hormigas) -->
                         <div class="border border-tinta bg-white/60 p-4 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center justify-between border-b border-borde pb-2 mb-2 font-mono text-[11px]">
@@ -171,9 +193,7 @@
                                 <p class="text-xs text-zinc-800 leading-relaxed mb-2">
                                     Reporte ciudadano desde Otongo y comunidades de Tepehuacán de Guerrero: sistematización de denuncias vecinales sobre caminos rurales, agua potable y rendición de cuentas.
                                 </p>
-                                <p class="font-mono text-[10px] text-yolitli">
-                                    Archivo Comunitario Desde 2017
-                                </p>
+                                <p class="font-mono text-[10px] text-yolitli">Archivo Comunitario Desde 2017</p>
                             </div>
                             <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"
                                class="mt-3 pt-2 border-t border-borde font-mono text-[11px] font-bold text-tinta hover:text-yolitli flex justify-between items-center">
@@ -185,10 +205,10 @@
                 </section>
             </div>
 
-            <!-- COLUMNA DERECHA (4 COLUMNAS): EFEMÉRIDES TÉCNICAS + RELOJ ELECTORAL + FONDO XMR -->
+            <!-- COLUMNA DERECHA (4 COLUMNAS): EFEMÉRIDES + RELOJ + FONDO XMR -->
             <aside class="lg:col-span-4 flex flex-col gap-6">
 
-                <!-- MÓDULO 1: EFEMÉRIDES TÉCNICAS DE LA RELATORÍA GENERAL -->
+                <!-- EFEMÉRIDES TÉCNICAS -->
                 <div class="border-2 border-tinta bg-white/80 p-4">
                     <div class="border-b border-tinta pb-2 mb-3 flex items-center justify-between">
                         <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-yolitli">
@@ -209,7 +229,7 @@
                     </div>
                 </div>
 
-                <!-- MÓDULO 2: RELOJ DE FISCALIZACIÓN ELECTORAL -->
+                <!-- RELOJ ELECTORAL -->
                 <div class="border border-tinta p-4 bg-papel">
                     <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider text-tinta border-b border-borde pb-2 mb-3">
                         ⏳ Horizonte Electoral Municipal (2027)
@@ -237,7 +257,7 @@
                     </p>
                 </div>
 
-                <!-- MÓDULO 3: SOSTENIMIENTO AUTÓNOMO (MONERO XMR) -->
+                <!-- FONDO AUTÓNOMO XMR -->
                 <div class="border border-tinta p-4 bg-zinc-900 text-papel">
                     <div class="flex items-center justify-between border-b border-zinc-700 pb-2 mb-2">
                         <span class="font-mono text-[11px] font-bold uppercase text-amber-400">
@@ -262,12 +282,13 @@
             </aside>
         </main>
 
-        <!-- PIE DE PÁGINA EDITORIAL -->
+        <!-- PIE DE PÁGINA -->
         <footer class="pt-4 flex flex-col sm:flex-row justify-between items-center text-[11px] font-mono text-zinc-700 gap-2">
             <div>
                 © 2026 COLECTIVO AZCAPALTIN &bull; LICENCIA ABIERTA <strong>CC BY-NC-SA 4.0</strong> (INDAUTOR)
             </div>
             <div class="flex gap-4">
+                <a href="rss.xml" class="hover:underline">RSS FEED</a>
                 <a href="https://github.com/colectivoazcapaltin" target="_blank" rel="noopener noreferrer" class="hover:underline">GITHUB</a>
                 <a href="https://x.com/Azcapaltin" target="_blank" rel="noopener noreferrer" class="hover:underline">X (@AZCAPALTIN)</a>
                 <a href="https://discord.gg/EP7hhfhdd" target="_blank" rel="noopener noreferrer" class="hover:underline">DISCORD</a>
@@ -276,15 +297,48 @@
 
     </div>
 
-    <!-- SCRIPTS DE FUNCIONALIDAD EDITORIAL -->
     <script>
-        // 1. FECHA AUTOMÁTICA EN CABECERA
+        // 1. FECHA AUTOMÁTICA
         const opcionesFecha = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
         const hoy = new Date();
         document.getElementById('fecha-editorial').innerText = hoy.toLocaleDateString('es-MX', opcionesFecha).toUpperCase();
 
-        // 2. BASE DE DATOS DE EFEMÉRIDES TÉCNICAS (RELATORÍA GENERAL)
-        // Formato clave: "MM-DD" (Mes-Día). Puedes agregar todas las fechas históricas del colectivo aquí.
+        // 2. CATÁLOGO DE NOTAS CRONOLÓGICAS (AGREGA NUEVAS NOTAS AQUÍ CONFORME AVANCE LA SERIE)
+        const notasEdicion = [
+            {
+                meta: "ENTREGA 01 • JULIO – SEPTIEMBRE 2026",
+                titulo: "El candado de cinco años sobre obra pública y la parálisis de comisiones en Tepehuacán de Guerrero",
+                resumen: "Auditorías documentales tramitadas vía PNT revelaron la inexistencia de actas en comisiones clave del Cabildo y el acuerdo de reserva quinquenal sobre obras en Tenango y Chilijapa.",
+                claves: "Folios: PNT 130224600003026 y 130224600003126 • Oficio AMTG/UTM/2026/005 • RRAI 659/2026",
+                url: "notas/2026-12-02-nota-01.html"
+            }
+        ];
+
+        let indiceNotaActual = 0;
+
+        function renderizarNota() {
+            const nota = notasEdicion[indiceNotaActual];
+            document.getElementById('nota-contador').innerText = `NOTA ${indiceNotaActual + 1} / ${notasEdicion.length}`;
+            document.getElementById('nota-meta').innerText = nota.meta;
+            document.getElementById('nota-titulo').innerText = nota.titulo;
+            document.getElementById('nota-resumen').innerText = nota.resumen;
+            document.getElementById('nota-claves').innerText = `Claves: ${nota.claves}`;
+            document.getElementById('nota-enlace-completo').href = nota.url;
+
+            document.getElementById('btn-prev-nota').disabled = (indiceNotaActual === 0);
+            document.getElementById('btn-next-nota').disabled = (indiceNotaActual === notasEdicion.length - 1);
+        }
+
+        function cambiarNota(paso) {
+            const nuevoIndice = indiceNotaActual + paso;
+            if (nuevoIndice >= 0 && nuevoIndice < notasEdicion.length) {
+                indiceNotaActual = nuevoIndice;
+                renderizarNota();
+            }
+        }
+        renderizarNota();
+
+        // 3. EFEMÉRIDES TÉCNICAS (RELATORÍA GENERAL)
         const efemeridesRelatoria = {
             "12-02": {
                 tag: "02 DIC • NORMATIVA",
@@ -311,16 +365,14 @@
         function cargarEfemeride() {
             const mes = String(hoy.getMonth() + 1).padStart(2, '0');
             const dia = String(hoy.getDate()).padStart(2, '0');
-            const claveHoy = `${mes}-${dia}`;
-            
-            const registro = efemeridesRelatoria[claveHoy] || efemeridesRelatoria["default"];
+            const registro = efemeridesRelatoria[`${mes}-${dia}`] || efemeridesRelatoria["default"];
             document.getElementById('efemeride-tag').innerText = registro.tag;
             document.getElementById('efemeride-titulo').innerText = registro.titulo;
             document.getElementById('efemeride-texto').innerText = registro.texto;
         }
         cargarEfemeride();
 
-        // 3. COPIAR DIRECCIÓN MONERO (XMR)
+        // 4. COPIAR DIRECCIÓN MONERO (XMR)
         function copyXMR() {
             const address = document.getElementById('xmr-address').innerText.trim();
             navigator.clipboard.writeText(address);
@@ -331,7 +383,7 @@
             }, 2000);
         }
 
-        // 4. CUENTA REGRESIVA ELECTORAL
+        // 5. CUENTA REGRESIVA ELECTORAL
         const targetDate = new Date("June 6, 2027 00:00:00").getTime();
         function updateCountdown() {
             const now = new Date().getTime();
