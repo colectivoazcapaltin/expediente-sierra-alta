@@ -1,0 +1,35 @@
+name: Actualizar Indice, RSS y Sitemap desde notas/
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'notas/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Regenerar notas en index.html, rss.xml y sitemap.xml
+        run: python3 scripts/generar_portal.py
+
+      - name: Guardar cambios automáticos en main
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Portal"
+          git add index.html rss.xml sitemap.xml
+          git diff --staged --quiet || git commit -m "chore: actualizar index, rss y sitemap desde notas/"
+          git push
