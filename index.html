@@ -304,15 +304,23 @@
         document.getElementById('fecha-editorial').innerText = hoy.toLocaleDateString('es-MX', opcionesFecha).toUpperCase();
 
         // 2. CATÁLOGO DE NOTAS CRONOLÓGICAS (AGREGA NUEVAS NOTAS AQUÍ CONFORME AVANCE LA SERIE)
-        const notasEdicion = [
+                const notasEdicion = [
             {
                 meta: "ENTREGA 01 • JULIO – SEPTIEMBRE 2026",
                 titulo: "El candado de cinco años sobre obra pública y la parálisis de comisiones en Tepehuacán de Guerrero",
                 resumen: "Auditorías documentales tramitadas vía PNT revelaron la inexistencia de actas en comisiones clave del Cabildo y el acuerdo de reserva quinquenal sobre obras en Tenango y Chilijapa.",
                 claves: "Folios: PNT 130224600003026 y 130224600003126 • Oficio AMTG/UTM/2026/005 • RRAI 659/2026",
                 url: "notas/2026-12-02-nota-01.html"
+            },
+            {
+                meta: "ENTREGA 02 • SEPTIEMBRE – OCTUBRE 2026",
+                titulo: "De Huejutla a la CNDH: impugnan consulta indígena y radican queja bajo reserva de identidad",
+                resumen: "Tras cuestionamientos sobre traducción y pertinencia cultural en la asamblea de Huejutla, la CNDH notificó la remisión al INPI y dio vista a SEGOB y Consejería Jurídica.",
+                claves: "Expediente CNDH/4/2026/2820/R • Oficio V4/058032 (15/10/2026) • Consulta Huejutla (27/09/2026)",
+                url: "notas/2026-12-02-nota-02.html"
             }
         ];
+
 
         let indiceNotaActual = 0;
 
