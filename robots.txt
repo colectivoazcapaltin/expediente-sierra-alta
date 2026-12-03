@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://colectivoazcapaltin.github.io/expediente-sierra-alta/sitemap.xml
