@@ -10,11 +10,8 @@ BASE_URL = "https://colectivoazcapaltin.github.io/expediente-sierra-alta"
 NOTAS_DIR = "notas"
 
 
-def extraer_texto_limpio(html: str, patron: str, por_defecto: str = "") -> str:
-    match = re.search(patron, html, re.IGNORECASE | re.DOTALL)
-    if not match:
-        return por_defecto
-    texto = re.sub(r"<[^>]+>", " ", match.group(1))
+def limpiar_html(fragmento: str) -> str:
+    texto = re.sub(r"<[^>]+>", " ", fragmento)
     texto = re.sub(r"\s+", " ", texto).strip()
     return texto
 
@@ -29,6 +26,14 @@ def escapar_xml(texto: str) -> str:
     )
 
 
+def extraer_campo(html: str, patron: str, por_defecto: str) -> str:
+    m = re.search(patron, html, re.IGNORECASE | re.DOTALL)
+    if not m:
+        return por_defecto
+    limpio = limpiar_html(m.group(1))
+    return limpio if limpio else por_defecto
+
+
 def leer_notas():
     archivos = sorted(glob.glob(os.path.join(NOTAS_DIR, "*.html")))
     notas = []
@@ -37,41 +42,42 @@ def leer_notas():
         with open(ruta, "r", encoding="utf-8") as f:
             html = f.read()
 
-        nombre_archivo = os.path.basename(ruta).replace("\\", "/")
-        url_relativa = f"{NOTAS_DIR}/{nombre_archivo}"
-        url_completa = f"{BASE_URL}/{url_relativa}"
+        nombre = os.path.basename(ruta).replace("\\", "/")
+        url_rel = f"{NOTAS_DIR}/{nombre}"
+        url_abs = f"{BASE_URL}/{url_rel}"
 
-        titulo_completo = extraer_texto_limpio(html, r"<title>(.*?)</title>", f"Entrega {idx:02d}")
-        titulo = titulo_completo.split("|")[0].strip()
+        titulo_raw = extraer_campo(html, r"<title>(.*?)</title>", f"Entrega {idx:02d}")
+        titulo = titulo_raw.split("|")[0].strip()
         if ":" in titulo and titulo.lower().startswith("nota #"):
             titulo = titulo.split(":", 1)[1].strip()
 
-        meta = extraer_texto_limpio(
+        periodo = extraer_campo(
             html,
-            r'SERIE CRONOLÓGICA\s*•\s*([^<]+)',
+            r"SERIE CRONOLÓGICA\s*•\s*ENTREGA\s*\d+/\d+.*?([A-ZÁÉÍÓÚÑa-záéíóúñ\s–\-]+\d{4})",
             f"ENTREGA {idx:02d}",
         )
-        resumen = extraer_texto_limpio(
+
+        resumen = extraer_campo(
             html,
             r'<p[^>]*class="[^"]*italic[^"]*"[^>]*>(.*?)</p>',
-            "Crónica documental del Colectivo Azcapaltin.",
+            "Crónica documental verificada del Colectivo Azcapaltin.",
         )
-        claves = extraer_texto_limpio(
+
+        claves_raw = extraer_campo(
             html,
-            r"<aside[^>]*>.*?</ul>\s*</aside>",
+            r"<aside[^>]*>(.*?)</aside>",
             "Expediente Sierra Alta • Colectivo Azcapaltin",
         )
-        if "Claves y Folios" in claves or "Expedientes y Referencias" in claves:
-            claves = re.sub(r"^.*?(?:•\s*)", "", claves, count=1).strip()
+        claves = re.sub(r"^.*?(?:•\s*)", "", claves_raw, count=1).strip()
 
         notas.append(
             {
-                "meta": f"ENTREGA {idx:02d} • {meta}".upper(),
+                "meta": f"ENTREGA {idx:02d} • {periodo}".upper(),
                 "titulo": titulo,
                 "resumen": resumen,
                 "claves": claves[:220],
-                "url": url_relativa,
-                "url_completa": url_completa,
+                "url": url_rel,
+                "url_completa": url_abs,
             }
         )
 
@@ -82,9 +88,9 @@ def actualizar_index(notas):
     with open("index.html", "r", encoding="utf-8") as f:
         contenido = f.read()
 
-    lista_js = []
+    objetos = []
     for n in notas:
-        lista_js.append(
+        objetos.append(
             "            {\n"
             f"                meta: {json.dumps(n['meta'], ensure_ascii=False)},\n"
             f"                titulo: {json.dumps(n['titulo'], ensure_ascii=False)},\n"
@@ -94,40 +100,37 @@ def actualizar_index(notas):
             "            }"
         )
 
-    nuevo_bloque = "        const notasEdicion = [\n" + ",\n".join(lista_js) + "\n        ];"
-    nuevo_contenido, cambios = re.subn(
-        r"        const notasEdicion = \[.*?\];",
-        nuevo_bloque,
-        contenido,
-        flags=re.DOTALL,
-    )
+    nuevo_arreglo = "const notasEdicion = [\n" + ",\n".join(objetos) + "\n        ];"
+    patron = re.compile(r"const notasEdicion\s*=\s*\[.*?\];", re.DOTALL)
 
-    if cambios == 0:
+    if not patron.search(contenido):
         raise RuntimeError("No se encontró 'const notasEdicion = [...]' en index.html")
 
+    actualizado = patron.sub(lambda _: nuevo_arreglo, contenido, count=1)
+
     with open("index.html", "w", encoding="utf-8") as f:
-        f.write(nuevo_contenido)
+        f.write(actualizado)
 
 
 def actualizar_rss(notas):
-    ahora_rfc2822 = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
-    items_xml = []
+    ahora = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    items = []
 
-    for i, n in enumerate(notas):
+    for n in notas:
         titulo_rss = escapar_xml(f"{n['meta'].split('•')[0].strip().title()}: {n['titulo']}")
         link_rss = escapar_xml(n["url_completa"])
         desc_rss = escapar_xml(n["resumen"])
-        items_xml.append(
+        items.append(
             "    <item>\n"
             f"      <title>{titulo_rss}</title>\n"
             f"      <link>{link_rss}</link>\n"
             f'      <guid isPermaLink="true">{link_rss}</guid>\n'
-            f"      <pubDate>{ahora_rfc2822}</pubDate>\n"
+            f"      <pubDate>{ahora}</pubDate>\n"
             f"      <description>{desc_rss}</description>\n"
             "    </item>"
         )
 
-    rss_xml = (
+    xml_rss = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
         "  <channel>\n"
@@ -135,16 +138,16 @@ def actualizar_rss(notas):
         f"    <link>{BASE_URL}/</link>\n"
         "    <description>Crónica cívica, seguimiento documental y relatorías públicas de la Sierra Alta de Hidalgo.</description>\n"
         "    <language>es-mx</language>\n"
-        f"    <lastBuildDate>{ahora_rfc2822}</lastBuildDate>\n"
+        f"    <lastBuildDate>{ahora}</lastBuildDate>\n"
         f'    <atom:link href="{BASE_URL}/rss.xml" rel="self" type="application/rss+xml" />\n\n'
-        + "\n\n".join(items_xml)
-        + ("\n\n" if items_xml else "\n")
+        + "\n\n".join(items)
+        + ("\n\n" if items else "\n")
         + "  </channel>\n"
         "</rss>\n"
     )
 
     with open("rss.xml", "w", encoding="utf-8") as f:
-        f.write(rss_xml)
+        f.write(xml_rss)
 
 
 def actualizar_sitemap(notas):
@@ -168,7 +171,7 @@ def actualizar_sitemap(notas):
             "  </url>"
         )
 
-    sitemap_xml = (
+    xml_sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "\n".join(urls)
@@ -176,7 +179,7 @@ def actualizar_sitemap(notas):
     )
 
     with open("sitemap.xml", "w", encoding="utf-8") as f:
-        f.write(sitemap_xml)
+        f.write(xml_sitemap)
 
 
 def main():
@@ -184,7 +187,7 @@ def main():
     actualizar_index(notas)
     actualizar_rss(notas)
     actualizar_sitemap(notas)
-    print(f"Portal actualizado con {len(notas)} nota(s).")
+    print(f"OK: {len(notas)} notas procesadas.")
 
 
 if __name__ == "__main__":
