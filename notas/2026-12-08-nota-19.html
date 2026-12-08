@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Guía de Análisis: Comisiones del Cabildo (1er y 2do Informe) | El Expediente Sierra Alta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                        display: ['Playfair Display', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        papel: '#F7F5F0',
+                        tinta: '#141413',
+                        yolitli: '#1B3B2B',
+                        dorado: '#9E7B2F',
+                        borde: '#D6D1C4'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 76px;
+        }
+        body {
+            background-color: #F7F5F0;
+            color: #141413;
+            -webkit-font-smoothing: antialiased;
+        }
+        .double-rule-bottom {
+            border-bottom: 1px solid #141413;
+            padding-bottom: 2px;
+            box-shadow: 0 3px 0 #141413;
+        }
+    </style>
+</head>
+<body class="font-serif selection:bg-yolitli selection:text-papel">
+
+    <!-- BARRA SUPERIOR FIJA -->
+    <div class="sticky top-0 z-40 bg-papel/95 backdrop-blur border-b-2 border-tinta">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin"
+                     class="w-7 h-7 object-contain bg-white border border-tinta p-0.5 shrink-0"
+                     onerror="this.style.display='none'">
+                <a href="../index.html" class="font-mono text-[11px] uppercase tracking-wider font-bold text-yolitli hover:underline truncate">
+                    &larr; PORTADA: EL EXPEDIENTE SIERRA ALTA
+                </a>
+            </div>
+            <div class="flex items-center gap-3 font-mono text-[11px]">
+                <a href="#visor-pdf" class="hover:underline font-semibold text-tinta">VISOR PDF</a>
+                <a href="#comisiones-cabildo" class="hover:underline font-semibold text-yolitli">13 COMISIONES</a>
+                <a href="../rss.xml" class="text-yolitli font-bold hover:underline"><i class="fa-solid fa-rss"></i> RSS</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-6">
+
+        <!-- CINTILLO DE SERIE Y CLAVE -->
+        <div class="flex flex-wrap justify-between items-center text-[11px] font-mono uppercase tracking-wider text-zinc-700 border-b border-tinta pb-2 mb-5 gap-2">
+            <div><strong class="text-yolitli">SERIE CRONOLÓGICA &bull; ENTREGA 19</strong> | SEMANA DE INFORMES</div>
+            <div>TEPEHUACÁN DE GUERRERO, HGO. &bull; AYUNTAMIENTO 2024–2027</div>
+            <div>CLAVE: <strong class="bg-tinta text-papel px-1.5 py-0.5">AZC-YOL-V2</strong></div>
+        </div>
+
+        <!-- ENCABEZADO DE LA NOTA -->
+        <header class="pb-6 mb-6 double-rule-bottom">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase text-yolitli font-bold mb-2">
+                <span>Fiscalización Edilicia</span>
+                <span>|</span>
+                <span>1er y 2do Informe</span>
+                <span>|</span>
+                <span>8 de diciembre de 2026</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-black text-tinta leading-tight mb-3">
+                Guía de análisis: Comisiones del Cabildo en la Semana de Informes (1er y 2do Informe)
+            </h1>
+            <p class="text-base sm:text-lg italic text-zinc-700 leading-relaxed mb-4">
+                Radiografía por comisión en Tepehuacán de Guerrero (2024–2027) a partir de la contestación de la Secretaría General Municipal (Lic. Jesús Contreras Cortés), el Plan Municipal de Desarrollo, el Atlas municipal y el 1er Informe de Gobierno.
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-zinc-700 bg-white/70 border border-borde px-3 py-2">
+                <div><strong>REDACCIÓN:</strong> COLECTIVO AZCAPALTIN / LUGAR DE HORMIGAS / PROYECTO YOLITLI</div>
+                <div><strong>FUENTE BASE:</strong> RS_130224600005826 &bull; PMD 24–27 &bull; ATLAS &bull; 1ER INFORME</div>
+            </div>
+        </header>
+
+        <!-- CUERPO PRINCIPAL: ARTÍCULO (8 COLS) + FICHA TÉCNICA, REDES Y RELACIONADAS (4 COLS) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b-2 border-tinta">
+
+            <!-- COLUMNA PRINCIPAL -->
+            <main class="lg:col-span-8 space-y-8">
+
+                <!-- 1. PROPÓSITO DE ESTE EXPEDIENTE -->
+                <section class="bg-white/75 border border-tinta p-5">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-tinta mb-3 border-b border-borde pb-2">
+                        1. Propósito de este expediente
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-800 leading-relaxed mb-3">
+                        Durante la <strong>Semana de Informes</strong> correspondiente al <strong>1er y 2do Informe</strong>, este documento sirve como referencia para analizar el trabajo edilicio <strong>por comisión</strong> y no únicamente por figura individual.
+                    </p>
+                    <p class="text-sm sm:text-base text-zinc-800 leading-relaxed mb-2">
+                        El objetivo es que cualquier persona pueda identificar:
+                    </p>
+                    <ol class="list-decimal list-inside space-y-1.5 text-sm text-zinc-800 pl-1">
+                        <li><strong>Qué asunto o ramo atiende cada comisión.</strong></li>
+                        <li><strong>Quiénes figuran como presidentes o integrantes</strong> según el reporte de la Secretaría General.</li>
+                        <li><strong>Qué vamos a revisar</strong> en el reporte de informes: si existen actas de sesión, dictámenes, minutas o informes de resultados, y cómo se contrastan con lo reportado en los informes y con la información pública disponible.</li>
+                    </ol>
+                </section>
+
+                <!-- 2. CRITERIOS DE LECTURA Y CAUTELA DOCUMENTAL -->
+                <section class="bg-white/75 border border-tinta p-5">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-tinta mb-3 border-b border-borde pb-2">
+                        2. Criterios de lectura y cautela documental
+                    </h2>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-zinc-800 leading-relaxed">
+                        <li><strong>Trabajo colegiado por ramo:</strong> Las comisiones analizan, dictaminan o dan seguimiento a temas específicos de competencia municipal dentro del Cabildo.</li>
+                        <li><strong>Sesiones según necesidad:</strong> La Secretaría General señala que las comisiones permanentes sesionan de acuerdo con las necesidades del Ayuntamiento y anexa una liga de transparencia para consulta de actas (<a href="https://tepehuacan.com/shared/Transparencia/Archivos/2026/4toTri/Actas%20de%20sesiones.zip" target="_blank" rel="noopener noreferrer" class="text-yolitli underline break-all">Actas de sesiones.zip</a>), además de remitir al portal de obligaciones de transparencia (<a href="https://tepehuacan.com/transparencia-obligaciones/" target="_blank" rel="noopener noreferrer" class="text-yolitli underline break-all">transparencia-obligaciones</a>) y a la Plataforma Nacional de Transparencia.</li>
+                        <li><strong>Verificación en el desglose de tablas:</strong> En las tablas de integración del reporte original existen celdas o filas contiguas con desfaces de lectura; en este expediente se transcribe la asignación reportada para cada comisión y se marca lo que será materia de verificación puntual al cruzar informes, actas y anexos.</li>
+                    </ul>
+                </section>
+
+                <!-- VISUALIZACIONES PDF DE LOS DOCUMENTOS -->
+                <section id="visor-pdf" class="border-2 border-tinta bg-white p-5">
+                    <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-4 gap-2">
+                        <h2 class="font-display text-xl font-bold text-tinta">
+                            <i class="fa-solid fa-file-pdf text-yolitli mr-1"></i> Visualizaciones PDF de los Documentos Base
+                        </h2>
+                        <span class="font-mono text-[10px] bg-yolitli text-papel px-2 py-0.5 uppercase">
+                            Respaldo Documental
+                        </span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-zinc-800 leading-relaxed mb-4">
+                        Selecciona un documento para previsualizarlo en pantalla o abrirlo en una pestaña nueva. Los PDFs ligeros y medianos se enlazan a <code class="font-mono text-xs">../inventario/PDF_consult/</code> y el 1er Informe (33.9 MB) se vincula desde la carpeta pública de Google Drive para evitar saturar el repositorio.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 font-mono text-[11px]">
+                        <button type="button" onclick="cargarPDF('../inventario/PDF_consult/RS_130224600005826.pdf', 'Contestación Secretaría General (RS_130224600005826.pdf)', false)"
+                                class="text-left border border-tinta bg-papel hover:bg-yolitli hover:text-papel p-2.5 transition">
+                            <strong class="block">1. RS_130224600005826.pdf</strong>
+                            <span class="text-[10px] opacity-80">Contestación oficial • inventario/PDF_consult/</span>
+                        </button>
+                        <button type="button" onclick="cargarPDF('../inventario/PDF_consult/pmd_tepehuacan_24_27.pdf', 'Plan Municipal de Desarrollo 2024–2027 (pmd_tepehuacan_24_27.pdf)', false)"
+                                class="text-left border border-tinta bg-papel hover:bg-yolitli hover:text-papel p-2.5 transition">
+                            <strong class="block">2. pmd_tepehuacan_24_27.pdf</strong>
+                            <span class="text-[10px] opacity-80">PMD 2024–2027 • inventario/PDF_consult/</span>
+                        </button>
+                        <button type="button" onclick="cargarPDF('../inventario/PDF_consult/atlas_tepehuacan_ult.pdf', 'Atlas Municipal de Tepehuacán (atlas_tepehuacan_ult.pdf)', false)"
+                                class="text-left border border-tinta bg-papel hover:bg-yolitli hover:text-papel p-2.5 transition">
+                            <strong class="block">3. atlas_tepehuacan_ult.pdf</strong>
+                            <span class="text-[10px] opacity-80">Atlas Territorial • inventario/PDF_consult/</span>
+                        </button>
+                        <button type="button" onclick="cargarPDF('https://drive.google.com/drive/folders/1PR3oXvKwpD5BfNDimlMcG0C7SRK3TONK', '1er Informe de Gobierno 2025 (33.9 MB · Carpeta Pública Drive)', true)"
+                                class="text-left border border-tinta bg-papel hover:bg-tinta hover:text-papel p-2.5 transition">
+                            <strong class="block">4. 1er_infgob_tepehuacan_2025.pdf</strong>
+                            <span class="text-[10px] opacity-80">33.9 MB en Google Drive (github_public)</span>
+                        </button>
+                    </div>
+
+                    <div id="pdf-titulo-activo" class="font-mono text-[11px] font-bold text-tinta bg-papel border border-borde px-3 py-2 mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <span id="pdf-etiqueta">Contestación Secretaría General (RS_130224600005826.pdf)</span>
+                        <a id="pdf-enlace-externo" href="../inventario/PDF_consult/RS_130224600005826.pdf" target="_blank" rel="noopener noreferrer"
+                           class="text-yolitli underline">Abrir PDF / Carpeta &rarr;</a>
+                    </div>
+
+                    <div class="border border-tinta bg-zinc-100 h-[440px] w-full">
+                        <iframe id="visor-pdf-frame" src="../inventario/PDF_consult/RS_130224600005826.pdf"
+                                title="Visor de documento PDF" class="w-full h-full"></iframe>
+                    </div>
+                </section>
+
+                <!-- 3. QUÉ ATIENDE CADA COMISIÓN, QUIÉNES LA FORMAN Y QUÉ SE ANALIZARÁ -->
+                <section id="comisiones-cabildo" class="space-y-4">
+                    <div class="border-b-2 border-tinta pb-2">
+                        <h2 class="font-display text-2xl font-bold text-tinta">
+                            3. Qué atiende cada comisión, quiénes la forman y qué se analizará
+                        </h2>
+                        <p class="font-mono text-[11px] text-zinc-600 mt-1">
+                            Desglose de las 13 comisiones permanentes reportadas para el H. Ayuntamiento de Tepehuacán de Guerrero (2024–2027).
+                        </p>
+                    </div>
+
+                    <div id="lista-comisiones" class="space-y-4">
+                        <!-- 1 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">1. Hacienda Municipal</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Asuntos vinculados con las finanzas públicas municipales, recursos, presupuesto y manejo hacendario.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Síndica Procuradora Tec. Marina Iginio Sánchez; en el bloque contiguo de la tabla se enlistan como integrantes: Regidor C. Israel Mateo Morales, Regidor Ing. Jesús Maximiliano Austria Martínez y Regidor Lic. Abel Ponce Rubio <em>(se verificará el cierre exacto de la tabla en el documento original)</em>.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Seguimiento presupuestal (incluyendo modificaciones y ejercicios reportados), dictámenes o revisiones vinculadas con recursos municipales y coherencia con lo informado en el 1er y 2do Informe.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 2 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">2. Seguridad Pública, Tránsito y Vialidad</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Temas relacionados con seguridad pública, tránsito, vialidad y prevención en el ámbito municipal.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidor C. Oliverio Ángeles López; Integran: Regidor Ing. Jesús Maximiliano Austria Martínez y Regidora Lic. Nadia Ailín Gómez Crescencio.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Acciones, acuerdos o seguimiento reportados en seguridad, vialidad y coordinación institucional, contrastados con actas y reportes operativos.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 3 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">3. Derechos Humanos y Atención de las Personas con Discapacidad</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Promoción y atención de derechos humanos, así como inclusión y atención a personas con discapacidad.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidora Lic. Edith Melchor Pedraza; Integran: Regidor Lic. Abel Ponce Rubio y Regidora Lic. Miguelina Martínez Olguín.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Iniciativas, acuerdos o acciones reportadas en materia de derechos humanos e inclusión, y su respaldo documental en actas o informes de comisión.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 4 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">4. Gobernación, Bandos, Reglamentos y Circulares</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Regulación interna, bandos, reglamentos, circulares y disposiciones normativas del municipio.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidor Lic. Salvador Alonso Nieto; Integran: Regidora Lic. Nadia Ailín Gómez Crescencio y Regidor Ing. Emmo Melo Rosales.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Revisión, actualización o aprobación de reglamentos, bandos o disposiciones normativas y su registro en sesiones y anexos.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 5 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">5. Asentamientos Humanos, Desarrollo Urbano y Ordenamiento Territorial</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Ordenamiento territorial, desarrollo urbano, crecimiento de localidades y planeación del espacio físico.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidora Lic. Juana Campos Torres (mencionada como Tec./Lic. Juana Campos Torres en los registros); Integran: Regidor Ing. Jesús Maximiliano Austria Martínez, Regidor Ing. Emmo Melo Rosales y Regidora Lic. Edith Melchor Pedraza.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Dictámenes, opiniones o seguimiento urbano y territorial reportados, así como su alineación con los instrumentos de planeación y lo informado en los informes.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 6 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">6. Adultos Mayores</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Atención, seguimiento y asuntos relativos a las personas adultas mayores del municipio.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidora C. Alicia Andrés Anastacio; Integran: Regidora Lic. Gudelia Anastacio Torres y Regidor Lic. Abel Ponce Rubio.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Programas, gestiones o actividades reportadas hacia personas adultas mayores y el soporte documental de sesiones o acuerdos.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 7 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">7. Medio Ambiente y Prevención y Gestión Integral de Residuos Sólidos Urbanos</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Protección ambiental, cuidado ecológico y manejo/gestión integral de residuos sólidos urbanos.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidor Ing. Emmo Melo Rosales; Integran: Regidor C. Oliverio Ángeles López y Regidora Lic. Nadia Ailín Gómez Crescencio.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Acciones ambientales, manejo de residuos sólidos y seguimiento reportado, contrastado con actas y áreas vinculadas (como Ecología Municipal).</li>
+                            </ul>
+                        </article>
+
+                        <!-- 8 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">8. Desarrollo Económico</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Impulso, seguimiento y asuntos vinculados con la actividad económica local.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidor Lic. Salvador Alonso Nieto; Integran: Regidor C. Israel Mateo Morales y Regidor Ing. Jesús Maximiliano Austria Martínez.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Acciones de fomento económico, acuerdos o seguimiento reportados en los informes y su respaldo en actas o anexos.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 9 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">9. Atención a Pueblos y Comunidades Indígenas</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Vinculación, atención y seguimiento de asuntos de pueblos y comunidades indígenas del municipio.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidora Lic. Gudelia Anastacio Torres; Integran: Regidora C. Alicia Andrés Anastacio y Regidor Ing. Emmo Melo Rosales.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Reuniones, acuerdos, gestiones o seguimiento reportados con comunidades y localidades indígenas.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 10 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">10. Desarrollo Agropecuario</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Temas vinculados con la actividad agropecuaria (agricultura, campo y producción rural).</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidor C. Israel Mateo Morales; Integran: Regidora Lic. Miguelina Martínez Olguín y Regidora Lic. Edith Melchor Pedraza.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Gestiones, apoyos, acuerdos o seguimiento agropecuario reportados en los informes y en las actas correspondientes.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 11 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">11. Agua Potable, Drenaje, Alcantarillado, Tratamiento y Disposición de Aguas Residuales</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Servicios hídricos y sanitarios: agua potable, drenaje, alcantarillado y tratamiento/disposición de aguas residuales.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidor C. Oliverio Ángeles López; Integran: Síndica Procuradora Tec. Marina Iginio Sánchez y Regidor Lic. Salvador Alonso Nieto.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Seguimiento, acuerdos o reportes sobre agua potable, drenaje, alcantarillado y aguas residuales, y su correspondencia con actas y obras/servicios informados.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 12 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">12. Transparencia y Acceso a la Información Pública</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Promoción y seguimiento de la transparencia, acceso a la información pública y apertura institucional.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Regidor Ing. Jesús Maximiliano Austria Martínez; Integran: Regidor Lic. Salvador Alonso Nieto y Regidor Lic. Abel Ponce Rubio.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Cumplimiento de obligaciones de transparencia, disponibilidad de actas/información pública y seguimiento reportado.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 13 -->
+                        <article class="border border-tinta bg-white/80 p-4">
+                            <h3 class="font-display text-lg font-bold text-tinta mb-2">13. Mejora Regulatoria</h3>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                                <li><strong>Qué atiende:</strong> Simplificación, orden y mejora de trámites, normas y procesos regulatorios municipales.</li>
+                                <li><strong>Integración reportada:</strong> Preside: Síndica Procuradora Tec. Marina Iginio Sánchez; Integran: Regidora Lic. Juana Campos Torres y Regidor C. Israel Mateo Morales.</li>
+                                <li><strong>Qué se analizará en los informes:</strong> Avances, instalación o acuerdos vinculados con mejora regulatoria y su respaldo documental.</li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 4. QUÉ REVISAREMOS EN CADA ENTREGA DE LA SEMANA DE INFORMES -->
+                <section class="bg-yolitli text-papel border border-tinta p-5">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold mb-3 border-b border-papel/30 pb-2">
+                        4. Qué revisaremos en cada entrega de la Semana de Informes
+                    </h2>
+                    <p class="text-xs sm:text-sm text-papel/90 mb-3">
+                        En cada ficha por comisión que publiquemos en <strong>Expediente Sierra Alta</strong> revisaremos:
+                    </p>
+                    <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-papel">
+                        <li><strong>Lo dicho en el informe (1er y 2do):</strong> Qué se reporta sobre el ramo de la comisión.</li>
+                        <li><strong>Lo respaldado en actas y anexos:</strong> Si constan sesiones, dictámenes, minutas o informes de resultados.</li>
+                        <li><strong>Lo pendiente o por aclarar:</strong> Qué preguntas quedan abiertas para dar seguimiento ciudadano.</li>
+                    </ul>
+                </section>
+            </main>
+
+            <!-- COLUMNA DERECHA: FICHA TÉCNICA DE AZCAPALTIN + TODAS LAS REDES + NOTAS RELACIONADAS -->
+            <aside class="lg:col-span-4 space-y-6">
+
+                <!-- FICHA TÉCNICA DE COLECTIVO AZCAPALTIN -->
+                <div class="border-2 border-tinta bg-white p-4">
+                    <div class="flex items-center gap-3 border-b border-borde pb-3 mb-3">
+                        <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin"
+                             class="w-14 h-14 object-contain border border-tinta bg-papel p-1 shrink-0"
+                             onerror="this.style.display='none'">
+                        <div>
+                            <span class="font-mono text-[9px] uppercase tracking-wider bg-yolitli text-papel px-1.5 py-0.5 inline-block mb-1">
+                                Ficha Técnica
+                            </span>
+                            <h3 class="font-display text-base font-bold text-tinta leading-tight">
+                                Colectivo Azcapaltin
+                            </h3>
+                            <p class="font-mono text-[10px] text-zinc-600">
+                                Lugar de Hormigas &bull; Proyecto Yolitli
+                            </p>
+                        </div>
+                    </div>
+
+                    <dl class="space-y-1.5 font-mono text-[11px] text-zinc-800">
+                        <div><dt class="font-bold text-tinta inline">Clave:</dt> <dd class="inline">AZC-YOL-v2</dd></div>
+                        <div><dt class="font-bold text-tinta inline">Territorio:</dt> <dd class="inline">Tepehuacán de Guerrero y Sierra Alta, Hgo.</dd></div>
+                        <div><dt class="font-bold text-tinta inline">Enfoque:</dt> <dd class="inline">Fiscalización cívica, PNT, archivos, derechos humanos y UGA XIV.</dd></div>
+                        <div><dt class="font-bold text-tinta inline">Licencia:</dt> <dd class="inline">CC BY-NC-SA 4.0 (INDAUTOR)</dd></div>
+                        <div><dt class="font-bold text-tinta inline">Correo:</dt> <dd class="inline"><a href="mailto:azcapaltin@proton.mail" class="text-yolitli underline">azcapaltin@proton.mail</a></dd></div>
+                    </dl>
+                </div>
+
+                <!-- LINKS A TODAS LAS REDES Y REPOSITORIOS -->
+                <div class="border border-tinta bg-papel p-4">
+                    <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider text-tinta border-b border-borde pb-2 mb-3">
+                        <i class="fa-solid fa-share-nodes text-yolitli mr-1"></i> Canales y Repositorios Oficiales
+                    </h3>
+                    <ul class="space-y-2 font-mono text-[11px]">
+                        <li>
+                            <a href="../index.html" class="flex items-center justify-between border border-borde bg-white px-2.5 py-1.5 hover:border-tinta">
+                                <span><i class="fa-solid fa-globe text-yolitli mr-1.5"></i> Portal Web (GitHub Pages)</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../rss.xml" class="flex items-center justify-between border border-borde bg-white px-2.5 py-1.5 hover:border-tinta">
+                                <span><i class="fa-solid fa-rss text-yolitli mr-1.5"></i> Feed RSS de Notas</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between border border-borde bg-white px-2.5 py-1.5 hover:border-tinta">
+                                <span><i class="fa-brands fa-github mr-1.5"></i> Repositorio GitHub</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://x.com/Azcapaltin" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between border border-borde bg-white px-2.5 py-1.5 hover:border-tinta">
+                                <span><i class="fa-brands fa-x-twitter mr-1.5"></i> X (@Azcapaltin)</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between border border-borde bg-white px-2.5 py-1.5 hover:border-tinta">
+                                <span><i class="fa-brands fa-facebook mr-1.5"></i> Facebook (Lugar de Hormigas)</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://discord.gg/EP7hhfhdd" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between border border-borde bg-white px-2.5 py-1.5 hover:border-tinta">
+                                <span><i class="fa-brands fa-discord mr-1.5"></i> Servidor Discord</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://drive.google.com/drive/folders/1PR3oXvKwpD5BfNDimlMcG0C7SRK3TONK" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between border border-borde bg-white px-2.5 py-1.5 hover:border-tinta">
+                                <span><i class="fa-brands fa-google-drive mr-1.5"></i> Carpeta Pública Drive</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- NOTAS RELACIONADAS -->
+                <div class="border-2 border-tinta bg-white/80 p-4">
+                    <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider text-yolitli border-b border-tinta pb-2 mb-3">
+                        <i class="fa-solid fa-layer-group mr-1"></i> Notas Relacionadas del Expediente
+                    </h3>
+                    <div class="space-y-3 text-xs">
+                        <a href="2026-12-02-nota-01.html" class="block border border-borde bg-papel p-2.5 hover:border-tinta">
+                            <span class="font-mono text-[10px] text-zinc-600 block">ENTREGA 01</span>
+                            <strong class="font-display text-sm text-tinta block">El candado de cinco años sobre obra pública y la parálisis del Cabildo en Tepehuacán</strong>
+                        </a>
+                        <a href="2026-12-02-nota-03.html" class="block border border-borde bg-papel p-2.5 hover:border-tinta">
+                            <span class="font-mono text-[10px] text-zinc-600 block">ENTREGA 03</span>
+                            <strong class="font-display text-sm text-tinta block">Extinción del ITAIH, reforma municipal y choque público en Tepehuacán</strong>
+                        </a>
+                        <a href="2026-12-02-nota-06.html" class="block border border-borde bg-papel p-2.5 hover:border-tinta">
+                            <span class="font-mono text-[10px] text-zinc-600 block">ENTREGA 06</span>
+                            <strong class="font-display text-sm text-tinta block">Queja ante la CNDH por expediente CDHEH y reserva de 23.3 mdp en obras FAISMUN</strong>
+                        </a>
+                        <a href="../relatorias-publicas/Expediente%20P%C3%BAblico%20Colectivo%20Azcapaltin%20(GitHub%20Markdown).md" class="block border border-borde bg-papel p-2.5 hover:border-tinta">
+                            <span class="font-mono text-[10px] text-yolitli block">EXPEDIENTE MAESTRO</span>
+                            <strong class="font-display text-sm text-tinta block">Informe y Expediente Público de Consulta (Corte 30-Nov-2026)</strong>
+                        </a>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="pt-4 flex flex-col sm:flex-row justify-between items-center text-[11px] font-mono text-zinc-700 gap-2">
+            <div>
+                &copy; 2026 COLECTIVO AZCAPALTIN &bull; LICENCIA ABIERTA <strong>CC BY-NC-SA 4.0</strong> (INDAUTOR)
+            </div>
+            <div>
+                <a href="../index.html" class="hover:underline">Volver al portal principal</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function cargarPDF(url, titulo, esEnlaceDrive) {
+            document.getElementById('pdf-etiqueta').innerText = titulo;
+            const enlace = document.getElementById('pdf-enlace-externo');
+            enlace.href = url;
+            enlace.innerText = esEnlaceDrive ? 'Abrir en Google Drive ->' : 'Abrir PDF en pestaña nueva ->';
+            document.getElementById('visor-pdf-frame').src = url;
+        }
+    </script>
+</body>
+</html>
