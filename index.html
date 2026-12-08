@@ -29,6 +29,10 @@
         }
     </script>
     <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 76px;
+        }
         body {
             background-color: #F7F5F0;
             color: #141413;
@@ -43,14 +47,45 @@
 </head>
 <body class="font-serif selection:bg-yolitli selection:text-papel">
 
+    <!-- BARRA FIJA SUPERIOR + CUADRO SUPERIOR DERECHO (FECHA, HORA Y TEMPERATURA) -->
+    <div class="sticky top-0 z-40 bg-papel/95 backdrop-blur border-b-2 border-tinta">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <img src="inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin"
+                     class="w-7 h-7 object-contain bg-white border border-tinta p-0.5 shrink-0"
+                     onerror="this.style.display='none'">
+                <div class="font-mono text-[11px] uppercase tracking-wider truncate">
+                    <strong class="text-yolitli">● AZCAPALTIN</strong>
+                    <span class="hidden sm:inline text-zinc-700">| SIERRA ALTA, HGO.</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <!-- CUADRO SUPERIOR DERECHO: FECHA, HORA Y TEMPERATURA -->
+                <div id="widget-clima-hora"
+                     class="border border-tinta bg-white px-2.5 py-1 font-mono text-[10px] leading-tight text-right shadow-[2px_2px_0px_#141413]">
+                    <div id="hud-fecha" class="font-bold text-tinta uppercase">-- --- ----</div>
+                    <div class="flex items-center justify-end gap-2 text-zinc-700">
+                        <span id="hud-hora" class="font-semibold text-yolitli">--:--:--</span>
+                        <span>•</span>
+                        <span id="hud-temp" class="font-bold text-tinta">--°C</span>
+                    </div>
+                </div>
+
+                <a href="rss.xml" class="hidden md:inline-flex items-center gap-1 font-mono text-[11px] font-bold text-yolitli hover:underline">
+                    <i class="fa-solid fa-rss"></i> RSS
+                </a>
+            </div>
+        </div>
+    </div>
+
     <div class="max-w-6xl mx-auto px-4 sm:px-8 py-6">
 
-        <!-- CINTILLO SUPERIOR -->
+        <!-- CINTILLO SECUNDARIO -->
         <div class="flex flex-wrap justify-between items-center text-[11px] font-mono uppercase tracking-wider text-zinc-700 border-b border-tinta pb-2 mb-4 gap-2">
-            <div><strong class="text-yolitli">● EDICIÓN DIGITAL ABIERTA</strong> | SIERRA ALTA DE HIDALGO</div>
-            <div id="fecha-editorial" class="font-bold text-tinta">CARGANDO FECHA...</div>
+            <div>EDICIÓN DIGITAL ABIERTA &bull; REPOSITORIO PÚBLICO</div>
             <div class="flex items-center gap-3">
-                <a href="rss.xml" class="text-yolitli font-bold hover:underline"><i class="fa-solid fa-rss"></i> RSS</a>
+                <a href="#ficha-contacto" class="hover:underline font-semibold text-tinta">CONTACTO</a>
                 <span>CLAVE: <strong class="bg-tinta text-papel px-1.5 py-0.5">AZC-YOL-V2</strong></span>
             </div>
         </div>
@@ -205,7 +240,7 @@
                 </section>
             </div>
 
-            <!-- COLUMNA DERECHA (4 COLUMNAS): EFEMÉRIDES + RELOJ + FONDO XMR -->
+            <!-- COLUMNA DERECHA (4 COLUMNAS): EFEMÉRIDES + BARRA ELECTORAL + FICHA CONTACTO + FONDO XMR -->
             <aside class="lg:col-span-4 flex flex-col gap-6">
 
                 <!-- EFEMÉRIDES TÉCNICAS -->
@@ -219,21 +254,32 @@
                         </span>
                     </div>
                     <h4 id="efemeride-titulo" class="font-display text-lg font-bold text-tinta leading-snug mb-2">
-                        Cargando registro histórico...
+                        Registro documental Sierra Alta (2017–2026)
                     </h4>
                     <p id="efemeride-texto" class="text-xs text-zinc-800 leading-relaxed mb-3">
-                        Consultando base de datos de la Relatoría General del Colectivo Azcapaltin...
+                        Articulación comunitaria y veeduría cívica sobre transparencia, derechos humanos, consulta previa y ordenamiento territorial en la región.
                     </p>
                     <div class="font-mono text-[10px] text-zinc-600 border-t border-borde pt-2">
                         Fuente: Archivo de Relatoría General &bull; Matriz YOLITLI
                     </div>
                 </div>
 
-                <!-- RELOJ ELECTORAL -->
+                <!-- BARRA DE CUENTA REGRESIVA ELECTORAL (CAMBIA DE COLOR Y SE REDUCE) -->
                 <div class="border border-tinta p-4 bg-papel">
-                    <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider text-tinta border-b border-borde pb-2 mb-3">
-                        ⏳ Horizonte Electoral Municipal (2027)
-                    </h3>
+                    <div class="flex items-center justify-between border-b border-borde pb-2 mb-3">
+                        <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider text-tinta">
+                            ⏳ Horizonte Municipal (2027)
+                        </h3>
+                        <span id="barra-porcentaje" class="font-mono text-[10px] font-bold text-tinta">100%</span>
+                    </div>
+
+                    <!-- Pista completa de referencia -->
+                    <div class="w-full bg-white border border-tinta h-5 mb-3 overflow-hidden relative">
+                        <div id="barra-cuenta-regresiva"
+                             class="h-full transition-all duration-700 ease-out"
+                             style="width: 100%; background-color: #1B3B2B;"></div>
+                    </div>
+
                     <div class="grid grid-cols-4 gap-1.5 text-center font-mono">
                         <div class="border border-tinta bg-white py-2">
                             <span id="days" class="text-lg font-bold text-tinta block">00</span>
@@ -252,9 +298,45 @@
                             <span class="text-[9px] uppercase text-zinc-600">Seg</span>
                         </div>
                     </div>
-                    <p class="font-mono text-[10px] text-zinc-600 mt-2 leading-tight">
-                        Cuenta regresiva para la renovación de ayuntamientos en Hidalgo.
+                    <p id="barra-estado-texto" class="font-mono text-[10px] text-zinc-600 mt-2 leading-tight">
+                        La barra se reduce y cambia de color conforme se aproxima el horizonte de 2027.
                     </p>
+                </div>
+
+                <!-- FICHA INSTITUCIONAL DE CONTACTO CON LOGO OFICIAL -->
+                <div id="ficha-contacto" class="border-2 border-tinta bg-white p-4">
+                    <div class="flex items-center gap-3 border-b border-borde pb-3 mb-3">
+                        <img src="inventario/logos/logo_colazc.png" alt="Logotipo Colectivo Azcapaltin"
+                             class="w-14 h-14 object-contain border border-tinta bg-papel p-1 shrink-0">
+                        <div>
+                            <span class="font-mono text-[9px] uppercase tracking-wider bg-yolitli text-papel px-1.5 py-0.5 inline-block mb-1">
+                                Ficha Institucional
+                            </span>
+                            <h3 class="font-display text-base font-bold text-tinta leading-tight">
+                                Colectivo Azcapaltin
+                            </h3>
+                            <p class="font-mono text-[10px] text-zinc-600">
+                                Tepehuacán de Guerrero &bull; Sierra Alta
+                            </p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-2 font-mono text-[11px] text-zinc-800">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-envelope text-yolitli mt-0.5"></i>
+                            <a href="mailto:azcapaltin@proton.mail" class="hover:underline break-all">azcapaltin@proton.mail</a>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-code-branch text-yolitli mt-0.5"></i>
+                            <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                                github.com/colectivoazcapaltin
+                            </a>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-tower-broadcast text-yolitli mt-0.5"></i>
+                            <span>@Azcapaltin &bull; Lugar de Hormigas</span>
+                        </li>
+                    </ul>
                 </div>
 
                 <!-- FONDO AUTÓNOMO XMR -->
@@ -298,253 +380,147 @@
     </div>
 
     <script>
-        // 1. FECHA AUTOMÁTICA
-        const opcionesFecha = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        const hoy = new Date();
-        document.getElementById('fecha-editorial').innerText = hoy.toLocaleDateString('es-MX', opcionesFecha).toUpperCase();
+        // 1. FECHA Y HORA EN TIEMPO REAL + TEMPERATURA (OPEN-METEO CON RESPALDO)
+        function actualizarRelojYFecha() {
+            const ahora = new Date();
+            const fechaCorta = ahora.toLocaleDateString('es-MX', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            }).replace('.', '');
+            const horaLocal = ahora.toLocaleTimeString('es-MX', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
 
-        // 2. CATÁLOGO DE NOTAS CRONOLÓGICAS (AGREGA NUEVAS NOTAS AQUÍ CONFORME AVANCE LA SERIE)
-                const notasEdicion = [
+            document.getElementById('hud-fecha').innerText = fechaCorta.toUpperCase();
+            document.getElementById('hud-hora').innerText = horaLocal;
+        }
+
+        async function actualizarTemperatura() {
+            const tempEl = document.getElementById('hud-temp');
+            try {
+                // Coordenadas de referencia: Tepehuacán de Guerrero, Hidalgo
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude=21.0167&longitude=-98.8333&current=temperature_2m&timezone=America%2FMexico_City';
+                const resp = await fetch(url);
+                if (!resp.ok) throw new Error('Error de red');
+                const data = await resp.json();
+                const temp = data?.current?.temperature_2m;
+                if (typeof temp === 'number') {
+                    tempEl.innerText = `${Math.round(temp)}°C`;
+                } else {
+                    tempEl.innerText = 'N/D';
+                }
+            } catch (e) {
+                tempEl.innerText = '--°C';
+            }
+        }
+
+        // 2. BARRA DE CUENTA REGRESIVA (CAMBIA DE COLOR Y SE REDUCE)
+        function actualizarBarraElectoral() {
+            const inicioCiclo = new Date('2026-01-01T00:00:00').getTime();
+            const metaElectoral = new Date('2027-06-06T08:00:00').getTime();
+            const ahora = Date.now();
+
+            const restante = Math.max(0, metaElectoral - ahora);
+            const totalVentana = Math.max(1, metaElectoral - inicioCiclo);
+            const proporcionRestante = Math.max(0, Math.min(1, restante / totalVentana));
+            const porcentaje = Math.round(proporcionRestante * 100);
+
+            const days = Math.floor(restante / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((restante / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((restante / (1000 * 60)) % 60);
+            const seconds = Math.floor((restante / 1000) % 60);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+
+            const barra = document.getElementById('barra-cuenta-regresiva');
+            const pctLabel = document.getElementById('barra-porcentaje');
+            const estadoLabel = document.getElementById('barra-estado-texto');
+
+            barra.style.width = `${porcentaje}%`;
+            pctLabel.innerText = `${porcentaje}%`;
+
+            // Cambio progresivo de color según proporción restante
+            if (porcentaje > 60) {
+                barra.style.backgroundColor = '#1B3B2B'; // Verde Yolitli
+                estadoLabel.innerText = 'Fase inicial/intermedia: margen amplio de auditoría y seguimiento.';
+            } else if (porcentaje > 25) {
+                barra.style.backgroundColor = '#9E7B2F'; // Dorado institucional
+                estadoLabel.innerText = 'Fase de cierre preventivo: se acorta el horizonte hacia 2027.';
+            } else {
+                barra.style.backgroundColor = '#7F1D1D'; // Rojo sobrio de alerta
+                estadoLabel.innerText = 'Tramo final del ciclo municipal: alta relevancia de cierre documental.';
+            }
+        }
+
+        // 3. VISOR DE NOTAS CRONOLÓGICAS
+        const notasEdicion = [
             {
                 meta: "ENTREGA 01 • JULIO – SEPTIEMBRE 2026",
                 titulo: "El candado de cinco años sobre obra pública y la parálisis del Cabildo en Tepehuacán",
                 resumen: "Auditorías documentales tramitadas vía Plataforma Nacional de Transparencia revelaron la inexistencia de actas en áreas clave del Cabildo y el bloqueo quinquenal de expedientes de obras en Tenango y Chilijapa.",
-                claves: "Solicitudes PNT: 130224600003026 (Obras Tenango/Chilijapa) y 130224600003126 (Actas de Cabildo). • Acuerdo de Reserva: Acta de la Quinta Sesión Extraordinaria del Comité de Transparencia (Oficio AMTG/UTM/2026/005, 03/09/",
+                claves: "Folios PNT: 130224600003026 y 130224600003126 • Acta AMTG/UTM/2026/005",
                 url: "notas/2026-12-02-nota-01.html"
-            },
-            {
-                meta: "ENTREGA 02 • SEPTIEMBRE – OCTUBRE 2026",
-                titulo: "Consulta indígena en Huejutla y escalamiento ante la CNDH",
-                resumen: "Tras cuestionamientos sobre traducción y pertinencia cultural en la asamblea regional de septiembre, la Cuarta Visitaduría General de la CNDH notificó la remisión al INPI y dio vista a SEGOB y Consejería Jurídica.",
-                claves: "Asamblea Regional: 27 de septiembre de 2026, auditorio del Instituto Tecnológico de Huejutla (Huejutla de Reyes, Hidalgo). • Denuncia Urgente CNDH: Presentada el 28 de septiembre de 2026 bajo reserva de identidad para pr",
-                url: "notas/2026-12-02-nota-02.html"
             },
             {
                 meta: "ENTREGA 03 • OCTUBRE 2026",
                 titulo: "Extinción del ITAIH, reforma municipal y choque público en Tepehuacán",
-                resumen: "En octubre de 2026 confluyeron el traslado de las funciones de transparencia a la Contraloría estatal, el debate sobre facultades del Cabildo, las declaraciones del alcalde en Pachuca y una ofensiva de solicitudes PNT.",
-                claves: "Transición de Transparencia (06/10/2026): Reforma que extingue al ITAIH como órgano autónomo en Hidalgo y transfiere atribuciones a la Secretaría de Contraloría estatal. • Reforma Constitucional Local (06/10/2026): Dicta",
+                resumen: "En octubre de 2026 confluyeron el traslado de las funciones de transparencia, el debate sobre facultades del Cabildo, pronunciamientos públicos y solicitudes vía PNT.",
+                claves: "Transparencia, Cabildo y trazabilidad documental • Expediente Sierra Alta",
                 url: "notas/2026-12-02-nota-03.html"
-            },
-            {
-                meta: "ENTREGA 04 • NOVIEMBRE 2026",
-                titulo: "Expansión al Distrito Manganesífero, cabildos de Lolotla y Xochicoatlán y emplazamiento minero",
-                resumen: "Durante la primera quincena de noviembre de 2026, ayuntamientos vecinos abordaron el regreso de la Visitaduría en Molango mientras se planteó interlocución técnica sobre el Bosque Mesófilo y Proyecto Yolitli.",
-                claves: "Xochicoatlán (06/11/2026 y 18/11/2026): Oficio PM/MXTAI/62/11/2026 (Folio PNT 130226300002426, exhorto CA-YOL-V2-EXH-002) y votación en Trigésima Quinta Sesión Ordinaria de Cabildo. • Interlocución Minera (09–10/11/2026)",
-                url: "notas/2026-12-02-nota-04.html"
-            },
-            {
-                meta: "ENTREGA 05 • NOVIEMBRE 2026",
-                titulo: "Hechos de Acoxcatlán, respuesta cívica y auditoría laboral policial en Tepehuacán",
-                resumen: "Tras el ataque armado del 14 de noviembre de 2026 en Tepehuacán de Guerrero, el Colectivo Azcapaltin emitió posicionamiento y esquelas, pidió rigor pericial e ingresó transparencia sobre prestaciones de los agentes caídos.",
-                claves: "Fecha de los Hechos: Madrugada del 14 de noviembre de 2026, en Acoxcatlán, Tepehuacán de Guerrero, Hidalgo. • Claves del Colectivo: Pronunciamiento AZC-YOL-v2-COM-2026-1114 y esquelas AZC-YOL-v2-MEM-14NOV2026. • Solicitu",
-                url: "notas/2026-12-02-nota-05.html"
-            },
-            {
-                meta: "ENTREGA 06 • NOVIEMBRE 2026",
-                titulo: "Queja ante la CNDH por expediente CDHEH y reserva de 23.3 mdp en obras FAISMUN",
-                resumen: "Entre el 24 y el 27 de noviembre de 2026 se documentó una queja federal contra la CDHEH por el expediente VT.H-0158-26 y la cobertura estatal sobre siete obras del FAISMUN 2024 reservadas por cinco años y contratos sin actas de entrega-recepción.",
-                claves: "Queja ante CNDH (24/11/2026): Remisión de paquete documental por presunta omisión de medidas cautelares y dilación procesal vinculada al expediente estatal CDHEH VT.H-0158-26. • Cobertura Estatal (27/11/2026): Reporte so",
-                url: "notas/2026-12-02-nota-06.html"
-            },
-            {
-                meta: "ENTREGA 07 • ENTREGA 07",
-                titulo: "Raíz biocultural y trayectoria del Colectivo Azcapaltin (2017–2026)",
-                resumen: "Crónica de contexto sobre la evolución cívica desde 2017 hasta 2026 del Colectivo Azcapaltin, Lugar de Hormigas y Proyecto Yolitli en Tepehuacán de Guerrero y municipios serranos.",
-                claves: "Antecedente temporal (2017): Señalado en la relatoría de trazabilidad del expediente VT.H-0158-26 y raíz de Lugar de Hormigas (Est. 2017). • Hitos previos (2024–2025): Registros comunitarios de junio de 2024 y detonante ",
-                url: "notas/2026-12-02-nota-07.html"
-            },
-            {
-                meta: "ENTREGA 08 • ENTREGA 08",
-                titulo: "Presentación de Proyecto Yolitli ante Tepehuacán de Guerrero",
-                resumen: "El 22 de agosto de 2026 fue presentada ante el Ayuntamiento de Tepehuacán de Guerrero la iniciativa REF-YOLITLI-P1-2026 para gestión sustentable y conservación biocultural.",
-                claves: "Referencia institucional: REF-YOLITLI-P1-2026 (22 de agosto de 2026), ingresada ante el Ayuntamiento de Tepehuacán de Guerrero. • Respaldo de autoría: Registro documental vinculado ante el Instituto Nacional del Derecho ",
-                url: "notas/2026-12-02-nota-08.html"
-            },
-            {
-                meta: "ENTREGA 09 • ENTREGA 09",
-                titulo: "Auditoría PNT revela inactividad en comisiones edilicias",
-                resumen: "El análisis del Folio PNT 130224600003126 difundido el 3 de septiembre de 2026 registró cero reportes, sesiones o planes de trabajo en comisiones municipales clave.",
-                claves: "Folio PNT 130224600003126: Respuesta oficial analizada y difundida el 2 y 3 de septiembre de 2026 por @OtongoMX. • Comisiones revisadas: Agua Potable y Alcantarillado, Desarrollo Económico, Atención a Pueblos Indígenas y",
-                url: "notas/2026-12-02-nota-09.html"
-            },
-            {
-                meta: "ENTREGA 10 • ENTREGA 10",
-                titulo: "Reserva por 5 años de obras en Tenango y Chilijapa",
-                resumen: "Mediante el acta AMTG/UTM/2026/005 del 3 de septiembre de 2026, el Ayuntamiento clasificó información vinculada al Folio PNT 130224600003026, impugnada vía RRAI 659/2026.",
-                claves: "Acta AMTG/UTM/2026/005: Acuerdo de reserva por 5 años emitido en la Quinta Sesión Extraordinaria (3 de septiembre de 2026). • Folio PNT 130224600003026: Solicitud de acceso sobre proyectos y ejecución de obras en las loc",
-                url: "notas/2026-12-02-nota-10.html"
-            },
-            {
-                meta: "ENTREGA 11 • ENTREGA 11",
-                titulo: "Promoción incidental en expediente CDHEH VT.H-0158-26 y CNDH",
-                resumen: "El 30 de septiembre y 1 de octubre de 2026 se formalizó e ingresó el escrito incidental ante Presidencia de la CDHEH, SECONTRALORÍA y CNDH bajo el Folio 79930/2026.",
-                claves: "Expediente CDHEH VT.H-0158-26: Escrito de Promoción de Incidentes, Unificación de Cuadernos y Copias Certificadas (30 sep 2026). • Remisión oficial (1 oct 2026, 08:32 a. m.): Ingreso dirigido a Presidencia de la CDHEH co",
-                url: "notas/2026-12-02-nota-11.html"
-            },
-            {
-                meta: "ENTREGA 12 • ENTREGA 12",
-                titulo: "Auditoría ciudadana a 10 años de presupuesto y archivos",
-                resumen: "El 4 de octubre de 2026 el Colectivo Azcapaltin emitió un Comunicado de Observación y Contraloría Social invocando la Ley General de Archivos ante el Ayuntamiento.",
-                claves: "Comunicado del 4 de octubre de 2026: Observación y Contraloría Social difundida por Colectivo Azcapaltin y @OtongoMX. • Periodo auditado: Bloque sistemático de solicitudes PNT sobre 10 años de ejercicio presupuestal y do",
-                url: "notas/2026-12-02-nota-12.html"
-            },
-            {
-                meta: "ENTREGA 13 • ENTREGA 13",
-                titulo: "Réplicas oficiales y dictamen de metadatos en VT.H-0158-26",
-                resumen: "El 14 de octubre de 2026 convergieron posicionamientos públicos de funcionarios municipales y el cierre técnico (17:23 CST) de metadatos gráficos para el expediente VT.H-0158-26.",
-                claves: "Corte técnico (14 oct 2026, 17:09 y 17:23 CST): Auditoría archivística y consolidación de matriz de metadatos gráficos. • Expediente VT.H-0158-26: Integración formal del dictamen de autenticidad de capturas de pantalla e",
-                url: "notas/2026-12-02-nota-13.html"
-            },
-            {
-                meta: "ENTREGA 14 • ENTREGA 14",
-                titulo: "Cobertura estatal sobre fiscalización de apoyos en Acuimantla",
-                resumen: "El 22 de octubre de 2026 los medios La Airosa y Criterio Hidalgo reportaron requerimientos de información dirigidos a fiscalizar apoyos vinculados a la regidora Juana Campos Torres.",
-                claves: "Cobertura periodística (22 oct 2026): Publicaciones en los medios estatales La Airosa y Criterio Hidalgo. • Sujeto fiscalizado: Solicitudes de transparencia sobre apoyos económicos en Acuimantla vinculados a la regidora ",
-                url: "notas/2026-12-02-nota-14.html"
-            },
-            {
-                meta: "ENTREGA 15 • ENTREGA 15",
-                titulo: "Oficio público de interlocución dirigido a Compañía Minera Autlán",
-                resumen: "El 10 de noviembre de 2026 el diario Criterio Hidalgo reportó el envío de un oficio público de interlocución territorial por parte del Colectivo Azcapaltin y Lugar de Hormigas.",
-                claves: "Fecha del registro (10 nov 2026): Reporte hemerográfico publicado en el diario estatal Criterio Hidalgo. • Actores involucrados: Colectivo Azcapaltin y Lugar de Hormigas como remitentes; Compañía Minera Autlán como desti",
-                url: "notas/2026-12-02-nota-15.html"
-            },
-            {
-                meta: "ENTREGA 16 • ENTREGA 16",
-                titulo: "Queja ante CONAPRED y admisión de recursos RRAI en agosto 2026",
-                resumen: "En agosto de 2026 se documentaron gestiones ante CONAPRED (12 y 20 de agosto) y la admisión de los recursos RRAI 659/2026 y RRAI 651/2026 (24 de agosto) sobre obras municipales.",
-                claves: "Trámite CONAPRED (12 y 20 ago 2026): Presentación de queja por discriminación (12 ago) y archivo procedimental por ratificación (20 ago) con derechos a salvo. • Admisión RRAI 659/2026 y RRAI 651/2026 (24 ago 2026): Admis",
-                url: "notas/2026-12-03-nota-16.html"
-            },
-            {
-                meta: "ENTREGA 17 • ENTREGA 17",
-                titulo: "Oficio V4/058032 de la CNDH y consulta previa en Huejutla",
-                resumen: "El 15 de octubre de 2026 la CNDH emitió el Oficio V4/058032 (CNDH/4/2026/2820/R) sobre la consulta de Huejutla del 27 de septiembre, remitiendo al INPI y dando vista a SEGOB y CJEF.",
-                claves: "Consulta Regional en Huejutla (27 y 28 sep 2026): Asamblea regional y denuncia urgente enviada a la CNDH bajo reserva de identidad sobre traducción y pertinencia cultural. • Oficio V4/058032 (15 oct 2026): Emitido por la",
-                url: "notas/2026-12-03-nota-17.html"
-            },
-            {
-                meta: "ENTREGA 18 • ENTREGA 18",
-                titulo: "Actuaciones en CDHEH, folio 3826 y debate en octubre de 2026",
-                resumen: "Entre el 8 y el 13 de octubre de 2026 se documentaron oficios en CNDH y CDHEH, respuesta sobre Proyecto Yolitli (folio 3826), exhorto al Art. 141 y declaraciones públicas.",
-                claves: "Folio 3826 y CNDH 79930/2026 (8 oct 2026): Respuesta municipal sobre Proyecto Yolitli (folio 3826) y ratificación/canalización en CNDH (Oficio 050236). • Folio 130226900004926 (9 oct 2026): Confirmación de investigación ",
-                url: "notas/2026-12-03-nota-18.html"
-            },
-            {
-                meta: "ENTREGA 19 • ENTREGA 19",
-                titulo: "Respaldo de cabildos a Visitaduría en Molango y gestión legislativa",
-                resumen: "En noviembre de 2026 se documentó un exhorto a la LXVI Legislatura de Hidalgo y acuerdos de cabildo en Lolotla (10 nov) y Xochicoatlán (18 nov) sobre la Visitaduría en Molango.",
-                claves: "Cabildos en la Sierra Alta (10 y 18 nov 2026): Votaciones en Lolotla (10 nov, 11–0) y Xochicoatlán (18 nov, 10–0, encabezado por Erik José Ramírez Montaño) respaldando el regreso de la Visitaduría en Molango. • Gestión a",
-                url: "notas/2026-12-03-nota-19.html"
-            },
-            {
-                meta: "ENTREGA 20 • ENTREGA 20",
-                titulo: "Hechos del 14 de noviembre, Causa Penal 1634/2026 y CNDH/CDHEH",
-                resumen: "La madrugada del 14 de noviembre ocurrió un ataque en Acoxcatlán con dos policías fallecidos; entre el 23 y el 27 de noviembre se reportaron imputaciones, remisión a CNDH y queja en CDHEH.",
-                claves: "Hechos del 14 de noviembre de 2026: Ataque armado contra el domicilio del alcalde en Acoxcatlán; fallecieron los policías preventivos Luis Alfredo Bautista Ortiz y Samuel Flores. • Causa Penal 1634/2026 (23–27 nov 2026):",
-                url: "notas/2026-12-03-nota-20.html"
-            },
-            {
-                meta: "ENTREGA 21 • ENTREGA 21",
-                titulo: "Reserva de siete obras FAISMUN 2024 y cierre en Lolotla",
-                resumen: "Entre el 26 y el 28 de noviembre de 2026 se documentaron el cierre del folio 130221900002826 en Lolotla y señalamientos sobre siete obras del FAISMUN 2024 por $23,342,760.34 en Tepehuacán.",
-                claves: "Siete obras FAISMUN 2024 ($23,342,760.34 MXN): Cobertura estatal (27 nov) y señalamientos (28 nov) sobre reserva por cinco años en Tepehuacán y falta de actas de entrega-recepción/finiquito en dos contratos. • Folio 1302",
-                url: "notas/2026-12-03-nota-21.html"
-            },
-            {
-                meta: "ENTREGA 22 • ENTREGA 22",
-                titulo: "Solicitudes PNT federales y legislativas del 1 de diciembre de 2026",
-                resumen: "El 1 de diciembre de 2026 se registraron folios PNT ante INPI, SEGOB, CJEF y Cámara de Diputados sobre la consulta de Huejutla, el oficio V4/058032 y derechos de pueblos indígenas.",
-                claves: "Folios INPI / SEGOB / CJEF (1 dic 2026): PNT 340009700046526, 340026200251326 y 340010700031026 sobre Consulta Previa en Huejutla (27 sep 2026) y oficio V4/058032 (plazo: 30 dic 2026; prórroga: 13 ene 2027). • Folio Cáma",
-                url: "notas/2026-12-03-nota-22.html"
             }
         ];
 
-
         let indiceNotaActual = 0;
 
-        function renderizarNota() {
-            const nota = notasEdicion[indiceNotaActual];
+        function renderNota() {
+            if (!notasEdicion.length) return;
+            const n = notasEdicion[indiceNotaActual];
             document.getElementById('nota-contador').innerText = `NOTA ${indiceNotaActual + 1} / ${notasEdicion.length}`;
-            document.getElementById('nota-meta').innerText = nota.meta;
-            document.getElementById('nota-titulo').innerText = nota.titulo;
-            document.getElementById('nota-resumen').innerText = nota.resumen;
-            document.getElementById('nota-claves').innerText = `Claves: ${nota.claves}`;
-            document.getElementById('nota-enlace-completo').href = nota.url;
+            document.getElementById('nota-meta').innerText = n.meta;
+            document.getElementById('nota-titulo').innerText = n.titulo;
+            document.getElementById('nota-resumen').innerText = n.resumen;
+            document.getElementById('nota-claves').innerText = n.claves;
+            document.getElementById('nota-enlace-completo').href = n.url;
 
-            document.getElementById('btn-prev-nota').disabled = (indiceNotaActual === 0);
-            document.getElementById('btn-next-nota').disabled = (indiceNotaActual === notasEdicion.length - 1);
+            document.getElementById('btn-prev-nota').disabled = indiceNotaActual === 0;
+            document.getElementById('btn-next-nota').disabled = indiceNotaActual === notasEdicion.length - 1;
         }
 
-        function cambiarNota(paso) {
-            const nuevoIndice = indiceNotaActual + paso;
-            if (nuevoIndice >= 0 && nuevoIndice < notasEdicion.length) {
-                indiceNotaActual = nuevoIndice;
-                renderizarNota();
+        function cambiarNota(delta) {
+            const nuevo = indiceNotaActual + delta;
+            if (nuevo >= 0 && nuevo < notasEdicion.length) {
+                indiceNotaActual = nuevo;
+                renderNota();
             }
         }
-        renderizarNota();
 
-        // 3. EFEMÉRIDES TÉCNICAS (RELATORÍA GENERAL)
-        const efemeridesRelatoria = {
-            "12-02": {
-                tag: "02 DIC • NORMATIVA",
-                titulo: "Consolidación del Acervo Digital Abierto (v2.0)",
-                texto: "Estandarización de protocolos de anonimización (Hard Guardrails) y estructuración pública del repositorio Expediente Sierra Alta para consulta ciudadana libre."
-            },
-            "03-15": {
-                tag: "15 MAR • COMUNIDAD",
-                titulo: "Fundación de la Plataforma Lugar de Hormigas (2017)",
-                texto: "Inicio de labores de periodismo comunitario, atención ciudadana y registro territorial desde Otongo, Tepehuacán de Guerrero, Hidalgo."
-            },
-            "04-22": {
-                tag: "22 ABR • AMBIENTAL",
-                titulo: "Marco de Protección del Bosque Mesófilo y Acuerdo de Escazú",
-                texto: "Adopción de estándares internacionales de acceso a la información ambiental y participación pública en la defensa de la UGA XIV."
-            },
-            "default": {
-                tag: "RELATORÍA GENERAL",
-                titulo: "Trazabilidad Documental y Soberanía Cívica en la Sierra Alta",
-                texto: "El Colectivo Azcapaltin mantiene activo el monitoreo permanente mediante la Plataforma Nacional de Transparencia (PNT) y el seguimiento de medidas cautelares ante organismos de derechos humanos."
-            }
-        };
-
-        function cargarEfemeride() {
-            const mes = String(hoy.getMonth() + 1).padStart(2, '0');
-            const dia = String(hoy.getDate()).padStart(2, '0');
-            const registro = efemeridesRelatoria[`${mes}-${dia}`] || efemeridesRelatoria["default"];
-            document.getElementById('efemeride-tag').innerText = registro.tag;
-            document.getElementById('efemeride-titulo').innerText = registro.titulo;
-            document.getElementById('efemeride-texto').innerText = registro.texto;
-        }
-        cargarEfemeride();
-
-        // 4. COPIAR DIRECCIÓN MONERO (XMR)
         function copyXMR() {
-            const address = document.getElementById('xmr-address').innerText.trim();
-            navigator.clipboard.writeText(address);
-            const btnText = document.getElementById('copy-btn-text');
-            btnText.innerText = '¡DIRECCIÓN COPIADA!';
-            setTimeout(() => {
-                btnText.innerText = 'Copiar Dirección XMR';
-            }, 2000);
+            const addr = document.getElementById('xmr-address').innerText.trim();
+            navigator.clipboard?.writeText(addr).then(() => {
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.innerText = 'Dirección Copiada';
+                setTimeout(() => { btnText.innerText = 'Copiar Dirección XMR'; }, 2000);
+            });
         }
 
-        // 5. CUENTA REGRESIVA ELECTORAL
-        const targetDate = new Date("June 6, 2027 00:00:00").getTime();
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const difference = targetDate - now;
-            if (difference > 0) {
-                document.getElementById('days').innerText = String(Math.floor(difference / (1000 * 60 * 60 * 24))).padStart(2, '0');
-                document.getElementById('hours').innerText = String(Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
-                document.getElementById('minutes').innerText = String(Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
-                document.getElementById('seconds').innerText = String(Math.floor((difference % (1000 * 60)) / 1000)).padStart(2, '0');
-            }
-        }
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
+        actualizarRelojYFecha();
+        actualizarTemperatura();
+        actualizarBarraElectoral();
+        renderNota();
+
+        setInterval(() => {
+            actualizarRelojYFecha();
+            actualizarBarraElectoral();
+        }, 1000);
+
+        setInterval(actualizarTemperatura, 15 * 60 * 1000);
     </script>
 </body>
 </html>
