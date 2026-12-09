@@ -92,10 +92,8 @@
 </head>
 <body class="font-serif bg-papel text-tinta selection:bg-yolitli selection:text-papel">
 
-    <!-- MÓDULO DE MENÚ ADAPTABLE -->
     <div id="menu-azcapaltin"></div>
 
-    <!-- BARRA SUPERIOR -->
     <header class="sticky top-0 z-30 bg-papel/95 backdrop-blur border-b-2 border-tinta">
         <div class="max-w-6xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
             <div class="flex items-center gap-3">
@@ -108,7 +106,7 @@
             </div>
             <div class="flex items-center gap-2">
                 <span id="azc-mapa-resumen-conteo" class="bg-white border border-tinta px-2.5 py-1 text-[11px]">
-                    Leyendo menciones...
+                    Contando menciones...
                 </span>
                 <a href="../mapa-hidalgo-listo.json" target="_blank" rel="noopener noreferrer"
                    class="bg-tinta text-papel hover:bg-yolitli px-2.5 py-1 text-[10px] uppercase font-bold transition">
@@ -120,7 +118,6 @@
 
     <main class="max-w-6xl mx-auto px-4 sm:px-8 py-6 space-y-6">
 
-        <!-- ENCABEZADO EDITORIAL -->
         <section class="text-center pb-4 double-rule-bottom">
             <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-yolitli font-bold mb-1">
                 Colectivo Azcapaltin &bull; Proyecto Yolitli &bull; Lugar de Hormigas
@@ -129,11 +126,10 @@
                 Cartografía de Menciones Municipales en Hidalgo
             </h1>
             <p class="font-mono text-xs text-zinc-700 mt-2">
-                Conteo acumulado en las notas del expediente &bull; Escala de 7 rangos cromáticos
+                Sincronizado con el índice de notas (RSS / Portada) &bull; Escala de 7 rangos cromáticos
             </p>
         </section>
 
-        <!-- LEYENDA DE 7 RANGOS -->
         <section class="border-2 border-tinta bg-white p-4">
             <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-700 font-bold mb-2">
                 Escala de menciones acumuladas en todas las notas
@@ -170,7 +166,6 @@
             </div>
         </section>
 
-        <!-- MAPA + DETALLE Y RANKING -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-8 azc-mapa-canvas-wrap">
                 <div id="azc-mapa-estado" class="font-mono text-xs text-zinc-700 p-6 text-center">
@@ -200,7 +195,7 @@
                         Municipios con Menciones
                     </h2>
                     <ul id="azc-ranking-municipios" class="space-y-1.5 max-h-80 overflow-y-auto pr-1 font-mono text-xs">
-                        <li class="text-zinc-500">Sin datos cargados aún.</li>
+                        <li class="text-zinc-500">Calculando...</li>
                     </ul>
                 </div>
             </aside>
@@ -232,15 +227,14 @@
                 "Zimapán"
             ];
 
-            const ALIAS_MUNICIPIOS = {
+            // Variantes cortas habituales en notas que mapean al municipio oficial
+            const PALABRAS_CLAVE_A_MUNICIPIO = {
                 "huejutla": "Huejutla de Reyes",
                 "tepehuacan": "Tepehuacán de Guerrero",
                 "molango": "Molango de Escamilla",
                 "pachuca": "Pachuca de Soto",
                 "tulancingo": "Tulancingo de Bravo",
                 "tula": "Tula de Allende",
-                "mineral de la reforma": "Pachuca de Soto",
-                "real del monte": "Mineral del Monte",
                 "zacualtipan": "Zacualtipán de Ángeles",
                 "ixmiquilpan": "Ixmiquilpan",
                 "metztitlan": "Metztitlán",
@@ -256,8 +250,6 @@
                 "orizatlan": "San Felipe Orizatlán",
                 "tenango": "Tenango de Doria",
                 "huehuetla": "Huehuetla",
-                "san bartolo": "San Bartolo Tutotepec",
-                "agua blanca": "Agua Blanca de Iturbide",
                 "huasca": "Huasca de Ocampo",
                 "acaxochitlan": "Acaxochitlán",
                 "cuautepec": "Cuautepec de Hinojosa",
@@ -268,10 +260,16 @@
                 "tasquillo": "Tasquillo",
                 "tecozautla": "Tecozautla",
                 "nopala": "Nopala de Villagrán",
-                "tepeji": "Tepeji del Río de Ocampo"
+                "tepeji": "Tepeji del Río de Ocampo",
+                "actopan": "Actopan",
+                "apan": "Apan",
+                "tizayuca": "Tizayuca",
+                "zempoala": "Zempoala",
+                "epazoyucan": "Epazoyucan",
+                "singuilucan": "Singuilucan"
             };
 
-            function normalizarTexto(str) {
+            function normalizar(str) {
                 return String(str || "")
                     .normalize("NFD")
                     .replace(/[\u0300-\u036f]/g, "")
@@ -279,10 +277,6 @@
                     .replace(/[^a-z0-9\s]/g, " ")
                     .replace(/\s+/g, " ")
                     .trim();
-            }
-
-            function escaparRegex(str) {
-                return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
             }
 
             function obtenerEstiloPorMenciones(n) {
@@ -295,25 +289,102 @@
                 return { fill: "#141413", text: "#F7F5F0", rango: "32+ menciones (Negro)" };
             }
 
-            function extraerNombreMunicipioProp(props = {}) {
-                const candidatos = [
-                    props.NOMGEO, props.nomgeo, props.NOMBRE, props.nombre,
-                    props.NAME, props.name, props.NOM_MUN, props.nom_mun,
-                    props.MUNICIPIO, props.municipio, props.MPIO, props.mpio
-                ];
-                for (const c of candidatos) {
-                    if (typeof c === "string" && c.trim()) return c.trim();
+            // Mismo enfoque que renderizarTop10Palabras() en index.html:
+            // Lee ../rss.xml (y respaldo ../index.html), tokeniza palabras y suma coincidencias
+            async function contarPalabrasMunicipiosComoIndex() {
+                const frecuenciasPalabras = new Map();
+                const textosNotas = [];
+
+                try {
+                    const respRss = await fetch("../rss.xml", { cache: "no-store" });
+                    if (respRss.ok) {
+                        const xmlText = await respRss.text();
+                        const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+                        doc.querySelectorAll("item").forEach((item) => {
+                            const titulo = item.querySelector("title")?.textContent || "";
+                            const desc = item.querySelector("description")?.textContent || "";
+                            textosNotas.push(`${titulo} ${desc}`);
+                        });
+                    }
+                } catch (e) {}
+
+                // Si rss.xml estuviera vacío, lee bloques de notasEdicion desde ../index.html
+                if (!textosNotas.length) {
+                    try {
+                        const respIdx = await fetch("../index.html", { cache: "no-store" });
+                        if (respIdx.ok) {
+                            const htmlIdx = await respIdx.text();
+                            const docIdx = new DOMParser().parseFromString(htmlIdx, "text/html");
+                            docIdx.querySelectorAll("script").forEach((sc) => {
+                                if (sc.textContent.includes("notasEdicion")) {
+                                    textosNotas.push(sc.textContent);
+                                }
+                            });
+                        }
+                    } catch (e) {}
                 }
-                return "Municipio sin nombre";
+
+                // Tokenización idéntica al contador de palabras de index.html
+                const textoCompletoNorm = normalizar(textosNotas.join(" "));
+                textoCompletoNorm.split(/\s+/).forEach((palabra) => {
+                    if (palabra.length >= 4) {
+                        frecuenciasPalabras.set(palabra, (frecuenciasPalabras.get(palabra) || 0) + 1);
+                    }
+                });
+
+                const conteoPorMunicipio = new Map();
+                MUNICIPIOS_HIDALGO.forEach((m) => {
+                    conteoPorMunicipio.set(normalizar(m), 0);
+                });
+
+                // 1) Sumar coincidencias por palabra clave / alias (ej. "tepehuacan" -> 9, "huejutla", "molango", "lolotla", "xochicoatlan")
+                Object.entries(PALABRAS_CLAVE_A_MUNICIPIO).forEach(([clavePalabra, oficial]) => {
+                    const cuenta = frecuenciasPalabras.get(normalizar(clavePalabra)) || 0;
+                    if (cuenta > 0) {
+                        const canon = normalizar(oficial);
+                        conteoPorMunicipio.set(canon, (conteoPorMunicipio.get(canon) || 0) + cuenta);
+                    }
+                });
+
+                // 2) Sumar coincidencias exactas de municipios compuestos que no estén en el mapa corto
+                const padded = ` ${textoCompletoNorm} `;
+                MUNICIPIOS_HIDALGO.forEach((m) => {
+                    const canon = normalizar(m);
+                    if ((conteoPorMunicipio.get(canon) || 0) === 0 && canon.includes(" ")) {
+                        const partes = padded.split(` ${canon} `);
+                        if (partes.length > 1) {
+                            conteoPorMunicipio.set(canon, partes.length - 1);
+                        }
+                    }
+                });
+
+                return conteoPorMunicipio;
+            }
+
+            function extraerNombreMunicipioProp(props = {}) {
+                for (const key of Object.keys(props)) {
+                    const k = key.toUpperCase();
+                    if (["NOMGEO", "NOMBRE", "NAME", "NOM_MUN", "MUNICIPIO", "MPIO", "NOM_MPIO"].includes(k)) {
+                        const val = props[key];
+                        if (typeof val === "string" && val.trim()) return val.trim();
+                    }
+                }
+                // Si el GeoJSON usa otra clave string no numérica, toma el primer texto largo legible
+                for (const val of Object.values(props)) {
+                    if (typeof val === "string" && val.trim().length >= 4 && !/^\d+$/.test(val.trim())) {
+                        return val.trim();
+                    }
+                }
+                return "Municipio";
             }
 
             function resolverCanonico(nombreProp) {
-                const norm = normalizarTexto(nombreProp);
-                const exacto = MUNICIPIOS_HIDALGO.find((m) => normalizarTexto(m) === norm);
+                const norm = normalizar(nombreProp);
+                const exacto = MUNICIPIOS_HIDALGO.find((m) => normalizar(m) === norm);
                 if (exacto) return exacto;
-                if (ALIAS_MUNICIPIOS[norm]) return ALIAS_MUNICIPIOS[norm];
+                if (PALABRAS_CLAVE_A_MUNICIPIO[norm]) return PALABRAS_CLAVE_A_MUNICIPIO[norm];
                 for (const m of MUNICIPIOS_HIDALGO) {
-                    const mNorm = normalizarTexto(m);
+                    const mNorm = normalizar(m);
                     if (mNorm.includes(norm) || norm.includes(mNorm)) return m;
                 }
                 return nombreProp;
@@ -365,71 +436,22 @@
                 return "";
             }
 
-            async function cargarDatosMapa() {
-                const precalculados = ["../mapa-hidalgo-listo.json", "./mapa-hidalgo-listo.json", "/mapa-hidalgo-listo.json"];
-                for (const ruta of precalculados) {
-                    try {
-                        const resp = await fetch(ruta, { cache: "no-store" });
-                        if (resp.ok) {
-                            const data = await resp.json();
-                            if (Array.isArray(data?.features) && data.features.length) {
-                                return { geojson: data, precalculado: true };
-                            }
-                        }
-                    } catch (e) {}
-                }
-
-                const originales = [
+            async function cargarGeoJson() {
+                const rutas = [
+                    "../mapa-hidalgo-listo.json",
                     "../inventario/mapas/13_Hidalgo.json",
-                    "../inventario/mapas/MX-HID.json",
-                    "../MX-HID_2.json",
-                    "../MX-HID.json"
+                    "../inventario/mapas/MX-HID.json"
                 ];
-                for (const ruta of originales) {
+                for (const ruta of rutas) {
                     try {
                         const resp = await fetch(ruta, { cache: "no-store" });
                         if (resp.ok) {
                             const data = await resp.json();
-                            if (Array.isArray(data?.features) && data.features.length) {
-                                return { geojson: data, precalculado: false };
-                            }
+                            if (Array.isArray(data?.features) && data.features.length) return data;
                         }
                     } catch (e) {}
                 }
-                throw new Error("No se encontró ../mapa-hidalgo-listo.json ni el GeoJSON en ../inventario/mapas/.");
-            }
-
-            async function contarDesdeRssFallback() {
-                const partes = [];
-                try {
-                    const resp = await fetch("../rss.xml", { cache: "no-store" });
-                    if (resp.ok) {
-                        const xml = await resp.text();
-                        const doc = new DOMParser().parseFromString(xml, "text/xml");
-                        doc.querySelectorAll("item").forEach((it) => {
-                            partes.push(it.querySelector("title")?.textContent || "", it.querySelector("description")?.textContent || "");
-                        });
-                    }
-                } catch (e) {}
-                const txt = " " + normalizarTexto(partes.join(" ")) + " ";
-                const mapa = new Map();
-                MUNICIPIOS_HIDALGO.forEach((m) => {
-                    const canon = normalizarTexto(m);
-                    const rx = new RegExp(`(?<!\\w)${escaparRegex(canon)}(?!\\w)`, "g");
-                    mapa.set(canon, (txt.match(rx) || []).length);
-                });
-                Object.entries(ALIAS_MUNICIPIOS).forEach(([alias, oficial]) => {
-                    const aNorm = normalizarTexto(alias);
-                    const oNorm = normalizarTexto(oficial);
-                    const rx = new RegExp(`(?<!\\w)${escaparRegex(aNorm)}(?!\\w)`, "g");
-                    const hallados = (txt.match(rx) || []).length;
-                    if (hallados) {
-                        const base = mapa.get(oNorm) || 0;
-                        const extra = oNorm.includes(aNorm) && oNorm !== aNorm ? Math.max(0, hallados - base) : hallados;
-                        mapa.set(oNorm, base + extra);
-                    }
-                });
-                return mapa;
+                throw new Error("No se pudo cargar el archivo del mapa.");
             }
 
             async function inicializar() {
@@ -453,10 +475,12 @@
                 }
 
                 try {
-                    const { geojson, precalculado } = await cargarDatosMapa();
-                    const conteoFallback = precalculado ? null : await contarDesdeRssFallback();
-                    const bounds = calcularBounds(geojson.features);
+                    const [geojson, conteoMunicipios] = await Promise.all([
+                        cargarGeoJson(),
+                        contarPalabrasMunicipiosComoIndex()
+                    ]);
 
+                    const bounds = calcularBounds(geojson.features);
                     svgEl.innerHTML = "";
                     const lista = [];
 
@@ -464,9 +488,8 @@
                         const props = feat.properties || {};
                         const nombreProp = extraerNombreMunicipioProp(props);
                         const nombreMostrado = resolverCanonico(nombreProp);
-                        const total = (precalculado && typeof props.MENCIONES_NOTAS === "number")
-                            ? props.MENCIONES_NOTAS
-                            : (conteoFallback?.get(normalizarTexto(nombreMostrado)) || conteoFallback?.get(normalizarTexto(nombreProp)) || 0);
+                        const canonNorm = normalizar(nombreMostrado);
+                        const total = conteoMunicipios.get(canonNorm) || (typeof props.MENCIONES_NOTAS === "number" ? props.MENCIONES_NOTAS : 0);
 
                         const estilo = obtenerEstiloPorMenciones(total);
                         const d = geometriaAPathD(feat.geometry, bounds, 800, 600, 24);
@@ -525,7 +548,7 @@
 
                     if (rankingEl) {
                         if (!conMenciones.length) {
-                            rankingEl.innerHTML = `<li class="text-zinc-600">No hay municipios con menciones registradas aún.</li>`;
+                            rankingEl.innerHTML = `<li class="text-zinc-600">No se detectaron menciones en rss.xml ni en index.html.</li>`;
                         } else {
                             rankingEl.innerHTML = conMenciones.map((m) => `
                                 <li class="flex items-center justify-between gap-2 border-b border-borde pb-1">
