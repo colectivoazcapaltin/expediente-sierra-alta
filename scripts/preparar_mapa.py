@@ -1,3 +1,4 @@
+import html
 import json
 import re
 import unicodedata
@@ -66,7 +67,8 @@ ALIAS_MUNICIPIOS = {
 
 
 def normalizar(texto: str) -> str:
-    s = unicodedata.normalize("NFD", str(texto or ""))
+    decodificado = html.unescape(str(texto or ""))
+    s = unicodedata.normalize("NFD", decodificado)
     s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
     s = re.sub(r"[^a-zA-Z0-9\s]", " ", s.lower())
     return re.sub(r"\s+", " ", s).strip()
@@ -77,14 +79,20 @@ def recoletar_texto_notas() -> str:
     carpeta_notas = RAIZ / "notas"
     if carpeta_notas.exists():
         for html_file in sorted(carpeta_notas.glob("*.html")):
-            if html_file.name.lower() == "menu.html":
+            if html_file.name.lower() in {"menu.html", "maps.html"}:
                 continue
-            txt = re.sub(r"<[^>]+>", " ", html_file.read_text(encoding="utf-8", errors="ignore"))
-            partes.append(txt)
+            raw_html = html_file.read_text(encoding="utf-8", errors="ignore")
+            # Quitar scripts y estilos antes de limpiar etiquetas
+            sin_script = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw_html, flags=re.S | re.I)
+            txt = re.sub(r"<[^>]+>", " ", sin_script)
+            partes.append(html.unescape(txt))
 
-    rss_file = RAIZ / "rss.xml"
-    if rss_file.exists():
-        partes.append(rss_file.read_text(encoding="utf-8", errors="ignore"))
+    for archivo_extra in ["rss.xml", "index.html"]:
+        p = RAIZ / archivo_extra
+        if p.exists():
+            raw = p.read_text(encoding="utf-8", errors="ignore")
+            sin_script = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S | re.I)
+            partes.append(html.unescape(re.sub(r"<[^>]+>", " ", sin_script)))
 
     return " " + normalizar(" ".join(partes)) + " "
 
@@ -96,7 +104,7 @@ def contar_menciones(texto_norm: str) -> dict[str, int]:
         clave = normalizar(m)
         if not clave:
             continue
-        patron = re.compile(rf"(?<!\w){re.escape(clave)}(?!\w)")
+        patron = re.compile(rf"(?:^|\s){re.escape(clave)}(?=\s|$)")
         conteos[clave] += len(patron.findall(texto_norm))
 
     for alias, oficial in ALIAS_MUNICIPIOS.items():
@@ -104,7 +112,7 @@ def contar_menciones(texto_norm: str) -> dict[str, int]:
         oficial_norm = normalizar(oficial)
         if oficial_norm not in conteos:
             continue
-        patron = re.compile(rf"(?<!\w){re.escape(alias_norm)}(?!\w)")
+        patron = re.compile(rf"(?:^|\s){re.escape(alias_norm)}(?=\s|$)")
         hallados = len(patron.findall(texto_norm))
         if hallados:
             extra = max(0, hallados - conteos[oficial_norm]) if alias_norm in oficial_norm and alias_norm != oficial_norm else hallados
@@ -134,9 +142,7 @@ def buscar_geojson() -> Path:
     for p in candidatos:
         if p.exists():
             return p
-    raise FileNotFoundError(
-        "No se encontró GeoJSON de Hidalgo en inventario/mapas/ (13_Hidalgo.json / MX-HID.json) ni en la raíz."
-    )
+    raise FileNotFoundError("No se encontró GeoJSON de Hidalgo.")
 
 
 def extraer_features(data) -> list[dict]:
@@ -191,7 +197,10 @@ def main():
 
     destino = RAIZ / "mapa-hidalgo-listo.json"
     destino.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"Fuente: {ruta_geo.name} -> Generado: {destino} ({destino.stat().st_size / 1024:.1f} KB, {len(features_salida)} municipios)")
+
+    top = sorted(conteos.items(), key=lambda x: x[1], reverse=True)[:10]
+    print(f"Fuente: {ruta_geo.name} -> Generado: {destino} ({destino.stat().st_size / 1024:.1f} KB)")
+    print("Top menciones:", [(k, v) for k, v in top if v > 0])
 
 
 if __name__ == "__main__":
