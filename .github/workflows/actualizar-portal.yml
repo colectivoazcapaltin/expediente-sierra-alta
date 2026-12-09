@@ -28,15 +28,14 @@ jobs:
 
       - name: Actualizar menu-rutas.json desde carpetas del repositorio
         run: python3 scripts/generar-rutas.py
-        
-        - name: Precalcular menciones y geometría del mapa de Hidalgo
-  run: python3 scripts/preparar_mapa.py
-  
+
+      - name: Precalcular menciones y geometría del mapa de Hidalgo
+        run: python3 scripts/preparar_mapa.py
 
       - name: Guardar cambios automáticos en main
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Portal"
-          git add index.html rss.xml sitemap.xml menu-rutas.json
-          git diff --staged --quiet || git commit -m "chore: actualizar index, rss, sitemap y menu-rutas"
+          git add index.html rss.xml sitemap.xml menu-rutas.json mapa-hidalgo-listo.json
+          git diff --staged --quiet || git commit -m "chore: actualizar portal, menu-rutas y mapa de Hidalgo"
           git push
