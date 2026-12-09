@@ -83,8 +83,9 @@
         <!-- CINTILLO SECUNDARIO -->
         <div class="flex flex-wrap justify-between items-center text-[11px] font-mono uppercase tracking-wider text-zinc-700 border-b border-tinta pb-2 mb-4 gap-2">
             <div>EDICIÓN DIGITAL ABIERTA &bull; REPOSITORIO PÚBLICO</div>
-            <div class="flex items-center gap-3">
-                <a href="#top-palabras-clave" class="hover:underline font-semibold text-yolitli">TOP 10 TÉRMINOS</a>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="#mapa-sitio-notas" class="hover:underline font-semibold text-yolitli">ÍNDICE DE NOTAS</a>
+                <a href="#top-palabras-clave" class="hover:underline font-semibold text-tinta">TOP 10</a>
                 <a href="#ficha-contacto" class="hover:underline font-semibold text-tinta">CONTACTO</a>
                 <span>CLAVE: <strong class="bg-tinta text-papel px-1.5 py-0.5">AZC-YOL-V2</strong></span>
             </div>
@@ -162,7 +163,7 @@
                         </span>
                         <div class="flex items-center gap-2">
                             <span id="filtro-activo-badge" class="hidden font-mono text-[10px] bg-dorado text-white px-2 py-0.5"></span>
-                            <button id="btn-limpiar-filtro" onclick="limpiarFiltroPalabra()"
+                            <button id="btn-limpiar-filtro" type="button" onclick="limpiarFiltroPalabra()"
                                     class="hidden font-mono text-[10px] border border-tinta bg-papel px-2 py-0.5 hover:bg-tinta hover:text-papel">
                                 Ver todas
                             </button>
@@ -181,16 +182,16 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-borde font-mono text-xs">
                         <div class="flex items-center gap-2">
-                            <button id="btn-prev-nota" onclick="cambiarNota(-1)"
+                            <button id="btn-prev-nota" type="button" onclick="cambiarNota(-1)"
                                     class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-3 py-1.5 transition disabled:opacity-40">
                                 &larr; Anterior
                             </button>
-                            <button id="btn-next-nota" onclick="cambiarNota(1)"
+                            <button id="btn-next-nota" type="button" onclick="cambiarNota(1)"
                                     class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-3 py-1.5 transition disabled:opacity-40">
                                 Siguiente &rarr;
                             </button>
                         </div>
-                        <a id="nota-enlace-completo" href="notas/2026-12-02-nota-01.html"
+                        <a id="nota-enlace-completo" href="notas/2026-12-08-nota-19.html"
                            class="bg-yolitli text-papel hover:bg-tinta px-3 py-1.5 font-bold transition">
                             Leer nota completa &rarr;
                         </a>
@@ -215,6 +216,51 @@
                     <p class="font-mono text-[10px] text-zinc-600 mt-2">
                         Frecuencia calculada sobre títulos, resúmenes y claves de las notas cargadas (excluyendo palabras conectoras).
                     </p>
+                </section>
+
+                <!-- ZONA ACTUALIZABLE DESDE ARCHIVO EXTERNO (notas/menu.html) -->
+                <section id="modulo-menu-externo" class="border-2 border-dashed border-tinta bg-white/80 p-4">
+                    <div class="flex flex-wrap items-center justify-between border-b border-borde pb-2 mb-3 gap-2">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-yolitli">
+                            <i class="fa-solid fa-puzzle-piece mr-1"></i> Módulo Extensible (notas/menu.html)
+                        </span>
+                        <span class="font-mono text-[10px] bg-papel border border-tinta px-2 py-0.5">
+                            CARGA DINÁMICA
+                        </span>
+                    </div>
+                    <div id="contenedor-menu-dinamico" class="text-xs sm:text-sm text-zinc-800">
+                        <p class="font-mono text-[11px] text-zinc-600">
+                            Espacio reservado para herramientas y secciones futuras desde <code class="font-bold">notas/menu.html</code> sin modificar <code class="font-bold">index.html</code>.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- LISTADO COMPLETO DE NOTAS Y MAPA DEL SITIO (AUTOMÁTICO) -->
+                <section id="mapa-sitio-notas" class="border-2 border-tinta bg-white/85 p-4">
+                    <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-4 gap-2">
+                        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-tinta">
+                            <i class="fa-solid fa-sitemap text-yolitli mr-1"></i> Listado de Notas y Mapa del Sitio
+                        </h3>
+                        <span id="contador-total-notas" class="font-mono text-[10px] bg-yolitli text-papel px-2 py-0.5">
+                            0 NOTAS
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                        <div class="md:col-span-7">
+                            <h4 class="font-mono text-[11px] font-bold uppercase text-yolitli mb-2">
+                                Todas las Notas Publicadas
+                            </h4>
+                            <ul id="listado-todas-notas" class="space-y-2 text-xs"></ul>
+                        </div>
+
+                        <div class="md:col-span-5 border-t md:border-t-0 md:border-l border-borde pt-4 md:pt-0 md:pl-4">
+                            <h4 class="font-mono text-[11px] font-bold uppercase text-tinta mb-2">
+                                Mapa del Repositorio y Rutas
+                            </h4>
+                            <ul id="mapa-rutas-sitio" class="space-y-1.5 font-mono text-[11px] text-zinc-800"></ul>
+                        </div>
+                    </div>
                 </section>
 
                 <!-- DESPACHOS DE RED -->
@@ -290,63 +336,105 @@
                     </div>
                 </div>
 
-                <!-- CONTADOR POR ETAPAS DE PROCESO (BARRA AZUL -> AMARILLO -> NARANJA -> ROJO) -->
-                <div class="border border-tinta p-4 bg-papel">
-                    <div class="flex items-center justify-between border-b border-borde pb-2 mb-2">
+                <!-- TERMÓMETRO JURÍDICO-ELECTORAL Y RELOJ DIGITAL -->
+                <section id="termometro-juridico" class="border-2 border-tinta p-4 bg-white shadow-[3px_3px_0px_#141413]">
+                    <div class="flex items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
                         <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider text-tinta">
-                            ⏳ Ventana Operativa por Etapa
+                            🌡️ Termómetro Jurídico-Electoral
                         </h3>
-                        <span id="barra-porcentaje" class="font-mono text-[10px] font-bold text-tinta">100%</span>
+                        <button id="btn-audio-reloj" type="button" onclick="alternarAudioReloj()"
+                                class="font-mono text-[10px] border border-tinta bg-papel hover:bg-tinta hover:text-papel px-2 py-0.5 transition flex items-center gap-1"
+                                title="Activa o silencia el pulso tenue de reloj">
+                            <i id="icono-audio-reloj" class="fa-solid fa-volume-xmark"></i>
+                            <span id="texto-audio-reloj">TIC-TAC: OFF</span>
+                        </button>
                     </div>
 
-                    <div id="etapa-actual-nombre" class="font-mono text-[11px] font-bold text-yolitli mb-2">
-                        Etapa en curso: Calculando...
-                    </div>
-
-                    <!-- Barra que se reduce y cambia de Azul -> Amarillo -> Naranja -> Rojo -->
-                    <div class="w-full bg-white border border-tinta h-5 mb-3 overflow-hidden">
-                        <div id="barra-cuenta-regresiva"
-                             class="h-full transition-all duration-700 ease-out"
-                             style="width: 100%; background-color: #1D4ED8;"></div>
-                    </div>
-
-                    <div class="grid grid-cols-4 gap-1.5 text-center font-mono">
-                        <div class="border border-tinta bg-white py-2">
-                            <span id="days" class="text-lg font-bold text-tinta block">00</span>
-                            <span class="text-[9px] uppercase text-zinc-600">Días</span>
+                    <div id="caja-reloj-digital"
+                         class="bg-zinc-950 text-white border-2 border-tinta p-3 mb-3 text-center transition-colors duration-500">
+                        <div class="flex items-center justify-between font-mono text-[9px] uppercase tracking-widest opacity-80 mb-1">
+                            <span id="reloj-fase-badge">FASE AZUL • ANTESALA</span>
+                            <span id="reloj-cadencia-label">PULSO: 1/MIN</span>
                         </div>
-                        <div class="border border-tinta bg-white py-2">
-                            <span id="hours" class="text-lg font-bold text-tinta block">00</span>
-                            <span class="text-[9px] uppercase text-zinc-600">Hrs</span>
-                        </div>
-                        <div class="border border-tinta bg-white py-2">
-                            <span id="minutes" class="text-lg font-bold text-tinta block">00</span>
-                            <span class="text-[9px] uppercase text-zinc-600">Min</span>
-                        </div>
-                        <div class="border border-tinta bg-white py-2">
-                            <span id="seconds" class="text-lg font-bold text-yolitli block">00</span>
-                            <span class="text-[9px] uppercase text-zinc-600">Seg</span>
+
+                        <div class="grid grid-cols-4 gap-1.5 font-mono">
+                            <div class="bg-black/60 border border-white/15 py-2 px-1">
+                                <span id="days" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                                <span class="text-[9px] uppercase opacity-75 mt-1 block">Días</span>
+                            </div>
+                            <div class="bg-black/60 border border-white/15 py-2 px-1">
+                                <span id="hours" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                                <span class="text-[9px] uppercase opacity-75 mt-1 block">Hrs</span>
+                            </div>
+                            <div class="bg-black/60 border border-white/15 py-2 px-1">
+                                <span id="minutes" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                                <span class="text-[9px] uppercase opacity-75 mt-1 block">Min</span>
+                            </div>
+                            <div class="bg-black/60 border border-white/15 py-2 px-1">
+                                <span id="seconds" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                                <span class="text-[9px] uppercase opacity-75 mt-1 block">Seg</span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Escala visual de 4 etapas -->
-                    <div class="grid grid-cols-4 gap-1 mt-2 font-mono text-[9px] text-center">
-                        <span class="bg-blue-700 text-white py-0.5">AZUL</span>
-                        <span class="bg-amber-600 text-white py-0.5">AMARILLO</span>
-                        <span class="bg-orange-600 text-white py-0.5">NARANJA</span>
-                        <span class="bg-red-700 text-white py-0.5">ROJO</span>
+                    <div class="mb-3">
+                        <div class="flex justify-between items-center font-mono text-[10px] text-zinc-700 mb-1">
+                            <span>REGISTROS DEL TERMÓMETRO</span>
+                            <span id="barra-porcentaje" class="font-bold text-tinta">100%</span>
+                        </div>
+
+                        <div class="w-full bg-papel border border-tinta h-5 overflow-hidden relative">
+                            <div id="barra-cuenta-regresiva"
+                                 class="h-full transition-all duration-700 ease-out"
+                                 style="width: 100%; background-color: #1D4ED8;"></div>
+                        </div>
+
+                        <div id="registros-termometro" class="grid grid-cols-4 gap-1 mt-2 font-mono text-[9px]">
+                            <button type="button" onclick="seleccionarRegistroTermometro(0)" id="reg-btn-0"
+                                    class="border border-tinta py-1 px-1 text-center font-bold transition bg-blue-700 text-white">
+                                15 DIC
+                            </button>
+                            <button type="button" onclick="seleccionarRegistroTermometro(1)" id="reg-btn-1"
+                                    class="border border-tinta py-1 px-1 text-center font-bold transition bg-emerald-700 text-white">
+                                22 DIC
+                            </button>
+                            <button type="button" onclick="seleccionarRegistroTermometro(2)" id="reg-btn-2"
+                                    class="border border-tinta py-1 px-1 text-center font-bold transition bg-amber-500 text-black">
+                                30 DIC
+                            </button>
+                            <button type="button" onclick="seleccionarRegistroTermometro(3)" id="reg-btn-3"
+                                    class="border border-tinta py-1 px-1 text-center font-bold transition bg-red-700 text-white">
+                                13-14 ENE
+                            </button>
+                        </div>
                     </div>
 
-                    <p id="barra-estado-texto" class="font-mono text-[10px] text-zinc-600 mt-2 leading-tight">
-                        Tiempo restante dentro de la etapa actual del proceso hacia el cierre de ciclo.
-                    </p>
-                </div>
+                    <div id="ficha-evento-termometro" class="border border-tinta bg-papel p-3 text-xs">
+                        <div class="flex items-center justify-between gap-2 border-b border-borde pb-1.5 mb-2 font-mono text-[10px]">
+                            <span id="ficha-ev-fecha" class="font-bold text-yolitli uppercase">15 DE DICIEMBRE DE 2026</span>
+                            <span id="ficha-ev-estado" class="bg-tinta text-papel px-1.5 py-0.5 uppercase">PRÓXIMO HITO</span>
+                        </div>
+                        <h4 id="ficha-ev-titulo" class="font-display text-base font-bold text-tinta leading-snug mb-1.5">
+                            Arranque Formal del Proceso Electoral en Hidalgo
+                        </h4>
+                        <p id="ficha-ev-instancias" class="font-mono text-[10px] text-zinc-700 mb-1.5">
+                            <strong>Instancias:</strong> IEEH • 84 Ayuntamientos • 30 Diputaciones
+                        </p>
+                        <p id="ficha-ev-detalle" class="text-[11px] text-zinc-800 leading-relaxed mb-2">
+                            Banderazo legal del Proceso Electoral Local 2026–2027 ante el IEEH.
+                        </p>
+                        <div id="ficha-ev-cruce" class="font-mono text-[10px] text-yolitli bg-white border border-borde p-2 leading-snug">
+                            Cruce electoral: Contraste entre informes municipales y actas de Cabildo.
+                        </div>
+                    </div>
+                </section>
 
                 <!-- FICHA INSTITUCIONAL DE CONTACTO CON LOGO OFICIAL -->
                 <div id="ficha-contacto" class="border-2 border-tinta bg-white p-4">
                     <div class="flex items-center gap-3 border-b border-borde pb-3 mb-3">
                         <img src="inventario/logos/logo_colazc.png" alt="Logotipo Colectivo Azcapaltin"
-                             class="w-14 h-14 object-contain border border-tinta bg-papel p-1 shrink-0">
+                             class="w-14 h-14 object-contain border border-tinta bg-papel p-1 shrink-0"
+                             onerror="this.style.display='none'">
                         <div>
                             <span class="font-mono text-[9px] uppercase tracking-wider bg-yolitli text-papel px-1.5 py-0.5 inline-block mb-1">
                                 Ficha Institucional
@@ -394,7 +482,7 @@
                     <div id="xmr-address" class="bg-black p-2 border border-zinc-700 font-mono text-[9px] break-all text-zinc-300 mb-2">
                         888t8T1234567890abcdefghijklmnopqrstuvwxyzMoneroAddressPlaceholder
                     </div>
-                    <button onclick="copyXMR()" class="w-full bg-amber-500 hover:bg-amber-400 text-black font-mono font-bold py-1.5 text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-2">
+                    <button type="button" onclick="copyXMR()" class="w-full bg-amber-500 hover:bg-amber-400 text-black font-mono font-bold py-1.5 text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-2">
                         <i class="fa-regular fa-copy"></i>
                         <span id="copy-btn-text">Copiar Dirección XMR</span>
                     </button>
@@ -408,8 +496,9 @@
             <div>
                 © 2026 COLECTIVO AZCAPALTIN &bull; LICENCIA ABIERTA <strong>CC BY-NC-SA 4.0</strong> (INDAUTOR)
             </div>
-            <div class="flex gap-4">
+            <div class="flex flex-wrap gap-4">
                 <a href="rss.xml" class="hover:underline">RSS FEED</a>
+                <a href="sitemap.xml" class="hover:underline">SITEMAP</a>
                 <a href="https://github.com/colectivoazcapaltin" target="_blank" rel="noopener noreferrer" class="hover:underline">GITHUB</a>
                 <a href="https://x.com/Azcapaltin" target="_blank" rel="noopener noreferrer" class="hover:underline">X (@AZCAPALTIN)</a>
                 <a href="https://discord.gg/EP7hhfhdd" target="_blank" rel="noopener noreferrer" class="hover:underline">DISCORD</a>
@@ -452,57 +541,88 @@
             }
         }
 
-        // 2. ETAPAS DE PROCESO CONOCIDAS (AJUSTA FECHAS SEGÚN TUS HITOS)
-        const etapasProceso = [
+        // 2. TERMÓMETRO JURÍDICO-ELECTORAL (AZUL -> VERDE 15 DIC -> AMARILLO -> NARANJA -> ROJO)
+        const registrosTermometro = [
             {
-                nombre: "Etapa 1: Diagnóstico, PNT y requerimientos",
-                inicio: "2026-06-01T00:00:00",
-                fin: "2026-09-30T23:59:59",
-                color: "#1D4ED8", // Azul
-                nota: "Margen amplio de documentación, solicitudes de información y registro de folios."
+                fechaCorta: "15 DE DICIEMBRE DE 2026",
+                inicio: "2026-12-01T00:00:00",
+                fechaObjetivo: "2026-12-15T00:00:00",
+                titulo: "Arranque Formal del Proceso Electoral en Hidalgo",
+                instancias: "IEEH • 84 Ayuntamientos • 30 Diputaciones Locales",
+                detalle: "Banderazo legal del Proceso Electoral Local 2026–2027 ante el IEEH. A partir de este día rige fiscalización electoral estricta sobre promoción personalizada e imparcialidad.",
+                cruce: "Cruce Diciembre 2026: Contraste entre informes municipales en la Sierra Alta y actas de Cabildo antes de precampañas."
             },
             {
-                nombre: "Etapa 2: Respuestas, recursos y desahogo",
-                inicio: "2026-10-01T00:00:00",
-                fin: "2026-12-31T23:59:59",
-                color: "#D97706", // Amarillo / Ámbar
-                nota: "Seguimiento a respuestas institucionales, exhortos, cabildos y trámites en curso."
+                fechaCorta: "22 DE DICIEMBRE DE 2026",
+                inicio: "2026-12-15T00:00:00",
+                fechaObjetivo: "2026-12-22T23:59:59",
+                titulo: "Vencimiento de la Prórroga de PROFEPA",
+                instancias: "PROFEPA • Sierra Alta / Distrito Manganesífero",
+                detalle: "Conclusión de la prórroga legal de 10 días hábiles para entregar expedientes de inspección y denuncias ambientales en la región.",
+                cruce: "Cruce Diciembre–Enero: Evidencia ambiental federal antes del arranque de precampañas internas."
             },
             {
-                nombre: "Etapa 3: Consolidación y presión institucional",
-                inicio: "2027-01-01T00:00:00",
-                fin: "2027-03-31T23:59:59",
-                color: "#EA580C", // Naranja
-                nota: "Ventana intermedia de contraste documental antes del tramo final del ciclo."
+                fechaCorta: "30 DE DICIEMBRE DE 2026",
+                inicio: "2026-12-22T23:59:59",
+                fechaObjetivo: "2026-12-30T23:59:59",
+                titulo: "Corte de Caja Estatal y Federal (20 Días Hábiles)",
+                instancias: "Congreso de Hidalgo • INPI • SEGOB • CJEF",
+                detalle: "Vence el plazo simultáneo sobre el exhorto CA-YOL-V2-EXH-003 (sede CDHEH en Molango) y la Consulta Previa de Huejutla (oficio V4/058032 CNDH).",
+                cruce: "Cruce Enero–Febrero 2027: Insumo jurídico directo en plena definición interna de candidaturas."
             },
             {
-                nombre: "Etapa 4: Cierre de ciclo y balance público",
-                inicio: "2027-04-01T00:00:00",
-                fin: "2027-06-06T08:00:00",
-                color: "#B91C1C", // Rojo
-                nota: "Tramo final del horizonte: tiempo restante crítico para cierres y auditoría de etapa."
+                fechaCorta: "13 Y 14 DE ENERO DE 2027",
+                inicio: "2026-12-30T23:59:59",
+                fechaObjetivo: "2027-01-14T23:59:59",
+                titulo: "Vencimiento Cámara de Diputados y Prórrogas Locales",
+                instancias: "Cámara de Diputados • Congreso del Estado de Hidalgo",
+                detalle: "El 13 de enero vencen minutas y dictámenes sobre Ley General de Derechos de Pueblos Indígenas; el 14 de enero cierran prórrogas máximas del Congreso local.",
+                cruce: "Cruce Marzo–Junio 2027: Estándar técnico para cuotas indígenas y hemeroteca abierta rumbo al 6 de junio de 2027."
             }
         ];
 
-        function actualizarVentanaEtapas() {
-            const ahora = Date.now();
-            let etapa = etapasProceso[etapasProceso.length - 1];
+        let indiceRegistroSeleccionado = null;
+        let audioHabilitado = false;
+        let audioCtx = null;
+        let ultimoSegundoSonado = -1;
+        let ultimoMinutoSonado = -1;
+        let pasoTic = true;
 
-            for (const item of etapasProceso) {
-                const tIni = new Date(item.inicio).getTime();
-                const tFin = new Date(item.fin).getTime();
-                if (ahora <= tFin) {
-                    etapa = item;
-                    break;
-                }
+        function seleccionarRegistroTermometro(idx) {
+            indiceRegistroSeleccionado = idx;
+            actualizarTermometroJuridico();
+        }
+
+        function obtenerColorActualTermometro(ahoraMs) {
+            const t15Dic = new Date("2026-12-15T00:00:00").getTime();
+            const t22Dic = new Date("2026-12-22T23:59:59").getTime();
+            const t30Dic = new Date("2026-12-30T23:59:59").getTime();
+
+            if (ahoraMs < t15Dic) {
+                return { hex: "#1D4ED8", etiqueta: "FASE AZUL • ANTESALA" };
             }
+            if (ahoraMs <= t22Dic) {
+                return { hex: "#15803D", etiqueta: "FASE VERDE • PROCESO ELECTORAL" };
+            }
+            if (ahoraMs <= t30Dic) {
+                return { hex: "#EA580C", etiqueta: "FASE NARANJA • CORTE DE CAJA" };
+            }
+            return { hex: "#B91C1C", etiqueta: "FASE ROJA • CIERRE CRÍTICO" };
+        }
 
-            const tInicio = new Date(etapa.inicio).getTime();
-            const tFin = new Date(etapa.fin).getTime();
+        function actualizarTermometroJuridico() {
+            const ahora = Date.now();
+            let idxCercano = registrosTermometro.findIndex(r => ahora <= new Date(r.fechaObjetivo).getTime());
+            if (idxCercano === -1) idxCercano = registrosTermometro.length - 1;
+
+            const idxActivo = indiceRegistroSeleccionado !== null ? indiceRegistroSeleccionado : idxCercano;
+            const reg = registrosTermometro[idxActivo];
+
+            const tIni = new Date(reg.inicio).getTime();
+            const tFin = new Date(reg.fechaObjetivo).getTime();
             const restante = Math.max(0, tFin - ahora);
-            const duracion = Math.max(1, tFin - tInicio);
-            const proporcionRestante = Math.max(0, Math.min(1, restante / duracion));
-            const porcentaje = Math.round(proporcionRestante * 100);
+            const duracion = Math.max(1, tFin - tIni);
+            const pct = Math.max(0, Math.min(100, Math.round((restante / duracion) * 100)));
 
             const days = Math.floor(restante / (1000 * 60 * 60 * 24));
             const hours = Math.floor((restante / (1000 * 60 * 60)) % 24);
@@ -514,13 +634,97 @@
             document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
             document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
 
-            document.getElementById('etapa-actual-nombre').innerText = etapa.nombre;
-            document.getElementById('barra-porcentaje').innerText = `${porcentaje}%`;
-            document.getElementById('barra-estado-texto').innerText = etapa.nota;
-
+            const estadoColor = obtenerColorActualTermometro(ahora);
             const barra = document.getElementById('barra-cuenta-regresiva');
-            barra.style.width = `${porcentaje}%`;
-            barra.style.backgroundColor = etapa.color;
+            const cajaReloj = document.getElementById('caja-reloj-digital');
+
+            barra.style.width = `${pct}%`;
+            barra.style.backgroundColor = estadoColor.hex;
+            cajaReloj.style.borderColor = estadoColor.hex;
+            cajaReloj.style.boxShadow = `inset 0 0 0 2px ${estadoColor.hex}`;
+
+            document.getElementById('barra-porcentaje').innerText = `${pct}%`;
+            document.getElementById('reloj-fase-badge').innerText = estadoColor.etiqueta;
+
+            const esDesde15Dic = ahora >= new Date("2026-12-15T00:00:00").getTime();
+            document.getElementById('reloj-cadencia-label').innerText = esDesde15Dic ? "PULSO: 1/SEG" : "PULSO: 1/MIN";
+
+            document.getElementById('ficha-ev-fecha').innerText = reg.fechaCorta;
+            document.getElementById('ficha-ev-estado').innerText = idxActivo === idxCercano ? "EN CURSO / PRÓXIMO" : "REGISTRO SELECCIONADO";
+            document.getElementById('ficha-ev-titulo').innerText = reg.titulo;
+            document.getElementById('ficha-ev-instancias').innerHTML = `<strong>Instancias:</strong> ${reg.instancias}`;
+            document.getElementById('ficha-ev-detalle').innerText = reg.detalle;
+            document.getElementById('ficha-ev-cruce').innerText = reg.cruce;
+
+            registrosTermometro.forEach((_, i) => {
+                const b = document.getElementById(`reg-btn-${i}`);
+                if (!b) return;
+                b.style.outline = i === idxActivo ? "2px solid #141413" : "none";
+                b.style.outlineOffset = "1px";
+            });
+
+            gestionarPulsoSonoro(ahora, esDesde15Dic);
+        }
+
+        function alternarAudioReloj() {
+            audioHabilitado = !audioHabilitado;
+            const icono = document.getElementById('icono-audio-reloj');
+            const texto = document.getElementById('texto-audio-reloj');
+
+            if (audioHabilitado) {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                icono.className = "fa-solid fa-volume-low text-yolitli";
+                texto.innerText = "TIC-TAC: ON";
+                reproducirTicTacClasico();
+            } else {
+                icono.className = "fa-solid fa-volume-xmark";
+                texto.innerText = "TIC-TAC: OFF";
+            }
+        }
+
+        function reproducirTicTacClasico() {
+            if (!audioHabilitado || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(pasoTic ? 920 : 680, audioCtx.currentTime);
+                pasoTic = !pasoTic;
+
+                gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.025, audioCtx.currentTime + 0.005);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.035);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.04);
+            } catch (e) {}
+        }
+
+        function gestionarPulsoSonoro(ahoraMs, esDesde15Dic) {
+            if (!audioHabilitado) return;
+            const d = new Date(ahoraMs);
+            const seg = d.getSeconds();
+            const min = d.getMinutes();
+
+            if (esDesde15Dic) {
+                if (seg !== ultimoSegundoSonado) {
+                    ultimoSegundoSonado = seg;
+                    reproducirTicTacClasico();
+                }
+            } else {
+                if (seg === 0 && min !== ultimoMinutoSonado) {
+                    ultimoMinutoSonado = min;
+                    reproducirTicTacClasico();
+                }
+            }
         }
 
         // 3. CATÁLOGO DE NOTAS CRONOLÓGICAS
@@ -529,162 +733,29 @@
                 meta: "ENTREGA 01 • JULIO – SEPTIEMBRE 2026",
                 titulo: "El candado de cinco años sobre obra pública y la parálisis del Cabildo en Tepehuacán",
                 resumen: "Auditorías documentales tramitadas vía Plataforma Nacional de Transparencia revelaron la inexistencia de actas en áreas clave del Cabildo y el bloqueo quinquenal de expedientes de obras en Tenango y Chilijapa.",
-                claves: "Solicitudes PNT: 130224600003026 (Obras Tenango/Chilijapa) y 130224600003126 (Actas de Cabildo). • Acuerdo de Reserva: Acta de la Quinta Sesión Extraordinaria del Comité de Transparencia (Oficio AMTG/UTM/2026/005, 03/09/",
+                claves: "Folios PNT: 130224600003026 y 130224600003126 • Acta AMTG/UTM/2026/005 • Obras y Cabildo",
                 url: "notas/2026-12-02-nota-01.html"
-            },
-            {
-                meta: "ENTREGA 02 • SEPTIEMBRE – OCTUBRE 2026",
-                titulo: "Consulta indígena en Huejutla y escalamiento ante la CNDH",
-                resumen: "Tras cuestionamientos sobre traducción y pertinencia cultural en la asamblea regional de septiembre, la Cuarta Visitaduría General de la CNDH notificó la remisión al INPI y dio vista a SEGOB y Consejería Jurídica.",
-                claves: "Asamblea Regional: 27 de septiembre de 2026, auditorio del Instituto Tecnológico de Huejutla (Huejutla de Reyes, Hidalgo). • Denuncia Urgente CNDH: Presentada el 28 de septiembre de 2026 bajo reserva de identidad para pr",
-                url: "notas/2026-12-02-nota-02.html"
             },
             {
                 meta: "ENTREGA 03 • OCTUBRE 2026",
                 titulo: "Extinción del ITAIH, reforma municipal y choque público en Tepehuacán",
-                resumen: "En octubre de 2026 confluyeron el traslado de las funciones de transparencia a la Contraloría estatal, el debate sobre facultades del Cabildo, las declaraciones del alcalde en Pachuca y una ofensiva de solicitudes PNT.",
-                claves: "Transición de Transparencia (06/10/2026): Reforma que extingue al ITAIH como órgano autónomo en Hidalgo y transfiere atribuciones a la Secretaría de Contraloría estatal. • Reforma Constitucional Local (06/10/2026): Dicta",
+                resumen: "En octubre de 2026 confluyeron el traslado de las funciones de transparencia, el debate sobre facultades del Cabildo, pronunciamientos públicos y solicitudes vía PNT.",
+                claves: "Transparencia, Cabildo y trazabilidad documental • Expediente Sierra Alta • PNT",
                 url: "notas/2026-12-02-nota-03.html"
-            },
-            {
-                meta: "ENTREGA 04 • NOVIEMBRE 2026",
-                titulo: "Expansión al Distrito Manganesífero, cabildos de Lolotla y Xochicoatlán y emplazamiento minero",
-                resumen: "Durante la primera quincena de noviembre de 2026, ayuntamientos vecinos abordaron el regreso de la Visitaduría en Molango mientras se planteó interlocución técnica sobre el Bosque Mesófilo y Proyecto Yolitli.",
-                claves: "Xochicoatlán (06/11/2026 y 18/11/2026): Oficio PM/MXTAI/62/11/2026 (Folio PNT 130226300002426, exhorto CA-YOL-V2-EXH-002) y votación en Trigésima Quinta Sesión Ordinaria de Cabildo. • Interlocución Minera (09–10/11/2026)",
-                url: "notas/2026-12-02-nota-04.html"
-            },
-            {
-                meta: "ENTREGA 05 • NOVIEMBRE 2026",
-                titulo: "Hechos de Acoxcatlán, respuesta cívica y auditoría laboral policial en Tepehuacán",
-                resumen: "Tras el ataque armado del 14 de noviembre de 2026 en Tepehuacán de Guerrero, el Colectivo Azcapaltin emitió posicionamiento y esquelas, pidió rigor pericial e ingresó transparencia sobre prestaciones de los agentes caídos.",
-                claves: "Fecha de los Hechos: Madrugada del 14 de noviembre de 2026, en Acoxcatlán, Tepehuacán de Guerrero, Hidalgo. • Claves del Colectivo: Pronunciamiento AZC-YOL-v2-COM-2026-1114 y esquelas AZC-YOL-v2-MEM-14NOV2026. • Solicitu",
-                url: "notas/2026-12-02-nota-05.html"
             },
             {
                 meta: "ENTREGA 06 • NOVIEMBRE 2026",
                 titulo: "Queja ante la CNDH por expediente CDHEH y reserva de 23.3 mdp en obras FAISMUN",
-                resumen: "Entre el 24 y el 27 de noviembre de 2026 se documentó una queja federal contra la CDHEH por el expediente VT.H-0158-26 y la cobertura estatal sobre siete obras del FAISMUN 2024 reservadas por cinco años y contratos sin actas de entrega-recepción.",
-                claves: "Queja ante CNDH (24/11/2026): Remisión de paquete documental por presunta omisión de medidas cautelares y dilación procesal vinculada al expediente estatal CDHEH VT.H-0158-26. • Cobertura Estatal (27/11/2026): Reporte so",
+                resumen: "Se documentó actuación ante la CNDH por el expediente CDHEH y la revisión de obras de infraestructura pública sujetas a reserva de información.",
+                claves: "CNDH • CDHEH • Obras • Transparencia • Sierra Alta",
                 url: "notas/2026-12-02-nota-06.html"
             },
             {
-                meta: "ENTREGA 07 • ENTREGA 07",
-                titulo: "Raíz biocultural y trayectoria del Colectivo Azcapaltin (2017–2026)",
-                resumen: "Crónica de contexto sobre la evolución cívica desde 2017 hasta 2026 del Colectivo Azcapaltin, Lugar de Hormigas y Proyecto Yolitli en Tepehuacán de Guerrero y municipios serranos.",
-                claves: "Antecedente temporal (2017): Señalado en la relatoría de trazabilidad del expediente VT.H-0158-26 y raíz de Lugar de Hormigas (Est. 2017). • Hitos previos (2024–2025): Registros comunitarios de junio de 2024 y detonante ",
-                url: "notas/2026-12-02-nota-07.html"
-            },
-            {
-                meta: "ENTREGA 08 • ENTREGA 08",
-                titulo: "Presentación de Proyecto Yolitli ante Tepehuacán de Guerrero",
-                resumen: "El 22 de agosto de 2026 fue presentada ante el Ayuntamiento de Tepehuacán de Guerrero la iniciativa REF-YOLITLI-P1-2026 para gestión sustentable y conservación biocultural.",
-                claves: "Referencia institucional: REF-YOLITLI-P1-2026 (22 de agosto de 2026), ingresada ante el Ayuntamiento de Tepehuacán de Guerrero. • Respaldo de autoría: Registro documental vinculado ante el Instituto Nacional del Derecho ",
-                url: "notas/2026-12-02-nota-08.html"
-            },
-            {
-                meta: "ENTREGA 09 • ENTREGA 09",
-                titulo: "Auditoría PNT revela inactividad en comisiones edilicias",
-                resumen: "El análisis del Folio PNT 130224600003126 difundido el 3 de septiembre de 2026 registró cero reportes, sesiones o planes de trabajo en comisiones municipales clave.",
-                claves: "Folio PNT 130224600003126: Respuesta oficial analizada y difundida el 2 y 3 de septiembre de 2026 por @OtongoMX. • Comisiones revisadas: Agua Potable y Alcantarillado, Desarrollo Económico, Atención a Pueblos Indígenas y",
-                url: "notas/2026-12-02-nota-09.html"
-            },
-            {
-                meta: "ENTREGA 10 • ENTREGA 10",
-                titulo: "Reserva por 5 años de obras en Tenango y Chilijapa",
-                resumen: "Mediante el acta AMTG/UTM/2026/005 del 3 de septiembre de 2026, el Ayuntamiento clasificó información vinculada al Folio PNT 130224600003026, impugnada vía RRAI 659/2026.",
-                claves: "Acta AMTG/UTM/2026/005: Acuerdo de reserva por 5 años emitido en la Quinta Sesión Extraordinaria (3 de septiembre de 2026). • Folio PNT 130224600003026: Solicitud de acceso sobre proyectos y ejecución de obras en las loc",
-                url: "notas/2026-12-02-nota-10.html"
-            },
-            {
-                meta: "ENTREGA 11 • ENTREGA 11",
-                titulo: "Promoción incidental en expediente CDHEH VT.H-0158-26 y CNDH",
-                resumen: "El 30 de septiembre y 1 de octubre de 2026 se formalizó e ingresó el escrito incidental ante Presidencia de la CDHEH, SECONTRALORÍA y CNDH bajo el Folio 79930/2026.",
-                claves: "Expediente CDHEH VT.H-0158-26: Escrito de Promoción de Incidentes, Unificación de Cuadernos y Copias Certificadas (30 sep 2026). • Remisión oficial (1 oct 2026, 08:32 a. m.): Ingreso dirigido a Presidencia de la CDHEH co",
-                url: "notas/2026-12-02-nota-11.html"
-            },
-            {
-                meta: "ENTREGA 12 • ENTREGA 12",
-                titulo: "Auditoría ciudadana a 10 años de presupuesto y archivos",
-                resumen: "El 4 de octubre de 2026 el Colectivo Azcapaltin emitió un Comunicado de Observación y Contraloría Social invocando la Ley General de Archivos ante el Ayuntamiento.",
-                claves: "Comunicado del 4 de octubre de 2026: Observación y Contraloría Social difundida por Colectivo Azcapaltin y @OtongoMX. • Periodo auditado: Bloque sistemático de solicitudes PNT sobre 10 años de ejercicio presupuestal y do",
-                url: "notas/2026-12-02-nota-12.html"
-            },
-            {
-                meta: "ENTREGA 13 • ENTREGA 13",
-                titulo: "Réplicas oficiales y dictamen de metadatos en VT.H-0158-26",
-                resumen: "El 14 de octubre de 2026 convergieron posicionamientos públicos de funcionarios municipales y el cierre técnico (17:23 CST) de metadatos gráficos para el expediente VT.H-0158-26.",
-                claves: "Corte técnico (14 oct 2026, 17:09 y 17:23 CST): Auditoría archivística y consolidación de matriz de metadatos gráficos. • Expediente VT.H-0158-26: Integración formal del dictamen de autenticidad de capturas de pantalla e",
-                url: "notas/2026-12-02-nota-13.html"
-            },
-            {
-                meta: "ENTREGA 14 • ENTREGA 14",
-                titulo: "Cobertura estatal sobre fiscalización de apoyos en Acuimantla",
-                resumen: "El 22 de octubre de 2026 los medios La Airosa y Criterio Hidalgo reportaron requerimientos de información dirigidos a fiscalizar apoyos vinculados a la regidora Juana Campos Torres.",
-                claves: "Cobertura periodística (22 oct 2026): Publicaciones en los medios estatales La Airosa y Criterio Hidalgo. • Sujeto fiscalizado: Solicitudes de transparencia sobre apoyos económicos en Acuimantla vinculados a la regidora ",
-                url: "notas/2026-12-02-nota-14.html"
-            },
-            {
-                meta: "ENTREGA 15 • ENTREGA 15",
-                titulo: "Oficio público de interlocución dirigido a Compañía Minera Autlán",
-                resumen: "El 10 de noviembre de 2026 el diario Criterio Hidalgo reportó el envío de un oficio público de interlocución territorial por parte del Colectivo Azcapaltin y Lugar de Hormigas.",
-                claves: "Fecha del registro (10 nov 2026): Reporte hemerográfico publicado en el diario estatal Criterio Hidalgo. • Actores involucrados: Colectivo Azcapaltin y Lugar de Hormigas como remitentes; Compañía Minera Autlán como desti",
-                url: "notas/2026-12-02-nota-15.html"
-            },
-            {
-                meta: "ENTREGA 16 • ENTREGA 16",
-                titulo: "Queja ante CONAPRED y admisión de recursos RRAI en agosto 2026",
-                resumen: "En agosto de 2026 se documentaron gestiones ante CONAPRED (12 y 20 de agosto) y la admisión de los recursos RRAI 659/2026 y RRAI 651/2026 (24 de agosto) sobre obras municipales.",
-                claves: "Trámite CONAPRED (12 y 20 ago 2026): Presentación de queja por discriminación (12 ago) y archivo procedimental por ratificación (20 ago) con derechos a salvo. • Admisión RRAI 659/2026 y RRAI 651/2026 (24 ago 2026): Admis",
-                url: "notas/2026-12-03-nota-16.html"
-            },
-            {
-                meta: "ENTREGA 17 • ENTREGA 17",
-                titulo: "Oficio V4/058032 de la CNDH y consulta previa en Huejutla",
-                resumen: "El 15 de octubre de 2026 la CNDH emitió el Oficio V4/058032 (CNDH/4/2026/2820/R) sobre la consulta de Huejutla del 27 de septiembre, remitiendo al INPI y dando vista a SEGOB y CJEF.",
-                claves: "Consulta Regional en Huejutla (27 y 28 sep 2026): Asamblea regional y denuncia urgente enviada a la CNDH bajo reserva de identidad sobre traducción y pertinencia cultural. • Oficio V4/058032 (15 oct 2026): Emitido por la",
-                url: "notas/2026-12-03-nota-17.html"
-            },
-            {
-                meta: "ENTREGA 18 • ENTREGA 18",
-                titulo: "Actuaciones en CDHEH, folio 3826 y debate en octubre de 2026",
-                resumen: "Entre el 8 y el 13 de octubre de 2026 se documentaron oficios en CNDH y CDHEH, respuesta sobre Proyecto Yolitli (folio 3826), exhorto al Art. 141 y declaraciones públicas.",
-                claves: "Folio 3826 y CNDH 79930/2026 (8 oct 2026): Respuesta municipal sobre Proyecto Yolitli (folio 3826) y ratificación/canalización en CNDH (Oficio 050236). • Folio 130226900004926 (9 oct 2026): Confirmación de investigación ",
-                url: "notas/2026-12-03-nota-18.html"
-            },
-            {
-                meta: "ENTREGA 19 • ENTREGA 19",
-                titulo: "Respaldo de cabildos a Visitaduría en Molango y gestión legislativa",
-                resumen: "En noviembre de 2026 se documentó un exhorto a la LXVI Legislatura de Hidalgo y acuerdos de cabildo en Lolotla (10 nov) y Xochicoatlán (18 nov) sobre la Visitaduría en Molango.",
-                claves: "Cabildos en la Sierra Alta (10 y 18 nov 2026): Votaciones en Lolotla (10 nov, 11–0) y Xochicoatlán (18 nov, 10–0, encabezado por Erik José Ramírez Montaño) respaldando el regreso de la Visitaduría en Molango. • Gestión a",
-                url: "notas/2026-12-03-nota-19.html"
-            },
-            {
-                meta: "ENTREGA 20 • ENTREGA 20",
-                titulo: "Hechos del 14 de noviembre, Causa Penal 1634/2026 y CNDH/CDHEH",
-                resumen: "La madrugada del 14 de noviembre ocurrió un ataque en Acoxcatlán con dos policías fallecidos; entre el 23 y el 27 de noviembre se reportaron imputaciones, remisión a CNDH y queja en CDHEH.",
-                claves: "Hechos del 14 de noviembre de 2026: Ataque armado contra el domicilio del alcalde en Acoxcatlán; fallecieron los policías preventivos Luis Alfredo Bautista Ortiz y Samuel Flores. • Causa Penal 1634/2026 (23–27 nov 2026):",
-                url: "notas/2026-12-03-nota-20.html"
-            },
-            {
-                meta: "ENTREGA 21 • ENTREGA 21",
-                titulo: "Reserva de siete obras FAISMUN 2024 y cierre en Lolotla",
-                resumen: "Entre el 26 y el 28 de noviembre de 2026 se documentaron el cierre del folio 130221900002826 en Lolotla y señalamientos sobre siete obras del FAISMUN 2024 por $23,342,760.34 en Tepehuacán.",
-                claves: "Siete obras FAISMUN 2024 ($23,342,760.34 MXN): Cobertura estatal (27 nov) y señalamientos (28 nov) sobre reserva por cinco años en Tepehuacán y falta de actas de entrega-recepción/finiquito en dos contratos. • Folio 1302",
-                url: "notas/2026-12-03-nota-21.html"
-            },
-            {
-                meta: "ENTREGA 22 • ENTREGA 22",
-                titulo: "Solicitudes PNT federales y legislativas del 1 de diciembre de 2026",
-                resumen: "El 1 de diciembre de 2026 se registraron folios PNT ante INPI, SEGOB, CJEF y Cámara de Diputados sobre la consulta de Huejutla, el oficio V4/058032 y derechos de pueblos indígenas.",
-                claves: "Folios INPI / SEGOB / CJEF (1 dic 2026): PNT 340009700046526, 340026200251326 y 340010700031026 sobre Consulta Previa en Huejutla (27 sep 2026) y oficio V4/058032 (plazo: 30 dic 2026; prórroga: 13 ene 2027). • Folio Cáma",
-                url: "notas/2026-12-03-nota-22.html"
-            },
-            {
-                meta: "ENTREGA 23 • ENTREGA 23",
-                titulo: "Guía de Análisis: Comisiones del Cabildo (1er y 2do Informe)",
-                resumen: "Radiografía por comisión en Tepehuacán de Guerrero (2024–2027) a partir de la contestación de la Secretaría General Municipal (Lic. Jesús Contreras Cortés), el Plan Municipal de Desarrollo, el Atlas municipal y el 1er Informe de Gobierno.",
-                claves: "Ficha Técnica Colectivo Azcapaltin Lugar de Hormigas &bull; Proyecto Yolitli Clave: AZC-YOL-v2 Territorio: Tepehuacán de Guerrero y Sierra Alta, Hgo. Enfoque: Fiscalización cívica, PNT, archivos, derechos humanos y UGA X",
-                url: "notas/2026-12-08-nota-23.html"
+                meta: "ENTREGA 19 • DICIEMBRE 2026 • SEMANA DE INFORMES",
+                titulo: "Guía de análisis: las 13 Comisiones del Cabildo en Tepehuacán de Guerrero (1er y 2do Informe)",
+                resumen: "Radiografía edilicia por ramo basada en la contestación de la Secretaría General Municipal (RS_130224600005826), el PMD 2024–2027 y el Atlas municipal para contrastar lo dicho en los informes frente a actas y sesiones.",
+                claves: "RS_130224600005826 • 13 Comisiones del Cabildo • PMD 2024–2027 • Tepehuacán",
+                url: "notas/2026-12-08-nota-19.html"
             }
         ];
 
@@ -714,12 +785,12 @@
             }
         }
 
-        // 4. TOP 10 PALABRAS CLAVE INTERACTIVO (TAMAÑOS PROPORCIONALES)
+        // 4. TOP 10 PALABRAS CLAVE INTERACTIVO
         const stopwords = new Set([
             "de", "la", "el", "los", "las", "en", "por", "para", "con", "que", "del", "al",
             "un", "una", "unos", "unas", "y", "o", "u", "a", "se", "su", "sus", "sobre",
             "entre", "sin", "como", "más", "mas", "ya", "fue", "fueron", "ante", "tras",
-            "entrega", "nota", "notas", "2026", "julio", "septiembre", "octubre", "noviembre"
+            "entrega", "nota", "notas", "2026", "2027", "julio", "septiembre", "octubre", "noviembre", "diciembre"
         ]);
 
         function calcularTop10Palabras() {
@@ -754,9 +825,8 @@
             const maxFreq = top10[0][1];
             const minFreq = top10[top10.length - 1][1];
 
-            top10.forEach(([palabra, freq], idx) => {
+            top10.forEach(([palabra, freq]) => {
                 const ratio = maxFreq === minFreq ? 1 : (freq - minFreq) / (maxFreq - minFreq);
-                // Escala de tamaño: de 12px (0.75rem) hasta 26px (1.625rem)
                 const fontSizePx = Math.round(12 + ratio * 14);
                 const activa = palabraActiva === palabra;
 
@@ -809,6 +879,68 @@
             renderTop10Palabras();
         }
 
+        // 5. LISTADO AUTOMÁTICO DE NOTAS Y MAPA DEL SITIO
+        const rutasSitio = [
+            { label: "Portada Principal", href: "index.html" },
+            { label: "Feed RSS (Sindicación)", href: "rss.xml" },
+            { label: "Mapa XML (Buscadores)", href: "sitemap.xml" },
+            { label: "Módulo Extensible (Futuro)", href: "notas/menu.html" },
+            { label: "Relatorías Públicas (.md)", href: "relatorias-publicas/" },
+            { label: "Inventario PDF y Logos", href: "inventario/" }
+        ];
+
+        function renderListadoYMapaSitio() {
+            document.getElementById('contador-total-notas').innerText = `${notasEdicion.length} NOTAS`;
+
+            const ulNotas = document.getElementById('listado-todas-notas');
+            ulNotas.innerHTML = "";
+            notasEdicion.forEach((n, idx) => {
+                const li = document.createElement("li");
+                li.className = "border border-borde bg-papel p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2";
+                li.innerHTML = `
+                    <div>
+                        <span class="font-mono text-[10px] text-yolitli font-bold block">${n.meta}</span>
+                        <a href="${n.url}" class="font-display font-bold text-tinta hover:underline">${n.titulo}</a>
+                    </div>
+                    <button type="button" onclick="seleccionarNotaDesdeIndice(${idx})"
+                            class="font-mono text-[10px] border border-tinta bg-white hover:bg-tinta hover:text-papel px-2 py-1 shrink-0 self-start sm:self-center">
+                        Ver en visor
+                    </button>
+                `;
+                ulNotas.appendChild(li);
+            });
+
+            const ulMapa = document.getElementById('mapa-rutas-sitio');
+            ulMapa.innerHTML = "";
+            rutasSitio.forEach(r => {
+                const li = document.createElement("li");
+                li.innerHTML = `<a href="${r.href}" class="flex items-center justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>${r.label}</span><span>&rarr;</span></a>`;
+                ulMapa.appendChild(li);
+            });
+        }
+
+        function seleccionarNotaDesdeIndice(idxOriginal) {
+            limpiarFiltroPalabra();
+            indiceNotaActual = idxOriginal;
+            renderNota();
+            document.getElementById('archivo-notas').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 6. CARGA DINÁMICA DE ARCHIVO EXTERNO notas/menu.html
+        async function cargarModuloMenuExterno() {
+            const target = document.getElementById('contenedor-menu-dinamico');
+            try {
+                const resp = await fetch('notas/menu.html', { cache: 'no-store' });
+                if (!resp.ok) return;
+                const html = await resp.text();
+                if (html && html.trim().length > 0) {
+                    target.innerHTML = html;
+                }
+            } catch (e) {
+                // Mantiene el bloque informativo cuando notas/menu.html aún no existe
+            }
+        }
+
         function copyXMR() {
             const addr = document.getElementById('xmr-address').innerText.trim();
             navigator.clipboard?.writeText(addr).then(() => {
@@ -820,13 +952,15 @@
 
         actualizarRelojYFecha();
         actualizarTemperatura();
-        actualizarVentanaEtapas();
+        actualizarTermometroJuridico();
         renderNota();
         renderTop10Palabras();
+        renderListadoYMapaSitio();
+        cargarModuloMenuExterno();
 
         setInterval(() => {
             actualizarRelojYFecha();
-            actualizarVentanaEtapas();
+            actualizarTermometroJuridico();
         }, 1000);
 
         setInterval(actualizarTemperatura, 15 * 60 * 1000);
