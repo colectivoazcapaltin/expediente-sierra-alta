@@ -1,595 +1,157 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light only">
-    <meta name="supported-color-schemes" content="light">
-    <title>Mapa Municipal de Hidalgo | Expediente Sierra Alta — Colectivo Azcapaltin</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['Merriweather', 'Georgia', 'serif'],
-                        display: ['Playfair Display', 'Georgia', 'serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        papel: '#F7F5F0',
-                        tinta: '#141413',
-                        yolitli: '#1B3B2B',
-                        dorado: '#9E7B2F',
-                        borde: '#D6D1C4'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        :root { color-scheme: light only; }
-        body {
-            background-color: #F7F5F0;
-            color: #141413;
-            -webkit-font-smoothing: antialiased;
-        }
-        .double-rule-bottom {
-            border-bottom: 1px solid #141413;
-            padding-bottom: 3px;
-            box-shadow: 0 3px 0 #141413;
-        }
-        .azc-mapa-canvas-wrap {
-            position: relative;
-            background: #FFFFFF;
-            border: 2px solid #141413;
-            min-height: 360px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-        svg#azc-svg-hidalgo {
-            width: 100%;
-            height: auto;
-            max-height: 540px;
-            display: block;
-        }
-        .azc-mpio-poly {
-            stroke: #141413;
-            stroke-width: 0.75px;
-            stroke-linejoin: round;
-            cursor: pointer;
-            transition: opacity 0.15s ease, filter 0.15s ease;
-        }
-        .azc-mpio-poly:hover {
-            opacity: 0.85;
-            filter: brightness(1.08);
-            stroke-width: 1.8px;
-        }
-        .azc-mpio-selected {
-            stroke: #9E7B2F !important;
-            stroke-width: 2.5px !important;
-        }
-        #azc-mapa-tooltip {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            background: #141413;
-            color: #F7F5F0;
-            border: 1px solid #9E7B2F;
-            padding: 7px 11px;
-            font-family: "JetBrains Mono", monospace;
-            font-size: 11px;
-            line-height: 1.35;
-            box-shadow: 3px 3px 0px #9E7B2F;
-            display: none;
-            max-width: 250px;
-        }
-    </style>
-</head>
-<body class="font-serif bg-papel text-tinta selection:bg-yolitli selection:text-papel">
+<!-- MÓDULO CRECIENTE: notas/menu.html -->
+<!-- Se inyecta dinámicamente en #contenedor-menu-dinamico dentro de index.html -->
+<div class="space-y-6">
 
-    <div id="menu-azcapaltin"></div>
-
-    <header class="sticky top-0 z-30 bg-papel/95 backdrop-blur border-b-2 border-tinta">
-        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-            <div class="flex items-center gap-3">
-                <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin"
-                     class="w-8 h-8 object-contain bg-white border border-tinta p-0.5 shrink-0"
+    <!-- 1. TERMÓMETRO JURÍDICO-ELECTORAL Y RELOJ CONTADOR -->
+    <section id="termometro-juridico" class="border-2 border-tinta p-4 bg-white shadow-[3px_3px_0px_#141413]">
+        <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <img src="inventario/logos/logo_colazc.png" alt="Logo Azcapaltin"
+                     class="w-5 h-5 object-contain shrink-0"
                      onerror="this.style.display='none'">
-                <a href="../index.html" class="font-bold text-yolitli hover:underline">
-                    &larr; Volver a la Portada
-                </a>
+                <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-tinta truncate">
+                    Termómetro Jurídico-Electoral &amp; Contador de Hitos
+                </h3>
             </div>
-            <div class="flex items-center gap-2">
-                <span id="azc-mapa-resumen-conteo" class="bg-white border border-tinta px-2.5 py-1 text-[11px]">
-                    Contando menciones...
-                </span>
-                <a href="../mapa-hidalgo-listo.json" target="_blank" rel="noopener noreferrer"
-                   class="bg-tinta text-papel hover:bg-yolitli px-2.5 py-1 text-[10px] uppercase font-bold transition">
-                    JSON
-                </a>
+            <span id="tm-fase-badge" class="font-mono text-[10px] bg-blue-700 text-white px-2 py-0.5 font-bold uppercase">
+                FASE AZUL • ANTESALA
+            </span>
+        </div>
+
+        <div id="tm-caja-reloj" class="bg-zinc-950 text-white border-2 border-blue-700 p-3 mb-3 text-center">
+            <div class="grid grid-cols-4 gap-1.5 font-mono">
+                <div class="bg-black/60 border border-white/15 py-2 px-1">
+                    <span id="tm-days" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                    <span class="text-[9px] uppercase opacity-75 mt-1 block">Días</span>
+                </div>
+                <div class="bg-black/60 border border-white/15 py-2 px-1">
+                    <span id="tm-hours" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                    <span class="text-[9px] uppercase opacity-75 mt-1 block">Hrs</span>
+                </div>
+                <div class="bg-black/60 border border-white/15 py-2 px-1">
+                    <span id="tm-minutes" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                    <span class="text-[9px] uppercase opacity-75 mt-1 block">Min</span>
+                </div>
+                <div class="bg-black/60 border border-white/15 py-2 px-1">
+                    <span id="tm-seconds" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                    <span class="text-[9px] uppercase opacity-75 mt-1 block">Seg</span>
+                </div>
             </div>
         </div>
-    </header>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-6 space-y-6">
-
-        <section class="text-center pb-4 double-rule-bottom">
-            <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-yolitli font-bold mb-1">
-                Colectivo Azcapaltin &bull; Proyecto Yolitli &bull; Lugar de Hormigas
-            </p>
-            <h1 class="font-display text-3xl sm:text-5xl font-black uppercase text-tinta leading-tight">
-                Cartografía de Menciones Municipales en Hidalgo
-            </h1>
-            <p class="font-mono text-xs text-zinc-700 mt-2">
-                Sincronizado con el índice de notas (RSS / Portada) &bull; Escala de 7 rangos cromáticos
-            </p>
-        </section>
-
-        <section class="border-2 border-tinta bg-white p-4">
-            <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-700 font-bold mb-2">
-                Escala de menciones acumuladas en todas las notas
+        <div class="mb-3">
+            <div class="flex justify-between items-center font-mono text-[10px] text-zinc-700 mb-1">
+                <span>PROGRESO DEL PLAZO SELECCIONADO</span>
+                <span id="tm-barra-pct" class="font-bold text-tinta">100%</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 font-mono text-[10px]">
-                <div class="flex items-center gap-1.5 bg-papel border border-borde px-2 py-1.5">
-                    <span class="w-3.5 h-3.5 shrink-0 border border-tinta" style="background:#D1D5DB;"></span>
-                    <span><strong>0</strong> · Gris</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-papel border border-borde px-2 py-1.5">
-                    <span class="w-3.5 h-3.5 shrink-0 border border-tinta" style="background:#1D4ED8;"></span>
-                    <span><strong>1</strong> · Azul</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-papel border border-borde px-2 py-1.5">
-                    <span class="w-3.5 h-3.5 shrink-0 border border-tinta" style="background:#15803D;"></span>
-                    <span><strong>2–4</strong> · Verde</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-papel border border-borde px-2 py-1.5">
-                    <span class="w-3.5 h-3.5 shrink-0 border border-tinta" style="background:#EAB308;"></span>
-                    <span><strong>5–9</strong> · Amarillo</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-papel border border-borde px-2 py-1.5">
-                    <span class="w-3.5 h-3.5 shrink-0 border border-tinta" style="background:#EA580C;"></span>
-                    <span><strong>10–20</strong> · Naranja</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-papel border border-borde px-2 py-1.5">
-                    <span class="w-3.5 h-3.5 shrink-0 border border-tinta" style="background:#B91C1C;"></span>
-                    <span><strong>21–31</strong> · Rojo</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-papel border border-borde px-2 py-1.5">
-                    <span class="w-3.5 h-3.5 shrink-0 border border-tinta" style="background:#141413;"></span>
-                    <span><strong>32+</strong> · Negro</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-8 azc-mapa-canvas-wrap">
-                <div id="azc-mapa-estado" class="font-mono text-xs text-zinc-700 p-6 text-center">
-                    Cargando geometría y conteo municipal...
-                </div>
-                <svg id="azc-svg-hidalgo" viewBox="0 0 800 600" role="img" aria-label="Mapa municipal de Hidalgo" class="hidden"></svg>
+            <div class="w-full bg-papel border border-tinta h-4 overflow-hidden">
+                <div id="tm-barra" class="h-full transition-all duration-500" style="width: 100%; background-color: #1D4ED8;"></div>
             </div>
 
-            <aside class="lg:col-span-4 space-y-4">
-                <div class="border-2 border-tinta bg-white p-4">
-                    <div class="flex items-center justify-between border-b border-tinta pb-1.5 mb-2">
-                        <h2 class="font-mono text-xs font-bold uppercase text-yolitli">Detalle del Municipio</h2>
-                        <button id="azc-mapa-limpiar-btn" type="button"
-                                class="font-mono text-[10px] border border-tinta bg-papel hover:bg-tinta hover:text-papel px-2 py-0.5 transition cursor-pointer">
-                            Limpiar
-                        </button>
-                    </div>
-                    <div id="azc-detalle-municipio" class="text-xs text-zinc-800 space-y-1">
-                        <p class="font-mono text-[11px] text-zinc-600">
-                            Pasa el cursor o haz clic sobre un municipio en el mapa para inspeccionar su conteo.
-                        </p>
-                    </div>
-                </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mt-2 font-mono text-[10px]">
+                <button type="button" data-tm-idx="0" class="tm-btn border border-tinta py-1 px-1.5 font-bold bg-blue-700 text-white">
+                    15 DIC 2026
+                </button>
+                <button type="button" data-tm-idx="1" class="tm-btn border border-tinta py-1 px-1.5 font-bold bg-emerald-700 text-white">
+                    22 DIC 2026
+                </button>
+                <button type="button" data-tm-idx="2" class="tm-btn border border-tinta py-1 px-1.5 font-bold bg-amber-500 text-black">
+                    30 DIC 2026
+                </button>
+                <button type="button" data-tm-idx="3" class="tm-btn border border-tinta py-1 px-1.5 font-bold bg-red-700 text-white">
+                    13-14 ENE 2027
+                </button>
+            </div>
+        </div>
 
-                <div class="border-2 border-tinta bg-white p-4">
-                    <h2 class="font-mono text-xs font-bold uppercase text-tinta border-b border-tinta pb-1.5 mb-2">
-                        Municipios con Menciones
-                    </h2>
-                    <ul id="azc-ranking-municipios" class="space-y-1.5 max-h-80 overflow-y-auto pr-1 font-mono text-xs">
-                        <li class="text-zinc-500">Calculando...</li>
+        <div class="border border-tinta bg-papel p-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borde pb-1.5 mb-2 font-mono text-[10px]">
+                <span id="tm-ev-fecha" class="font-bold text-yolitli uppercase">15 DE DICIEMBRE DE 2026</span>
+                <span class="bg-tinta text-papel px-1.5 py-0.5 uppercase">HITO VIGENTE</span>
+            </div>
+            <h4 id="tm-ev-titulo" class="font-display text-base font-bold text-tinta leading-snug mb-1">
+                Arranque Formal del Proceso Electoral en Hidalgo
+            </h4>
+            <p id="tm-ev-instancias" class="font-mono text-[10px] text-zinc-700 mb-1.5"></p>
+            <p id="tm-ev-detalle" class="text-[11px] text-zinc-800 leading-relaxed mb-2"></p>
+            <div id="tm-ev-cruce" class="font-mono text-[10px] text-yolitli bg-white border border-borde p-2"></div>
+        </div>
+    </section>
+
+    <!-- 2. MAPA COMPLETO DEL REPOSITORIO, NOTAS Y DATOS DE HIDALGO -->
+    <section id="mapa-completo-sitio" class="border-2 border-tinta bg-white p-4">
+        <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-tinta">
+                <i class="fa-solid fa-sitemap text-yolitli mr-1"></i> Mapa Completo del Expediente y Rutas
+            </h3>
+            <span id="mc-contador-notas" class="font-mono text-[10px] bg-yolitli text-papel px-2 py-0.5 font-bold">
+                SINCRONIZANDO...
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-7">
+                <h4 class="font-mono text-[11px] font-bold uppercase text-yolitli mb-2">
+                    Índice Cronológico de Notas Publicadas
+                </h4>
+                <ul id="mc-lista-notas" class="space-y-2 text-xs max-h-80 overflow-y-auto pr-1"></ul>
+            </div>
+
+            <div class="md:col-span-5 border-t md:border-t-0 md:border-l border-borde pt-3 md:pt-0 md:pl-4 space-y-3">
+                <div>
+                    <h4 class="font-mono text-[11px] font-bold uppercase text-tinta mb-2">
+                        Arquitectura del Repositorio
+                    </h4>
+                    <ul id="mc-rutas-repo" class="space-y-1.5 font-mono text-[11px] text-zinc-800">
+                        <li><a href="index.html" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Portada Principal (index.html)</span><span>&rarr;</span></a></li>
+                        <li><a href="gallery.html" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli font-bold text-yolitli"><span>Galería &amp; Acervo Visual (gallery.html)</span><span>&rarr;</span></a></li>
+                        <li><a href="mapa-hidalgo-listo.json" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Capa Territorial (mapa-hidalgo-listo.json)</span><span>&rarr;</span></a></li>
+                        <li><a href="menu-rutas.json" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Índice de Rutas (menu-rutas.json)</span><span>&rarr;</span></a></li>
+                        <li><a href="rss.xml" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Feed Sindicado (rss.xml)</span><span>&rarr;</span></a></li>
+                        <li><a href="sitemap.xml" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Mapa XML (sitemap.xml)</span><span>&rarr;</span></a></li>
+                        <li><a href="relatorias-publicas/" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Relatorías Públicas (.md)</span><span>&rarr;</span></a></li>
+                        <li><a href="legal-y-quejas/" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Legal y Quejas</span><span>&rarr;</span></a></li>
+                        <li><a href="proyecto-yolitli/" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Proyecto YOLITLI</span><span>&rarr;</span></a></li>
+                        <li><a href="inventario/" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Inventario PDF y Logos</span><span>&rarr;</span></a></li>
                     </ul>
                 </div>
-            </aside>
-        </section>
 
-    </main>
+                <div id="mc-resumen-json" class="bg-papel border border-borde p-2.5 font-mono text-[10px] text-zinc-700">
+                    Leyendo metadatos de <strong>mapa-hidalgo-listo.json</strong> y <strong>menu-rutas.json</strong>...
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <div id="azc-mapa-tooltip"></div>
+    <!-- 3. SIGUIENTE MÓDULO CRECIENTE DIRECCIONADO A gallery.html -->
+    <section id="modulo-gallery-bridge" class="border-2 border-tinta bg-papel p-4">
+        <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-yolitli">
+                <i class="fa-solid fa-images mr-1"></i> Siguiente Módulo Creciente &rarr; gallery.html
+            </span>
+            <span class="font-mono text-[10px] bg-dorado text-white px-2 py-0.5 font-bold uppercase">
+                EN PREPARACIÓN
+            </span>
+        </div>
 
-    <script>
-        (() => {
-            const MUNICIPIOS_HIDALGO = [
-                "Acatlán", "Acaxochitlán", "Actopan", "Agua Blanca de Iturbide", "Ajacuba",
-                "Alfajayucan", "Almoloya", "Apan", "Atitalaquia", "Atlapexco",
-                "Atotonilco de Tula", "Atotonilco el Grande", "Calnali", "Cardonal", "Chapantongo",
-                "Chapulhuacán", "Chilcuautla", "Cuautepec de Hinojosa", "El Arenal", "Eloxochitlán",
-                "Emiliano Zapata", "Epazoyucan", "Francisco I. Madero", "Huasca de Ocampo", "Huautla",
-                "Huazalingo", "Huehuetla", "Huejutla de Reyes", "Huitzilan de Serdán", "Ixmiquilpan",
-                "Jacala de Ledezma", "Jaltocán", "Juárez Hidalgo", "La Misión", "Lolotla",
-                "Metepec", "Metztitlán", "Mineral del Chico", "Mineral del Monte", "Mixquiahuala de Juárez",
-                "Molango de Escamilla", "Nicolás Flores", "Nopala de Villagrán", "Omitlán de Juárez", "Pachuca de Soto",
-                "Pacula", "Pisaflores", "Progreso de Obregón", "San Agustín Metzquititlán", "San Agustín Tlaxiaca",
-                "San Bartolo Tutotepec", "San Felipe Orizatlán", "San Salvador", "Santiago de Anaya", "Santiago Tulantepec de Lugo Guerrero",
-                "Singuilucan", "Tasquillo", "Tecozautla", "Tenango de Doria", "Tepeapulco",
-                "Tepehuacán de Guerrero", "Tepeji del Río de Ocampo", "Tepetitlán", "Tetepango", "Tezontepec de Aldama",
-                "Tianguistengo", "Tizayuca", "Tlahuelilpan", "Tlahuiltepa", "Tlanchinol",
-                "Tlaxcoapan", "Tolcayuca", "Tula de Allende", "Tulancingo de Bravo", "Xochiatipan",
-                "Xochicoatlán", "Yahualica", "Zacualtipán de Ángeles", "Zapotlán de Juárez", "Zempoala",
-                "Zimapán"
-            ];
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <h4 class="font-display text-lg font-bold text-tinta">
+                    Archivo Visual, Cartografía e Identidad Biocultural (gallery.html)
+                </h4>
+                <p class="text-xs text-zinc-800 leading-relaxed">
+                    Espacio dedicado para el acervo fotográfico territorial, evidencia documental en imagen, emblemas de <strong>Colectivo Azcapaltin</strong> y <strong>Proyecto YOLITLI</strong>, e integración de la versión anterior respaldada en <code>gallery.html</code>.
+                </p>
+            </div>
+            <a href="gallery.html"
+               class="bg-tinta text-papel hover:bg-yolitli px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition shrink-0 text-center">
+                Abrir gallery.html &rarr;
+            </a>
+        </div>
 
-            // Variantes cortas habituales en notas que mapean al municipio oficial
-            const PALABRAS_CLAVE_A_MUNICIPIO = {
-                "huejutla": "Huejutla de Reyes",
-                "tepehuacan": "Tepehuacán de Guerrero",
-                "molango": "Molango de Escamilla",
-                "pachuca": "Pachuca de Soto",
-                "tulancingo": "Tulancingo de Bravo",
-                "tula": "Tula de Allende",
-                "zacualtipan": "Zacualtipán de Ángeles",
-                "ixmiquilpan": "Ixmiquilpan",
-                "metztitlan": "Metztitlán",
-                "lolotla": "Lolotla",
-                "xochicoatlan": "Xochicoatlán",
-                "tlanchinol": "Tlanchinol",
-                "calnali": "Calnali",
-                "huazalingo": "Huazalingo",
-                "yahualica": "Yahualica",
-                "atlapexco": "Atlapexco",
-                "jaltocan": "Jaltocán",
-                "xochiatipan": "Xochiatipan",
-                "orizatlan": "San Felipe Orizatlán",
-                "tenango": "Tenango de Doria",
-                "huehuetla": "Huehuetla",
-                "huasca": "Huasca de Ocampo",
-                "acaxochitlan": "Acaxochitlán",
-                "cuautepec": "Cuautepec de Hinojosa",
-                "cardonal": "Cardonal",
-                "chapulhuacan": "Chapulhuacán",
-                "jacala": "Jacala de Ledezma",
-                "zimapan": "Zimapán",
-                "tasquillo": "Tasquillo",
-                "tecozautla": "Tecozautla",
-                "nopala": "Nopala de Villagrán",
-                "tepeji": "Tepeji del Río de Ocampo",
-                "actopan": "Actopan",
-                "apan": "Apan",
-                "tizayuca": "Tizayuca",
-                "zempoala": "Zempoala",
-                "epazoyucan": "Epazoyucan",
-                "singuilucan": "Singuilucan"
-            };
+        <div id="contenedor-gallery-dinamico" class="mt-3 pt-3 border-t border-dashed border-tinta font-mono text-[10px] text-zinc-600">
+            Slot reservado para vista previa dinámica de <code>gallery.html</code> en la siguiente etapa.
+        </div>
+    </section>
 
-            function normalizar(str) {
-                return String(str || "")
-                    .normalize("NFD")
-                    .replace(/[\u0300-\u036f]/g, "")
-                    .toLowerCase()
-                    .replace(/[^a-z0-9\s]/g, " ")
-                    .replace(/\s+/g, " ")
-                    .trim();
-            }
-
-            function obtenerEstiloPorMenciones(n) {
-                if (!n || n <= 0) return { fill: "#D1D5DB", text: "#141413", rango: "0 menciones (Gris)" };
-                if (n === 1) return { fill: "#1D4ED8", text: "#FFFFFF", rango: "1 mención (Azul)" };
-                if (n <= 4) return { fill: "#15803D", text: "#FFFFFF", rango: "2–4 menciones (Verde)" };
-                if (n <= 9) return { fill: "#EAB308", text: "#141413", rango: "5–9 menciones (Amarillo)" };
-                if (n <= 20) return { fill: "#EA580C", text: "#FFFFFF", rango: "10–20 menciones (Naranja)" };
-                if (n <= 31) return { fill: "#B91C1C", text: "#FFFFFF", rango: "21–31 menciones (Rojo)" };
-                return { fill: "#141413", text: "#F7F5F0", rango: "32+ menciones (Negro)" };
-            }
-
-            // Mismo enfoque que renderizarTop10Palabras() en index.html:
-            // Lee ../rss.xml (y respaldo ../index.html), tokeniza palabras y suma coincidencias
-            async function contarPalabrasMunicipiosComoIndex() {
-                const frecuenciasPalabras = new Map();
-                const textosNotas = [];
-
-                try {
-                    const respRss = await fetch("../rss.xml", { cache: "no-store" });
-                    if (respRss.ok) {
-                        const xmlText = await respRss.text();
-                        const doc = new DOMParser().parseFromString(xmlText, "text/xml");
-                        doc.querySelectorAll("item").forEach((item) => {
-                            const titulo = item.querySelector("title")?.textContent || "";
-                            const desc = item.querySelector("description")?.textContent || "";
-                            textosNotas.push(`${titulo} ${desc}`);
-                        });
-                    }
-                } catch (e) {}
-
-                // Si rss.xml estuviera vacío, lee bloques de notasEdicion desde ../index.html
-                if (!textosNotas.length) {
-                    try {
-                        const respIdx = await fetch("../index.html", { cache: "no-store" });
-                        if (respIdx.ok) {
-                            const htmlIdx = await respIdx.text();
-                            const docIdx = new DOMParser().parseFromString(htmlIdx, "text/html");
-                            docIdx.querySelectorAll("script").forEach((sc) => {
-                                if (sc.textContent.includes("notasEdicion")) {
-                                    textosNotas.push(sc.textContent);
-                                }
-                            });
-                        }
-                    } catch (e) {}
-                }
-
-                // Tokenización idéntica al contador de palabras de index.html
-                const textoCompletoNorm = normalizar(textosNotas.join(" "));
-                textoCompletoNorm.split(/\s+/).forEach((palabra) => {
-                    if (palabra.length >= 4) {
-                        frecuenciasPalabras.set(palabra, (frecuenciasPalabras.get(palabra) || 0) + 1);
-                    }
-                });
-
-                const conteoPorMunicipio = new Map();
-                MUNICIPIOS_HIDALGO.forEach((m) => {
-                    conteoPorMunicipio.set(normalizar(m), 0);
-                });
-
-                // 1) Sumar coincidencias por palabra clave / alias (ej. "tepehuacan" -> 9, "huejutla", "molango", "lolotla", "xochicoatlan")
-                Object.entries(PALABRAS_CLAVE_A_MUNICIPIO).forEach(([clavePalabra, oficial]) => {
-                    const cuenta = frecuenciasPalabras.get(normalizar(clavePalabra)) || 0;
-                    if (cuenta > 0) {
-                        const canon = normalizar(oficial);
-                        conteoPorMunicipio.set(canon, (conteoPorMunicipio.get(canon) || 0) + cuenta);
-                    }
-                });
-
-                // 2) Sumar coincidencias exactas de municipios compuestos que no estén en el mapa corto
-                const padded = ` ${textoCompletoNorm} `;
-                MUNICIPIOS_HIDALGO.forEach((m) => {
-                    const canon = normalizar(m);
-                    if ((conteoPorMunicipio.get(canon) || 0) === 0 && canon.includes(" ")) {
-                        const partes = padded.split(` ${canon} `);
-                        if (partes.length > 1) {
-                            conteoPorMunicipio.set(canon, partes.length - 1);
-                        }
-                    }
-                });
-
-                return conteoPorMunicipio;
-            }
-
-            function extraerNombreMunicipioProp(props = {}) {
-                for (const key of Object.keys(props)) {
-                    const k = key.toUpperCase();
-                    if (["NOMGEO", "NOMBRE", "NAME", "NOM_MUN", "MUNICIPIO", "MPIO", "NOM_MPIO"].includes(k)) {
-                        const val = props[key];
-                        if (typeof val === "string" && val.trim()) return val.trim();
-                    }
-                }
-                // Si el GeoJSON usa otra clave string no numérica, toma el primer texto largo legible
-                for (const val of Object.values(props)) {
-                    if (typeof val === "string" && val.trim().length >= 4 && !/^\d+$/.test(val.trim())) {
-                        return val.trim();
-                    }
-                }
-                return "Municipio";
-            }
-
-            function resolverCanonico(nombreProp) {
-                const norm = normalizar(nombreProp);
-                const exacto = MUNICIPIOS_HIDALGO.find((m) => normalizar(m) === norm);
-                if (exacto) return exacto;
-                if (PALABRAS_CLAVE_A_MUNICIPIO[norm]) return PALABRAS_CLAVE_A_MUNICIPIO[norm];
-                for (const m of MUNICIPIOS_HIDALGO) {
-                    const mNorm = normalizar(m);
-                    if (mNorm.includes(norm) || norm.includes(mNorm)) return m;
-                }
-                return nombreProp;
-            }
-
-            function calcularBounds(features) {
-                let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
-                function recorrerCoords(coords) {
-                    if (!Array.isArray(coords)) return;
-                    if (typeof coords[0] === "number" && typeof coords[1] === "number") {
-                        const [lon, lat] = coords;
-                        if (lon < minLon) minLon = lon;
-                        if (lon > maxLon) maxLon = lon;
-                        if (lat < minLat) minLat = lat;
-                        if (lat > maxLat) maxLat = lat;
-                        return;
-                    }
-                    coords.forEach(recorrerCoords);
-                }
-                features.forEach((f) => recorrerCoords(f?.geometry?.coordinates));
-                return { minLon, minLat, maxLon, maxLat };
-            }
-
-            function geometriaAPathD(geometry, bounds, width = 800, height = 600, pad = 24) {
-                if (!geometry) return "";
-                const { minLon, minLat, maxLon, maxLat } = bounds;
-                const spanLon = Math.max(0.0001, maxLon - minLon);
-                const spanLat = Math.max(0.0001, maxLat - minLat);
-                const scale = Math.min((width - pad * 2) / spanLon, (height - pad * 2) / spanLat);
-                const offsetX = pad + ((width - pad * 2) - spanLon * scale) / 2;
-                const offsetY = pad + ((height - pad * 2) - spanLat * scale) / 2;
-
-                const proyectar = ([lon, lat]) => {
-                    const x = offsetX + (lon - minLon) * scale;
-                    const y = offsetY + (maxLat - lat) * scale;
-                    return `${x.toFixed(1)},${y.toFixed(1)}`;
-                };
-
-                const anillosAPath = (rings) => {
-                    if (!Array.isArray(rings)) return "";
-                    return rings.map((ring) => {
-                        if (!Array.isArray(ring) || !ring.length) return "";
-                        return "M" + ring.map(proyectar).join("L") + "Z";
-                    }).join(" ");
-                };
-
-                if (geometry.type === "Polygon") return anillosAPath(geometry.coordinates);
-                if (geometry.type === "MultiPolygon") return geometry.coordinates.map(anillosAPath).join(" ");
-                return "";
-            }
-
-            async function cargarGeoJson() {
-                const rutas = [
-                    "../mapa-hidalgo-listo.json",
-                    "../inventario/mapas/13_Hidalgo.json",
-                    "../inventario/mapas/MX-HID.json"
-                ];
-                for (const ruta of rutas) {
-                    try {
-                        const resp = await fetch(ruta, { cache: "no-store" });
-                        if (resp.ok) {
-                            const data = await resp.json();
-                            if (Array.isArray(data?.features) && data.features.length) return data;
-                        }
-                    } catch (e) {}
-                }
-                throw new Error("No se pudo cargar el archivo del mapa.");
-            }
-
-            async function inicializar() {
-                const estadoEl = document.getElementById("azc-mapa-estado");
-                const svgEl = document.getElementById("azc-svg-hidalgo");
-                const resumenEl = document.getElementById("azc-mapa-resumen-conteo");
-                const detalleEl = document.getElementById("azc-detalle-municipio");
-                const rankingEl = document.getElementById("azc-ranking-municipios");
-                const tooltipEl = document.getElementById("azc-mapa-tooltip");
-                const limpiarBtn = document.getElementById("azc-mapa-limpiar-btn");
-
-                if (limpiarBtn) {
-                    limpiarBtn.addEventListener("click", () => {
-                        document.querySelectorAll("#azc-svg-hidalgo .azc-mpio-selected").forEach((el) => {
-                            el.classList.remove("azc-mpio-selected");
-                        });
-                        if (detalleEl) {
-                            detalleEl.innerHTML = `<p class="font-mono text-[11px] text-zinc-600">Selección limpiada. Pasa el cursor o haz clic en un municipio.</p>`;
-                        }
-                    });
-                }
-
-                try {
-                    const [geojson, conteoMunicipios] = await Promise.all([
-                        cargarGeoJson(),
-                        contarPalabrasMunicipiosComoIndex()
-                    ]);
-
-                    const bounds = calcularBounds(geojson.features);
-                    svgEl.innerHTML = "";
-                    const lista = [];
-
-                    geojson.features.forEach((feat) => {
-                        const props = feat.properties || {};
-                        const nombreProp = extraerNombreMunicipioProp(props);
-                        const nombreMostrado = resolverCanonico(nombreProp);
-                        const canonNorm = normalizar(nombreMostrado);
-                        const total = conteoMunicipios.get(canonNorm) || (typeof props.MENCIONES_NOTAS === "number" ? props.MENCIONES_NOTAS : 0);
-
-                        const estilo = obtenerEstiloPorMenciones(total);
-                        const d = geometriaAPathD(feat.geometry, bounds, 800, 600, 24);
-                        if (!d) return;
-
-                        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-                        path.setAttribute("d", d);
-                        path.setAttribute("fill", estilo.fill);
-                        path.setAttribute("class", "azc-mpio-poly");
-                        path.dataset.municipio = nombreMostrado;
-
-                        path.addEventListener("mousemove", (ev) => {
-                            if (!tooltipEl) return;
-                            tooltipEl.style.display = "block";
-                            tooltipEl.style.left = `${ev.clientX + 14}px`;
-                            tooltipEl.style.top = `${ev.clientY + 14}px`;
-                            tooltipEl.innerHTML = `
-                                <div class="font-bold text-amber-300">${nombreMostrado}</div>
-                                <div>Menciones: <strong>${total}</strong></div>
-                                <div class="text-[10px] opacity-85">${estilo.rango}</div>
-                            `;
-                        });
-
-                        path.addEventListener("mouseleave", () => {
-                            if (tooltipEl) tooltipEl.style.display = "none";
-                        });
-
-                        path.addEventListener("click", () => {
-                            document.querySelectorAll("#azc-svg-hidalgo .azc-mpio-selected").forEach((el) => {
-                                el.classList.remove("azc-mpio-selected");
-                            });
-                            path.classList.add("azc-mpio-selected");
-                            if (detalleEl) {
-                                detalleEl.innerHTML = `
-                                    <div class="font-display text-base font-bold text-tinta">${nombreMostrado}</div>
-                                    <div class="font-mono text-xs text-yolitli font-bold">Menciones en notas: ${total}</div>
-                                    <div class="font-mono text-[10px] text-zinc-600">${estilo.rango}</div>
-                                `;
-                            }
-                        });
-
-                        svgEl.appendChild(path);
-                        lista.push({ nombre: nombreMostrado, total, fill: estilo.fill, text: estilo.text });
-                    });
-
-                    if (estadoEl) estadoEl.classList.add("hidden");
-                    svgEl.classList.remove("hidden");
-
-                    const conMenciones = lista
-                        .filter((m) => m.total > 0)
-                        .sort((a, b) => b.total - a.total || a.nombre.localeCompare(b.nombre, "es"));
-
-                    if (resumenEl) {
-                        resumenEl.innerHTML = `<strong>${conMenciones.length}</strong> / ${lista.length} municipios con menciones`;
-                    }
-
-                    if (rankingEl) {
-                        if (!conMenciones.length) {
-                            rankingEl.innerHTML = `<li class="text-zinc-600">No se detectaron menciones en rss.xml ni en index.html.</li>`;
-                        } else {
-                            rankingEl.innerHTML = conMenciones.map((m) => `
-                                <li class="flex items-center justify-between gap-2 border-b border-borde pb-1">
-                                    <button type="button" data-mpio="${m.nombre.replace(/"/g, "&quot;")}"
-                                            class="azc-item-ranking text-left hover:text-yolitli hover:underline truncate text-tinta cursor-pointer">
-                                        ${m.nombre}
-                                    </button>
-                                    <span class="px-1.5 py-0.5 text-[10px] font-bold border border-tinta shrink-0"
-                                          style="background:${m.fill};color:${m.text};">
-                                        ${m.total}
-                                    </span>
-                                </li>
-                            `).join("");
-
-                            rankingEl.querySelectorAll(".azc-item-ranking").forEach((btn) => {
-                                btn.addEventListener("click", () => {
-                                    const target = btn.getAttribute("data-mpio");
-                                    const poly = [...document.querySelectorAll("#azc-svg-hidalgo .azc-mpio-poly")]
-                                        .find((el) => el.dataset.municipio === target);
-                                    if (poly) poly.dispatchEvent(new Event("click"));
-                                });
-                            });
-                        }
-                    }
-                } catch (err) {
-                    if (estadoEl) {
-                        estadoEl.innerHTML = `
-                            <span class="text-red-700 font-bold block mb-1">No se pudo cargar el mapa</span>
-                            <span class="text-[11px]">${err.message || "Revisa los archivos del mapa."}</span>
-                        `;
-                    }
-                }
-            }
-
-            if (document.readyState === "loading") {
-                document.addEventListener("DOMContentLoaded", inicializar);
-            } else {
-                inicializar();
-            }
-        })();
-    </script>
-    <script src="../menu-adaptable.js" defer></script>
-</body>
-</html>
+</div>
