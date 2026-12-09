@@ -53,6 +53,9 @@
 </head>
 <body class="font-serif bg-papel text-tinta selection:bg-yolitli selection:text-papel">
 
+    <!-- MÓDULO DE MENÚ ADAPTABLE (SINCRONIZADO CON menu-rutas.json) -->
+    <div id="menu-azcapaltin"></div>
+
     <!-- BARRA FIJA SUPERIOR + LOGO AZCAPALTIN + FECHA, HORA Y TEMPERATURA -->
     <div class="sticky top-0 z-40 bg-papel/95 backdrop-blur border-b-2 border-tinta">
         <div class="max-w-6xl mx-auto px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -437,7 +440,7 @@
                             Arranque Formal del Proceso Electoral en Hidalgo
                         </h4>
                         <p id="ficha-ev-instancias" class="font-mono text-[10px] text-zinc-700 mb-1.5">
-                            <strong>Instancias:</strong> IEEH • 84 Ayuntamientos • 30 Diputaciones
+                            <strong>Instancias:</strong> IEEH • 84 Ayuntamientos • 30 Diputaciones Locales
                         </p>
                         <p id="ficha-ev-detalle" class="text-[11px] text-zinc-800 leading-relaxed mb-2">
                             Banderazo legal del Proceso Electoral Local 2026–2027 ante el IEEH.
@@ -525,6 +528,11 @@
         </footer>
 
     </div>
+
+    <!-- MARCADOR COMPATIBLE CON generar_portal.py -->
+    <script>
+        const notasEdicion = [];
+    </script>
 
     <script>
         function actualizarRelojYFecha() {
@@ -615,4 +623,391 @@
         }
 
         function obtenerColorActualTermometro(ahoraMs) {
-            const t15Dic = new Date("
+            const t15Dic = new Date("2026-12-15T00:00:00").getTime();
+            const t22Dic = new Date("2026-12-22T23:59:59").getTime();
+            const t30Dic = new Date("2026-12-30T23:59:59").getTime();
+            const t14Ene = new Date("2027-01-14T23:59:59").getTime();
+
+            if (ahoraMs < t15Dic) {
+                return {
+                    hex: "#1D4ED8",
+                    nombre: "FASE AZUL • ANTESALA",
+                    cadencia: "PULSO: 1/MIN",
+                    claseBtn: "bg-blue-700 text-white"
+                };
+            } else if (ahoraMs < t22Dic) {
+                return {
+                    hex: "#15803D",
+                    nombre: "FASE VERDE • ARRANQUE",
+                    cadencia: "PULSO: 1/MIN",
+                    claseBtn: "bg-emerald-700 text-white"
+                };
+            } else if (ahoraMs < t30Dic) {
+                return {
+                    hex: "#EAB308",
+                    nombre: "FASE AMARILLA • ALERTA",
+                    cadencia: "PULSO: 1/SEG",
+                    claseBtn: "bg-amber-500 text-black"
+                };
+            } else if (ahoraMs < t14Ene) {
+                return {
+                    hex: "#B91C1C",
+                    nombre: "FASE ROJA • CIERRE CRÍTICO",
+                    cadencia: "PULSO: 1/SEG",
+                    claseBtn: "bg-red-700 text-white"
+                };
+            } else {
+                return {
+                    hex: "#141413",
+                    nombre: "FASE NEGRA • VENCIDO",
+                    cadencia: "EN SILENCIO",
+                    claseBtn: "bg-zinc-900 text-white"
+                };
+            }
+        }
+
+        function obtenerIndiceActivoAutomatico(ahoraMs) {
+            for (let i = 0; i < registrosTermometro.length; i++) {
+                const finMs = new Date(registrosTermometro[i].fechaObjetivo).getTime();
+                if (ahoraMs <= finMs) return i;
+            }
+            return registrosTermometro.length - 1;
+        }
+
+        function actualizarTermometroJuridico() {
+            const ahora = new Date();
+            const ahoraMs = ahora.getTime();
+            const idxActivo = indiceRegistroSeleccionado !== null
+                ? indiceRegistroSeleccionado
+                : obtenerIndiceActivoAutomatico(ahoraMs);
+
+            const registro = registrosTermometro[idxActivo] || registrosTermometro[0];
+            const objetivoMs = new Date(registro.fechaObjetivo).getTime();
+            const inicioMs = new Date(registro.inicio).getTime();
+            const diffMs = Math.max(0, objetivoMs - ahoraMs);
+
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+            const seconds = Math.floor((diffMs / 1000) % 60);
+
+            const dEl = document.getElementById('days');
+            const hEl = document.getElementById('hours');
+            const mEl = document.getElementById('minutes');
+            const sEl = document.getElementById('seconds');
+
+            if (dEl) dEl.innerText = String(days).padStart(2, '0');
+            if (hEl) hEl.innerText = String(hours).padStart(2, '0');
+            if (mEl) mEl.innerText = String(minutes).padStart(2, '0');
+            if (sEl) sEl.innerText = String(seconds).padStart(2, '0');
+
+            const fase = obtenerColorActualTermometro(ahoraMs);
+            const badgeEl = document.getElementById('reloj-fase-badge');
+            const cadEl = document.getElementById('reloj-cadencia-label');
+            const barraEl = document.getElementById('barra-cuenta-regresiva');
+            const pctEl = document.getElementById('barra-porcentaje');
+
+            if (badgeEl) badgeEl.innerText = fase.nombre;
+            if (cadEl) cadEl.innerText = fase.cadencia;
+
+            const totalTramo = Math.max(1, objetivoMs - inicioMs);
+            const restanteTramo = Math.max(0, Math.min(totalTramo, objetivoMs - ahoraMs));
+            const pct = Math.round((restanteTramo / totalTramo) * 100);
+
+            if (barraEl) {
+                barraEl.style.width = `${pct}%`;
+                barraEl.style.backgroundColor = fase.hex;
+            }
+            if (pctEl) pctEl.innerText = `${pct}%`;
+
+            registrosTermometro.forEach((_, i) => {
+                const btn = document.getElementById(`reg-btn-${i}`);
+                if (!btn) return;
+                if (i === idxActivo) {
+                    btn.classList.add('ring-2', 'ring-tinta', 'scale-[1.02]');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-tinta', 'scale-[1.02]');
+                }
+            });
+
+            const fFecha = document.getElementById('ficha-ev-fecha');
+            const fEstado = document.getElementById('ficha-ev-estado');
+            const fTitulo = document.getElementById('ficha-ev-titulo');
+            const fInst = document.getElementById('ficha-ev-instancias');
+            const fDet = document.getElementById('ficha-ev-detalle');
+            const fCruce = document.getElementById('ficha-ev-cruce');
+
+            if (fFecha) fFecha.innerText = registro.fechaCorta;
+            if (fEstado) {
+                fEstado.innerText = diffMs === 0 ? "VENCIDO" : (indiceRegistroSeleccionado !== null ? "CONSULTA" : "PRÓXIMO HITO");
+            }
+            if (fTitulo) fTitulo.innerText = registro.titulo;
+            if (fInst) fInst.innerHTML = `<strong>Instancias:</strong> ${registro.instancias}`;
+            if (fDet) fDet.innerText = registro.detalle;
+            if (fCruce) fCruce.innerText = registro.cruce;
+
+            if (audioHabilitado && audioCtx) {
+                const segActual = ahora.getSeconds();
+                const minActual = ahora.getMinutes();
+                if (fase.cadencia === "PULSO: 1/SEG" && segActual !== ultimoSegundoSonado) {
+                    ultimoSegundoSonado = segActual;
+                    reproducirPulsoReloj(pasoTic);
+                    pasoTic = !pasoTic;
+                } else if (fase.cadencia === "PULSO: 1/MIN" && minActual !== ultimoMinutoSonado) {
+                    ultimoMinutoSonado = minActual;
+                    reproducirPulsoReloj(true);
+                }
+            }
+        }
+
+        function alternarAudioReloj() {
+            audioHabilitado = !audioHabilitado;
+            if (audioHabilitado && !audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const icono = document.getElementById('icono-audio-reloj');
+            const texto = document.getElementById('texto-audio-reloj');
+            if (icono) {
+                icono.className = audioHabilitado ? 'fa-solid fa-volume-high text-yolitli' : 'fa-solid fa-volume-xmark';
+            }
+            if (texto) {
+                texto.innerText = audioHabilitado ? 'TIC-TAC: ON' : 'TIC-TAC: OFF';
+            }
+            if (audioHabilitado) {
+                reproducirPulsoReloj(true);
+            }
+        }
+
+        function reproducirPulsoReloj(esTic) {
+            if (!audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(esTic ? 880 : 660, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.065);
+            } catch (e) {}
+        }
+
+        function copyXMR() {
+            const addrEl = document.getElementById('xmr-address');
+            const btnText = document.getElementById('copy-btn-text');
+            if (!addrEl) return;
+            const texto = addrEl.innerText.trim();
+            navigator.clipboard?.writeText(texto).then(() => {
+                if (btnText) {
+                    const prev = btnText.innerText;
+                    btnText.innerText = '¡Dirección copiada!';
+                    setTimeout(() => { btnText.innerText = prev; }, 2000);
+                }
+            }).catch(() => {});
+        }
+
+        let todasLasNotas = [];
+        let notasFiltradas = [];
+        let indiceNotaActual = 0;
+        let palabraFiltroActual = null;
+
+        function limpiarFiltroPalabra() {
+            palabraFiltroActual = null;
+            notasFiltradas = [...todasLasNotas];
+            indiceNotaActual = 0;
+            actualizarVisorNotas();
+        }
+
+        function cambiarNota(delta) {
+            if (!notasFiltradas.length) return;
+            indiceNotaActual = (indiceNotaActual + delta + notasFiltradas.length) % notasFiltradas.length;
+            actualizarVisorNotas();
+        }
+
+        function actualizarVisorNotas() {
+            const badgeFiltro = document.getElementById('filtro-activo-badge');
+            const btnLimpiar = document.getElementById('btn-limpiar-filtro');
+            const contador = document.getElementById('nota-contador');
+            const meta = document.getElementById('nota-meta');
+            const titulo = document.getElementById('nota-titulo');
+            const resumen = document.getElementById('nota-resumen');
+            const claves = document.getElementById('nota-claves');
+            const enlace = document.getElementById('nota-enlace-completo');
+
+            if (palabraFiltroActual) {
+                badgeFiltro?.classList.remove('hidden');
+                btnLimpiar?.classList.remove('hidden');
+                if (badgeFiltro) badgeFiltro.innerText = `FILTRO: ${palabraFiltroActual.toUpperCase()}`;
+            } else {
+                badgeFiltro?.classList.add('hidden');
+                btnLimpiar?.classList.add('hidden');
+            }
+
+            if (!notasFiltradas.length) {
+                if (contador) contador.innerText = 'NOTA 0 / 0';
+                if (meta) meta.innerText = 'SIN COINCIDENCIAS';
+                if (titulo) titulo.innerText = 'No hay notas registradas para este criterio';
+                if (resumen) resumen.innerText = 'Usa "Ver todas" o agrega nuevas notas en la carpeta notas/ para sincronizar el expediente.';
+                if (claves) claves.innerText = 'PALABRAS CLAVE: —';
+                if (enlace) enlace.href = 'notas/';
+                return;
+            }
+
+            const nota = notasFiltradas[indiceNotaActual];
+            if (contador) contador.innerText = `NOTA ${indiceNotaActual + 1} / ${notasFiltradas.length}`;
+            if (meta) meta.innerText = `${nota.fecha || 'EXPEDIENTE'} • ${nota.folio || 'REGISTRO PÚBLICO'}`;
+            if (titulo) titulo.innerText = nota.titulo || 'Nota del Expediente';
+            if (resumen) resumen.innerText = nota.resumen || '';
+            if (claves) claves.innerText = `CLAVES: ${(nota.claves || []).join(', ') || 'Sierra Alta, Transparencia, YOLITLI'}`;
+            if (enlace) enlace.href = nota.url || 'notas/';
+        }
+
+        function renderizarMapaSitioYNotas() {
+            const totalBadge = document.getElementById('contador-total-notas');
+            const ulNotas = document.getElementById('listado-todas-notas');
+            const ulRutas = document.getElementById('mapa-rutas-sitio');
+
+            if (totalBadge) totalBadge.innerText = `${todasLasNotas.length} NOTAS`;
+
+            if (ulNotas) {
+                if (!todasLasNotas.length) {
+                    ulNotas.innerHTML = `<li class="font-mono text-[11px] text-zinc-600">Las notas publicadas en <strong>notas/</strong> aparecerán aquí automáticamente.</li>`;
+                } else {
+                    ulNotas.innerHTML = todasLasNotas.map((n, idx) => `
+                        <li class="border-b border-borde pb-1.5 flex items-baseline justify-between gap-2">
+                            <button type="button" onclick="indiceNotaActual=${idx}; notasFiltradas=[...todasLasNotas]; palabraFiltroActual=null; actualizarVisorNotas();"
+                                    class="text-left hover:text-yolitli font-semibold text-tinta">
+                                ${n.titulo}
+                            </button>
+                            <span class="font-mono text-[10px] text-zinc-500 shrink-0">${n.fecha || ''}</span>
+                        </li>
+                    `).join('');
+                }
+            }
+
+            if (ulRutas) {
+                const rutasBase = [
+                    { label: 'Portada (index.html)', href: './index.html' },
+                    { label: 'Historial (history/)', href: './history/' },
+                    { label: 'Legal y Quejas (legal-y-quejas/)', href: './legal-y-quejas/' },
+                    { label: 'Notas (notas/)', href: './notas/' },
+                    { label: 'Proyecto Yólotl (proyecto-yolotl/)', href: './proyecto-yolotl/' },
+                    { label: 'Relatorías Públicas (relatorias-publicas/)', href: './relatorias-publicas/' }
+                ];
+                ulRutas.innerHTML = rutasBase.map(r => `
+                    <li><a href="${r.href}" class="hover:text-yolitli hover:underline">↳ ${r.label}</a></li>
+                `).join('');
+            }
+        }
+
+        function renderizarTop10Palabras() {
+            const nube = document.getElementById('nube-top-10');
+            if (!nube) return;
+
+            const stopwords = new Set(['para', 'como', 'desde', 'sobre', 'entre', 'hacia', 'con', 'por', 'las', 'los', 'del', 'una', 'uno', 'que', 'sus', 'más', 'sin', 'ante', 'bajo', 'tras', 'este', 'esta', 'estos', 'estas', 'ser', 'son', 'fue', 'han', 'hay', 'muy', 'también', 'pero', 'cuando', 'donde', 'quien', 'cual', 'todo', 'toda', 'todos', 'todas']);
+            const frecuencias = new Map();
+
+            todasLasNotas.forEach(nota => {
+                const origen = (nota.claves && nota.claves.length)
+                    ? nota.claves
+                    : `${nota.titulo || ''} ${nota.resumen || ''}`.toLowerCase().replace(/[^a-záéíóúñü\s]/gi, ' ').split(/\s+/);
+
+                origen.forEach(raw => {
+                    const palabra = String(raw).toLowerCase().trim();
+                    if (palabra.length >= 4 && !stopwords.has(palabra)) {
+                        frecuencias.set(palabra, (frecuencias.get(palabra) || 0) + 1);
+                    }
+                });
+            });
+
+            const top10 = [...frecuencias.entries()]
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+
+            if (!top10.length) {
+                nube.innerHTML = `<span class="font-mono text-[11px] text-zinc-600">Transparencia • Sierra Alta • YOLITLI • PNT • Escazú • Otongo • Derechos Humanos • Fiscalización</span>`;
+                return;
+            }
+
+            nube.innerHTML = top10.map(([palabra, cuenta], idx) => {
+                const tam = idx < 2 ? 'text-lg font-bold' : (idx < 5 ? 'text-sm font-semibold' : 'text-xs');
+                return `
+                    <button type="button"
+                            onclick="palabraFiltroActual='${palabra.replace(/'/g, "\'")}'; notasFiltradas=todasLasNotas.filter(n => JSON.stringify(n).toLowerCase().includes('${palabra.replace(/'/g, "\'")}')); indiceNotaActual=0; actualizarVisorNotas();"
+                            class="font-mono ${tam} text-yolitli hover:underline px-1.5 py-0.5">
+                        ${palabra} <span class="text-[10px] text-zinc-500">(${cuenta})</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        async function cargarNotasDesdeFeed() {
+            const badgeFuente = document.getElementById('fuente-notas-badge');
+            try {
+                const resp = await fetch('./rss.xml', { cache: 'no-store' });
+                if (resp.ok) {
+                    const xmlText = await resp.text();
+                    const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+                    const items = [...doc.querySelectorAll('item')];
+                    if (items.length) {
+                        todasLasNotas = items.map((item, i) => ({
+                            titulo: item.querySelector('title')?.textContent?.trim() || `Nota ${i + 1}`,
+                            resumen: item.querySelector('description')?.textContent?.trim() || '',
+                            fecha: item.querySelector('pubDate')?.textContent?.trim() || '',
+                            url: item.querySelector('link')?.textContent?.trim() || 'notas/',
+                            folio: `RSS-${i + 1}`
+                        }));
+                        if (badgeFuente) badgeFuente.innerText = 'AUTO: RSS.XML';
+                    }
+                }
+            } catch (e) {}
+
+            if (!todasLasNotas.length && Array.isArray(notasEdicion) && notasEdicion.length) {
+                todasLasNotas = [...notasEdicion];
+                if (badgeFuente) badgeFuente.innerText = 'AUTO: EDICIÓN';
+            }
+
+            notasFiltradas = [...todasLasNotas];
+            indiceNotaActual = 0;
+            actualizarVisorNotas();
+            renderizarMapaSitioYNotas();
+            renderizarTop10Palabras();
+        }
+
+        async function cargarModuloExterno() {
+            const cont = document.getElementById('contenedor-menu-dinamico');
+            if (!cont) return;
+            try {
+                const resp = await fetch('./notas/menu.html', { cache: 'no-store' });
+                if (resp.ok) {
+                    const html = await resp.text();
+                    if (html && html.trim()) {
+                        cont.innerHTML = html;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        actualizarRelojYFecha();
+        actualizarTemperatura();
+        actualizarTermometroJuridico();
+        cargarNotasDesdeFeed();
+        cargarModuloExterno();
+
+        setInterval(actualizarRelojYFecha, 1000);
+        setInterval(actualizarTermometroJuridico, 1000);
+        setInterval(actualizarTemperatura, 15 * 60 * 1000);
+    </script>
+
+    <!-- MÓDULO DE MENÚ ADAPTABLE -->
+    <script src="./menu-adaptable.js" defer></script>
+</body>
+</html>
