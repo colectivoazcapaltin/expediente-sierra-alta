@@ -1,0 +1,245 @@
+<!-- MÓDULO CRECIENTE: notas/menu.html -->
+<!-- Se inyecta dinámicamente en #contenedor-menu-dinamico dentro de index.html -->
+<div class="space-y-6">
+
+    <!-- 1. TERMÓMETRO JURÍDICO-ELECTORAL Y RELOJ CONTADOR -->
+    <section id="termometro-juridico" class="border-2 border-tinta p-4 bg-white shadow-[3px_3px_0px_#141413]">
+        <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <img src="inventario/logos/logo_colazc.png" alt="Logo Azcapaltin"
+                     class="w-5 h-5 object-contain shrink-0"
+                     onerror="this.style.display='none'">
+                <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-tinta truncate">
+                    Termómetro Jurídico-Electoral &amp; Contador de Hitos
+                </h3>
+            </div>
+            <span id="tm-fase-badge" class="font-mono text-[10px] bg-blue-700 text-white px-2 py-0.5 font-bold uppercase">
+                FASE AZUL • ANTESALA
+            </span>
+        </div>
+
+        <div id="tm-caja-reloj" class="bg-zinc-950 text-white border-2 border-blue-700 p-3 mb-3 text-center">
+            <div class="grid grid-cols-4 gap-1.5 font-mono">
+                <div class="bg-black/60 border border-white/15 py-2 px-1">
+                    <span id="tm-days" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                    <span class="text-[9px] uppercase opacity-75 mt-1 block">Días</span>
+                </div>
+                <div class="bg-black/60 border border-white/15 py-2 px-1">
+                    <span id="tm-hours" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                    <span class="text-[9px] uppercase opacity-75 mt-1 block">Hrs</span>
+                </div>
+                <div class="bg-black/60 border border-white/15 py-2 px-1">
+                    <span id="tm-minutes" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                    <span class="text-[9px] uppercase opacity-75 mt-1 block">Min</span>
+                </div>
+                <div class="bg-black/60 border border-white/15 py-2 px-1">
+                    <span id="tm-seconds" class="text-2xl sm:text-3xl font-bold tracking-tight block leading-none">00</span>
+                    <span class="text-[9px] uppercase opacity-75 mt-1 block">Seg</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="flex justify-between items-center font-mono text-[10px] text-zinc-700 mb-1">
+                <span>PROGRESO DEL PLAZO SELECCIONADO</span>
+                <span id="tm-barra-pct" class="font-bold text-tinta">100%</span>
+            </div>
+            <div class="w-full bg-papel border border-tinta h-4 overflow-hidden">
+                <div id="tm-barra" class="h-full transition-all duration-500" style="width: 100%; background-color: #1D4ED8;"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mt-2 font-mono text-[10px]">
+                <button type="button" data-tm-idx="0" class="tm-btn border border-tinta py-1 px-1.5 font-bold bg-blue-700 text-white">
+                    15 DIC 2026
+                </button>
+                <button type="button" data-tm-idx="1" class="tm-btn border border-tinta py-1 px-1.5 font-bold bg-emerald-700 text-white">
+                    22 DIC 2026
+                </button>
+                <button type="button" data-tm-idx="2" class="tm-btn border border-tinta py-1 px-1.5 font-bold bg-amber-500 text-black">
+                    30 DIC 2026
+                </button>
+                <button type="button" data-tm-idx="3" class="tm-btn border border-tinta py-1 px-1.5 font-bold bg-red-700 text-white">
+                    13-14 ENE 2027
+                </button>
+            </div>
+        </div>
+
+        <div class="border border-tinta bg-papel p-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borde pb-1.5 mb-2 font-mono text-[10px]">
+                <span id="tm-ev-fecha" class="font-bold text-yolitli uppercase">15 DE DICIEMBRE DE 2026</span>
+                <span class="bg-tinta text-papel px-1.5 py-0.5 uppercase">HITO VIGENTE</span>
+            </div>
+            <h4 id="tm-ev-titulo" class="font-display text-base font-bold text-tinta leading-snug mb-1">
+                Arranque Formal del Proceso Electoral en Hidalgo
+            </h4>
+            <p id="tm-ev-instancias" class="font-mono text-[10px] text-zinc-700 mb-1.5"></p>
+            <p id="tm-ev-detalle" class="text-[11px] text-zinc-800 leading-relaxed mb-2"></p>
+            <div id="tm-ev-cruce" class="font-mono text-[10px] text-yolitli bg-white border border-borde p-2"></div>
+        </div>
+    </section>
+
+    <!-- 2. MAPA INTERACTIVO MUNICIPAL DE HIDALGO (3 COLORES) + ACCESO A NOTAS -->
+    <section id="mapa-completo-sitio" class="border-2 border-tinta bg-white p-4">
+        <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-tinta">
+                <i class="fa-solid fa-map-location-dot text-yolitli mr-1"></i> Mapa Interactivo Municipal de Hidalgo &amp; Notas
+            </h3>
+            <span id="mc-contador-notas" class="font-mono text-[10px] bg-yolitli text-papel px-2 py-0.5 font-bold">
+                SINCRONIZANDO...
+            </span>
+        </div>
+
+        <!-- LEYENDA ESTRICTA DE 3 COLORES -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-papel border border-tinta p-2.5 mb-3 font-mono text-[10px]">
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-3.5 h-3.5 inline-block border border-tinta bg-zinc-400"></span>
+                    <strong>Gris:</strong> Sin mención (0 notas)
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-3.5 h-3.5 inline-block border border-tinta bg-blue-700"></span>
+                    <strong>Azul:</strong> Mencionado 1 vez
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-3.5 h-3.5 inline-block border border-tinta bg-emerald-700"></span>
+                    <strong>Verde:</strong> Mencionado &gt; 2 veces (3 o más)
+                </span>
+            </div>
+            <span id="mc-resumen-3colores" class="text-zinc-700 font-bold"></span>
+        </div>
+
+        <!-- FILTRO RÁPIDO DE MUNICIPIOS -->
+        <div class="mb-3 flex flex-col sm:flex-row gap-2">
+            <input id="mc-filtro-municipio" type="search" oninput="renderizarMapaMunicipal3Colores()"
+                   placeholder="Filtrar municipio de Hidalgo (ej. Tepehuacán, Molango, Huejutla, Lolotla, Pachuca)..."
+                   class="flex-1 border border-tinta bg-papel px-3 py-1.5 font-mono text-xs text-tinta focus:outline-none focus:bg-white">
+            <button type="button" onclick="limpiarFiltroMunicipio()"
+                    class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-3 py-1.5 font-mono text-xs font-bold uppercase">
+                Ver todos
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- REJILLA INTERACTIVA DE MUNICIPIOS -->
+            <div class="lg:col-span-7">
+                <div id="mc-grid-municipios" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-96 overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- PANEL DE NOTAS DEL MUNICIPIO SELECCIONADO -->
+            <div class="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-borde pt-3 lg:pt-0 lg:pl-4 space-y-3">
+                <div id="mc-detalle-municipio" class="bg-papel border border-tinta p-3 space-y-2">
+                    <div class="font-mono text-[10px] uppercase text-yolitli font-bold">MUNICIPIO SELECCIONADO</div>
+                    <h4 id="mc-mun-nombre" class="font-display text-lg font-bold text-tinta">Tepehuacán de Guerrero</h4>
+                    <div id="mc-mun-estado-badge" class="inline-block font-mono text-[10px] px-2 py-0.5 font-bold bg-emerald-700 text-white">
+                        VERDE • &gt; 2 NOTAS
+                    </div>
+                    <p id="mc-mun-resumen" class="text-xs text-zinc-800 leading-relaxed">
+                        Selecciona cualquier municipio en el mapa para consultar directamente las notas que hablan de él.
+                    </p>
+                    <ul id="mc-mun-notas" class="space-y-1.5 text-xs pt-1"></ul>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-[11px] font-bold uppercase text-tinta mb-1.5">
+                        Archivos y Rutas del Repositorio
+                    </h4>
+                    <ul class="space-y-1 font-mono text-[11px] text-zinc-800">
+                        <li><a href="index.html" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Portada Principal (index.html)</span><span>&rarr;</span></a></li>
+                        <li><a href="gallery.html" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli font-bold text-yolitli"><span>Galería &amp; Acervo Visual (gallery.html)</span><span>&rarr;</span></a></li>
+                        <li><a href="mapa-hidalgo-listo.json" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Capa Territorial (mapa-hidalgo-listo.json)</span><span>&rarr;</span></a></li>
+                        <li><a href="menu-rutas.json" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Índice de Rutas (menu-rutas.json)</span><span>&rarr;</span></a></li>
+                        <li><a href="rss.xml" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Feed Sindicado (rss.xml)</span><span>&rarr;</span></a></li>
+                        <li><a href="sitemap.xml" class="flex justify-between border-b border-borde/70 py-1 hover:text-yolitli"><span>Mapa XML (sitemap.xml)</span><span>&rarr;</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. VISOR METEOROLÓGICO PARA HIDALGO (OPEN-METEO EN TIEMPO REAL) -->
+    <section id="visor-meteorologico-hidalgo" class="border-2 border-tinta bg-white p-4">
+        <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-tinta">
+                <i class="fa-solid fa-cloud-sun-rain text-yolitli mr-1"></i> Visor Meteorológico — Hidalgo &amp; Sierra Alta
+            </h3>
+            <span id="meteo-estado-badge" class="font-mono text-[10px] bg-papel border border-tinta px-2 py-0.5 font-bold">
+                OPEN-METEO • HIDALGO
+            </span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 font-mono text-[10px]">
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-meteo-idx="0" onclick="seleccionarEstacionMeteo(0)"
+                        class="meteo-btn border border-tinta bg-yolitli text-papel px-2.5 py-1 font-bold">
+                    Tepehuacán (Sierra Alta)
+                </button>
+                <button type="button" data-meteo-idx="1" onclick="seleccionarEstacionMeteo(1)"
+                        class="meteo-btn border border-tinta bg-papel hover:bg-tinta hover:text-papel px-2.5 py-1 font-bold">
+                    Molango
+                </button>
+                <button type="button" data-meteo-idx="2" onclick="seleccionarEstacionMeteo(2)"
+                        class="meteo-btn border border-tinta bg-papel hover:bg-tinta hover:text-papel px-2.5 py-1 font-bold">
+                    Huejutla (Huasteca)
+                </button>
+                <button type="button" data-meteo-idx="3" onclick="seleccionarEstacionMeteo(3)"
+                        class="meteo-btn border border-tinta bg-papel hover:bg-tinta hover:text-papel px-2.5 py-1 font-bold">
+                    Pachuca (Capital)
+                </button>
+            </div>
+            <button type="button" onclick="cargarClimaHidalgo()"
+                    class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-2.5 py-1 font-bold uppercase">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Actualizar
+            </button>
+        </div>
+
+        <div id="meteo-panel" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
+            <div class="border border-borde bg-papel p-3">
+                <span class="text-[10px] text-zinc-600 block">TEMPERATURA</span>
+                <strong id="meteo-temp" class="text-xl text-tinta">-- °C</strong>
+            </div>
+            <div class="border border-borde bg-papel p-3">
+                <span class="text-[10px] text-zinc-600 block">CONDICIÓN</span>
+                <strong id="meteo-cond" class="text-sm text-yolitli block mt-1">Consultando...</strong>
+            </div>
+            <div class="border border-borde bg-papel p-3">
+                <span class="text-[10px] text-zinc-600 block">VIENTO</span>
+                <strong id="meteo-viento" class="text-sm text-tinta block mt-1">-- km/h</strong>
+            </div>
+            <div class="border border-borde bg-papel p-3">
+                <span class="text-[10px] text-zinc-600 block">ACTUALIZACIÓN</span>
+                <strong id="meteo-hora" class="text-[11px] text-zinc-800 block mt-1">--:--</strong>
+            </div>
+        </div>
+        <p id="meteo-nota-territorial" class="mt-2.5 font-mono text-[10px] text-zinc-700 bg-papel border border-borde p-2">
+            Lectura climática de apoyo para monitoreo de caminos serranos, deslaves, cuenca/hidrología y logística comunitaria en Hidalgo.
+        </p>
+    </section>
+
+    <!-- 4. SIGUIENTE MÓDULO CRECIENTE DIRECCIONADO A gallery.html -->
+    <section id="modulo-gallery-bridge" class="border-2 border-tinta bg-papel p-4">
+        <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-yolitli">
+                <i class="fa-solid fa-images mr-1"></i> Siguiente Módulo Creciente &rarr; gallery.html
+            </span>
+            <span class="font-mono text-[10px] bg-dorado text-white px-2 py-0.5 font-bold uppercase">
+                EN PREPARACIÓN
+            </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <h4 class="font-display text-lg font-bold text-tinta">
+                    Archivo Visual, Cartografía e Identidad Biocultural (gallery.html)
+                </h4>
+                <p class="text-xs text-zinc-800 leading-relaxed">
+                    Espacio dedicado al acervo fotográfico territorial, evidencia documental en imagen, emblemas de <strong>Colectivo Azcapaltin</strong> y <strong>Proyecto YOLITLI</strong>, e integración de la versión anterior respaldada en <code>gallery.html</code>.
+                </p>
+            </div>
+            <a href="gallery.html"
+               class="bg-tinta text-papel hover:bg-yolitli px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition shrink-0 text-center">
+                Abrir gallery.html &rarr;
+            </a>
+        </div>
+    </section>
+
+</div>
