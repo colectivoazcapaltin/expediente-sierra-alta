@@ -1,12 +1,13 @@
 import json
 from pathlib import Path
 
-RAIZ = Path(".")
+# Como el script vive en ./scripts/, subimos un nivel para llegar a la raíz del repo
+RAIZ = Path(__file__).resolve().parent.parent
 
-# Carpetas excluidas del menú público
+# Únicamente ocultamos estas carpetas; todas las demás se incorporan al menú
 CARPETAS_OCULTAS = {".github", "inventario", "scripts"}
 
-# Etiquetas legibles opcionales para carpetas conocidas
+# Nombres legibles para las carpetas conocidas (y formateo automático para las nuevas)
 ETIQUETAS_PERSONALIZADAS = {
     "history": "Historial",
     "legal-y-quejas": "Legal y Quejas",
@@ -16,13 +17,15 @@ ETIQUETAS_PERSONALIZADAS = {
     "relatorias-publicas": "Relatorías Públicas",
 }
 
+
 def formatear_etiqueta(nombre_carpeta: str) -> str:
     clave = nombre_carpeta.lower()
     if clave in ETIQUETAS_PERSONALIZADAS:
         return ETIQUETAS_PERSONALIZADAS[clave]
     return nombre_carpeta.replace("-", " ").replace("_", " ").title()
 
-def construir_menu():
+
+def generar_json_rutas() -> Path:
     items = [
         {"label": "Inicio", "href": "./index.html", "activoEnInicio": True}
     ]
@@ -43,16 +46,20 @@ def construir_menu():
             "href": f"./{carpeta.name}/"
         })
 
-    salida = {
+    datos_menu = {
         "marca": "Colectivo Azcapaltin",
         "submarca": "Expediente Sierra Alta",
         "items": items
     }
 
-    ruta_json = RAIZ / "menu-rutas.json"
-    ruta_json.write_text(json.dumps(salida, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Generado {ruta_json} con {len(items)} enlaces.")
+    ruta_salida = RAIZ / "menu-rutas.json"
+    ruta_salida.write_text(
+        json.dumps(datos_menu, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8"
+    )
+    return ruta_salida
+
 
 if __name__ == "__main__":
-    construir_menu()
-  
+    salida = generar_json_rutas()
+    print(f"JSON generado en: {salida}")
