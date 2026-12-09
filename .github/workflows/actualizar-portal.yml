@@ -28,6 +28,10 @@ jobs:
 
       - name: Actualizar menu-rutas.json desde carpetas del repositorio
         run: python3 scripts/generar-rutas.py
+        
+        - name: Precalcular menciones y geometría del mapa de Hidalgo
+  run: python3 scripts/preparar_mapa.py
+  
 
       - name: Guardar cambios automáticos en main
         run: |
