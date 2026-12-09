@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <meta name="supported-color-schemes" content="light">
+    <title>GACETA AZCAPALTIN | Expediente Sierra Alta &amp; Proyecto YOLITLI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                        display: ['Playfair Display', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        papel: '#F7F5F0',
+                        tinta: '#141413',
+                        yolitli: '#1B3B2B',
+                        dorado: '#9E7B2F',
+                        borde: '#D6D1C4'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root { color-scheme: light only; }
+        html { scroll-behavior: smooth; scroll-padding-top: 72px; background-color: #F7F5F0 !important; color: #141413 !important; }
+        body { background-color: #F7F5F0 !important; color: #141413 !important; -webkit-font-smoothing: antialiased; }
+        .double-rule-bottom { border-bottom: 1px solid #141413; padding-bottom: 2px; box-shadow: 0 3px 0 #141413; }
+    </style>
+</head>
+<body class="font-serif bg-papel text-tinta selection:bg-yolitli selection:text-papel">
+
+    <!-- BARRA SUPERIOR CON RELOJ Y FECHA EN TIEMPO REAL -->
+    <div class="sticky top-0 z-40 bg-papel/95 backdrop-blur border-b-2 border-tinta">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <img src="inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin"
+                     class="w-8 h-8 object-contain bg-white border border-tinta p-0.5 shrink-0"
+                     onerror="this.style.display='none'">
+                <div class="font-mono text-[11px] uppercase tracking-wider truncate">
+                    <strong class="text-yolitli">● AZCAPALTIN</strong>
+                    <span class="hidden sm:inline text-zinc-700">| SIERRA ALTA, HGO.</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="border border-tinta bg-white px-2.5 py-1 font-mono text-[10px] leading-tight text-right shadow-[2px_2px_0px_#141413]">
+                    <div id="hud-fecha" class="font-bold text-tinta uppercase">09 DIC 2026</div>
+                    <div class="flex items-center justify-end gap-2 text-zinc-700">
+                        <span id="hud-hora" class="font-semibold text-yolitli">00:00:00</span>
+                        <span>•</span>
+                        <span class="font-bold text-tinta">HGO</span>
+                    </div>
+                </div>
+                <a href="rss.xml" class="font-mono text-[11px] font-bold text-yolitli hover:underline">
+                    <i class="fa-solid fa-rss"></i> RSS
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- ENCABEZADO DEL DIARIO -->
+        <header class="text-center py-4 double-rule-bottom">
+            <div class="flex justify-center items-center gap-3 mb-2">
+                <img src="inventario/logos/logo_colazc.png" alt="Emblema Colectivo Azcapaltin"
+                     class="w-12 h-12 sm:w-14 sm:h-14 object-contain bg-white border-2 border-tinta p-1 shadow-[2px_2px_0px_#141413]"
+                     onerror="this.style.display='none'">
+            </div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-yolitli font-bold mb-1">
+                Órgano de Fiscalización Cívica, Transparencia y Memoria Biocultural
+            </p>
+            <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-black tracking-tight uppercase text-tinta leading-none">
+                EL EXPEDIENTE SIERRA ALTA
+            </h1>
+            <div class="flex flex-wrap justify-center items-center gap-3 mt-3 text-xs font-mono text-zinc-700">
+                <span>COLECTIVO AZCAPALTIN</span>
+                <span>&bull;</span>
+                <span>PROYECTO YOLITLI</span>
+                <span>&bull;</span>
+                <span>LUGAR DE HORMIGAS (EST. 2017)</span>
+            </div>
+        </header>
+
+        <!-- PORTADA / NOTA PRINCIPAL -->
+        <article class="border-b-2 border-tinta pb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase text-yolitli font-bold mb-2">
+                <span>Informe Especial | Ordenamiento Ambiental y Gobernanza</span>
+                <span class="bg-tinta text-papel px-2 py-0.5 text-[10px]">CLAVE: AZC-YOL-V2</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-tinta leading-tight mb-3">
+                Veeduría ciudadana y defensa del Bosque Mesófilo de Montaña ante la opacidad municipal
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-800 leading-relaxed mb-4">
+                Mediante auditorías documentales sustentadas en la Plataforma Nacional de Transparencia (PNT) y el marco del Acuerdo de Escazú, el Colectivo Azcapaltin consolida el archivo público de la Sierra Alta. La articulación entre <strong>Proyecto YOLITLI</strong> y la plataforma comunitaria <strong>Lugar de Hormigas</strong> garantiza trazabilidad jurídica sobre el ejercicio de recursos públicos y la protección de la UGA XIV.
+            </p>
+            <div class="flex flex-wrap gap-3 font-mono text-xs">
+                <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta" target="_blank" rel="noopener noreferrer"
+                   class="bg-tinta text-papel hover:bg-yolitli px-4 py-2 transition inline-flex items-center gap-2">
+                    <i class="fa-brands fa-github"></i> Repositorio Documental
+                </a>
+                <a href="#archivo-notas" class="border border-tinta text-tinta hover:bg-tinta hover:text-papel px-4 py-2 transition">
+                    Ir al Visor de Notas &darr;
+                </a>
+                <a href="#modulo-menu-externo" class="border border-tinta text-yolitli hover:bg-yolitli hover:text-papel px-4 py-2 transition">
+                    Herramientas (Módulo Creciente) &darr;
+                </a>
+            </div>
+        </article>
+
+        <!-- BUSCADOR POR PALABRAS CLAVE Y ETIQUETAS TERRITORIALES -->
+        <section id="buscador-expediente" class="border-2 border-tinta bg-white p-4">
+            <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
+                <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-tinta">
+                    <i class="fa-solid fa-magnifying-glass text-yolitli mr-1"></i> Buscador por Palabras Clave
+                </h3>
+                <span id="resultado-busqueda-badge" class="font-mono text-[10px] bg-papel border border-tinta px-2 py-0.5">
+                    MOSTRANDO TODAS LAS NOTAS
+                </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 mb-3">
+                <input id="input-busqueda-notas" type="search" oninput="aplicarBusquedaNotas(this.value)"
+                       placeholder="Escribe comunidad, municipio, institución o tema (ej. Tepehuacán, Cabildo, SEMARNATH, CNDH)..."
+                       class="flex-1 border border-tinta bg-papel px-3 py-2 font-mono text-xs text-tinta focus:outline-none focus:bg-white">
+                <button type="button" onclick="limpiarBusqueda()"
+                        class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-4 py-2 font-mono text-xs font-bold uppercase transition">
+                    Limpiar
+                </button>
+            </div>
+
+            <div id="etiquetas-rapidas" class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                <span class="text-zinc-600 mr-1">Filtros rápidos:</span>
+                <button type="button" onclick="buscarPorEtiqueta('Tepehuacán')" class="border border-borde bg-papel hover:border-tinta px-2 py-0.5">Tepehuacán</button>
+                <button type="button" onclick="buscarPorEtiqueta('Hidalgo')" class="border border-borde bg-papel hover:border-tinta px-2 py-0.5">Hidalgo</button>
+                <button type="button" onclick="buscarPorEtiqueta('Sierra Alta')" class="border border-borde bg-papel hover:border-tinta px-2 py-0.5">Sierra Alta</button>
+                <button type="button" onclick="buscarPorEtiqueta('Cabildo')" class="border border-borde bg-papel hover:border-tinta px-2 py-0.5">Cabildo</button>
+                <button type="button" onclick="buscarPorEtiqueta('PNT')" class="border border-borde bg-papel hover:border-tinta px-2 py-0.5">PNT</button>
+                <button type="button" onclick="buscarPorEtiqueta('SEMARNATH')" class="border border-borde bg-papel hover:border-tinta px-2 py-0.5">SEMARNATH</button>
+                <button type="button" onclick="buscarPorEtiqueta('CNDH')" class="border border-borde bg-papel hover:border-tinta px-2 py-0.5">CNDH</button>
+            </div>
+        </section>
+
+        <!-- VISOR DE NOTAS MEJORADO -->
+        <section id="archivo-notas" class="border-2 border-tinta bg-white/90 p-4">
+            <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-3 gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-yolitli">
+                    <i class="fa-solid fa-newspaper mr-1"></i> Visor de Notas del Expediente
+                </span>
+                <div class="flex items-center gap-2">
+                    <span id="fuente-notas-badge" class="font-mono text-[9px] bg-papel border border-tinta px-2 py-0.5 uppercase">
+                        CARGANDO...
+                    </span>
+                    <span id="nota-contador" class="font-mono text-[10px] bg-tinta text-papel px-2 py-0.5 font-bold">
+                        NOTA 1 / 1
+                    </span>
+                </div>
+            </div>
+
+            <!-- SELECTOR DESPLEGABLE PARA SALTAR A CUALQUIER NOTA -->
+            <div class="mb-3 bg-papel border border-borde p-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
+                <label for="selector-nota-rapido" class="font-mono text-[10px] font-bold uppercase text-yolitli shrink-0">
+                    <i class="fa-solid fa-list-ol mr-1"></i> Seleccionar nota:
+                </label>
+                <select id="selector-nota-rapido" onchange="irANotaPorIndice(this.value)"
+                        class="w-full sm:flex-1 bg-white border border-tinta px-2 py-1.5 font-mono text-[11px] text-tinta">
+                </select>
+            </div>
+
+            <div id="nota-cuerpo" class="mb-4">
+                <div id="nota-meta" class="font-mono text-[10px] uppercase text-zinc-600 mb-1"></div>
+                <h3 id="nota-titulo" class="font-display text-xl sm:text-2xl font-bold text-tinta leading-snug mb-2"></h3>
+                <p id="nota-resumen" class="text-xs sm:text-sm text-zinc-800 leading-relaxed mb-3"></p>
+                <div id="nota-claves" class="font-mono text-[10px] text-yolitli bg-papel border border-borde p-2 break-words"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-borde font-mono text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button id="btn-first-nota" type="button" onclick="irANotaPorIndice(0)"
+                            class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-2.5 py-1.5 transition disabled:opacity-40">
+                        &laquo; 1ª
+                    </button>
+                    <button id="btn-prev-nota" type="button" onclick="cambiarNota(-1)"
+                            class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-3 py-1.5 transition disabled:opacity-40">
+                        &larr; Anterior
+                    </button>
+                    <button id="btn-next-nota" type="button" onclick="cambiarNota(1)"
+                            class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-3 py-1.5 transition disabled:opacity-40">
+                        Siguiente &rarr;
+                    </button>
+                    <button id="btn-last-nota" type="button" onclick="irANotaPorIndice(notasFiltradas.length - 1)"
+                            class="border border-tinta bg-papel hover:bg-tinta hover:text-papel px-2.5 py-1.5 transition disabled:opacity-40">
+                        Última &raquo;
+                    </button>
+                </div>
+                <a id="nota-enlace-completo" href="notas/2026-12-09-nota-24.html"
+                   class="bg-yolitli text-papel hover:bg-tinta px-3.5 py-1.5 font-bold transition">
+                    Leer nota completa &rarr;
+                </a>
+            </div>
+        </section>
+
+        <!-- MÓDULO CRECIENTE (HERRAMIENTAS EXTERNAS EN notas/menu.html) -->
+        <section id="modulo-menu-externo" class="border-2 border-dashed border-tinta bg-white p-4">
+            <div class="flex flex-wrap items-center justify-between border-b border-borde pb-2 mb-3 gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-yolitli">
+                    <i class="fa-solid fa-puzzle-piece mr-1"></i> Módulo Creciente &amp; Herramientas (notas/menu.html)
+                </span>
+                <span class="font-mono text-[10px] bg-papel border border-tinta px-2 py-0.5">
+                    CARGA DINÁMICA
+                </span>
+            </div>
+            <div id="contenedor-menu-dinamico" class="text-xs sm:text-sm text-zinc-800">
+                <p class="font-mono text-[11px] text-zinc-600">
+                    Aquí se cargan automáticamente las nuevas herramientas, mapas, termómetros y secciones desde <code class="font-bold">notas/menu.html</code> sin saturar ni tocar <code class="font-bold">index.html</code>.
+                </p>
+            </div>
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="pt-4 border-t-2 border-tinta flex flex-col sm:flex-row justify-between items-center text-[11px] font-mono text-zinc-700 gap-2">
+            <div>
+                © 2026 COLECTIVO AZCAPALTIN &bull; LICENCIA ABIERTA <strong>CC BY-NC-SA 4.0</strong>
+            </div>
+            <div class="flex flex-wrap gap-4">
+                <a href="rss.xml" class="hover:underline">RSS</a>
+                <a href="sitemap.xml" class="hover:underline">SITEMAP</a>
+                <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta" target="_blank" rel="noopener noreferrer" class="hover:underline">GITHUB</a>
+                <a href="https://x.com/Azcapaltin" target="_blank" rel="noopener noreferrer" class="hover:underline">X (@AZCAPALTIN)</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- BLOQUE ÚNICO DE LÓGICA JAVASCRIPT -->
+    <script>
+        function actualizarRelojYFecha() {
+            const ahora = new Date();
+            const fecha = ahora.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }).replace('.', '').toUpperCase();
+            const hora = ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+            const fEl = document.getElementById('hud-fecha');
+            const hEl = document.getElementById('hud-hora');
+            if (fEl) fEl.innerText = fecha;
+            if (hEl) hEl.innerText = hora;
+        }
+
+        const notasRespaldo = [
+            {
+                meta: "JULIO – SEPTIEMBRE 2026 • TEPEHUACÁN DE GUERRERO, HIDALGO",
+                titulo: "El candado de cinco años sobre obra pública y la parálisis del Cabildo en Tepehuacán",
+                resumen: "Auditorías documentales tramitadas vía Plataforma Nacional de Transparencia en Hidalgo revelaron la inexistencia de actas en áreas clave del Cabildo y el bloqueo quinquenal de expedientes de obras en Tenango y Chilijapa.",
+                claves: "Tepehuacán • Hidalgo • Cabildo • PNT • Tenango • Chilijapa",
+                url: "notas/2026-12-02-nota-01.html"
+            },
+            {
+                meta: "OCTUBRE 2026 • TEPEHUACÁN DE GUERRERO, HIDALGO",
+                titulo: "Extinción del ITAIH, reforma municipal y choque público en Tepehuacán",
+                resumen: "En octubre de 2026 confluyeron el traslado de las funciones de transparencia en Hidalgo, el debate sobre facultades del Cabildo, pronunciamientos públicos y solicitudes vía PNT.",
+                claves: "ITAIH • Hidalgo • Cabildo • Tepehuacán • PNT",
+                url: "notas/2026-12-02-nota-03.html"
+            },
+            {
+                meta: "NOVIEMBRE 2026 • SIERRA ALTA, HIDALGO",
+                titulo: "Queja ante la CNDH por expediente CDHEH y reserva de 23.3 mdp en obras FAISMUN",
+                resumen: "Se documentó actuación ante la CNDH por el expediente de la CDHEH y la revisión de obras de infraestructura pública en la Sierra Alta de Hidalgo.",
+                claves: "CNDH • CDHEH • Hidalgo • Sierra Alta • FAISMUN",
+                url: "notas/2026-12-02-nota-06.html"
+            },
+            {
+                meta: "DICIEMBRE 2026 • TEPEHUACÁN DE GUERRERO, HIDALGO",
+                titulo: "Guía de análisis: las 13 Comisiones del Cabildo en Tepehuacán de Guerrero (1er y 2do Informe)",
+                resumen: "Radiografía edilicia por ramo basada en la contestación de la Secretaría General Municipal, el PMD de Tepehuacán y el Atlas municipal frente a actas y sesiones.",
+                claves: "Tepehuacán • Hidalgo • Cabildo • PMD • Secretaría General",
+                url: "notas/2026-12-08-nota-23.html"
+            },
+            {
+                meta: "09 DE DICIEMBRE DE 2026 • TEPEHUACÁN DE GUERRERO, HIDALGO",
+                titulo: "01. Medio Ambiente y Residuos Sólidos Urbanos: Metas del PMD 2024–2027 frente a los 1er y 2do Informes Edilicios",
+                resumen: "Evaluación de la Comisión de Medio Ambiente y Residuos Sólidos Urbanos en Tepehuacán, Hidalgo, con oficios de SEMARNATH, Acoxcatlán, Tamala y San Simón.",
+                claves: "Tepehuacán • Hidalgo • SEMARNATH • Acoxcatlán • Tamala • San Simón • PMD",
+                url: "notas/2026-12-09-nota-24.html"
+            }
+        ];
+
+        let notasEdicion = [...notasRespaldo];
+        let notasFiltradas = [...notasEdicion];
+        let indiceNotaActual = notasFiltradas.length - 1;
+        let intervaloTermometro = null;
+
+        function normalizarTexto(txt) {
+            return (txt || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+        }
+
+        function normalizarRutaRelativa(rawUrl) {
+            if (!rawUrl) return "";
+            const limpio = rawUrl.trim();
+            const idx = limpio.toLowerCase().indexOf("notas/");
+            return idx !== -1 ? limpio.slice(idx) : limpio.replace(/^\.?\//, "");
+        }
+
+        function limpiarTextoHtml(texto) {
+            return (texto || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        }
+
+        function actualizarIndiceModuloMenu() {
+            const ul = document.getElementById("mc-lista-notas");
+            const badge = document.getElementById("mc-contador-notas");
+            if (ul && badge) {
+                badge.innerText = `${notasEdicion.length} NOTAS`;
+                ul.innerHTML = notasEdicion.map((n, i) => `
+                    <li class="border border-borde bg-papel p-2">
+                        <span class="font-mono text-[10px] text-yolitli font-bold block">#${i + 1} • ${n.meta}</span>
+                        <a href="${n.url}" class="font-display font-bold text-tinta hover:underline">${n.titulo}</a>
+                    </li>`).join("");
+            }
+        }
+
+        async function cargarNotasDesdeRssYSitemap() {
+            const mapa = new Map();
+            try {
+                const respRss = await fetch("rss.xml", { cache: "no-store" });
+                if (respRss.ok) {
+                    const doc = new DOMParser().parseFromString(await respRss.text(), "application/xml");
+                    [...doc.querySelectorAll("item")].forEach((item, i) => {
+                        const urlRel = normalizarRutaRelativa(item.querySelector("link")?.textContent || "");
+                        if (!urlRel) return;
+                        mapa.set(urlRel.toLowerCase(), {
+                            meta: (limpiarTextoHtml(item.querySelector("pubDate")?.textContent) || `NOTA #${i + 1}`).toUpperCase(),
+                            titulo: limpiarTextoHtml(item.querySelector("title")?.textContent) || urlRel,
+                            resumen: limpiarTextoHtml(item.querySelector("description")?.textContent) || "Relatoría documentada en el expediente de la Sierra Alta, Hidalgo.",
+                            claves: `Tepehuacán • Hidalgo • Sierra Alta • ${urlRel}`,
+                            url: urlRel
+                        });
+                    });
+                }
+            } catch (e) {}
+
+            try {
+                const respMap = await fetch("sitemap.xml", { cache: "no-store" });
+                if (respMap.ok) {
+                    const doc = new DOMParser().parseFromString(await respMap.text(), "application/xml");
+                    [...doc.querySelectorAll("url > loc")].forEach(loc => {
+                        const urlRel = normalizarRutaRelativa(loc.textContent || "");
+                        if (!urlRel || !/notas\/.+\.html?$/i.test(urlRel)) return;
+                        if (!mapa.has(urlRel.toLowerCase())) {
+                            mapa.set(urlRel.toLowerCase(), {
+                                meta: (limpiarTextoHtml(loc.parentElement?.querySelector("lastmod")?.textContent) || "SIERRA ALTA, HIDALGO").toUpperCase(),
+                                titulo: urlRel.split("/").pop().replace(/\.html?$/i, "").replace(/[-_]+/g, " ").toUpperCase(),
+                                resumen: "Entrega indexada automáticamente en el archivo público de la Sierra Alta, Hidalgo.",
+                                claves: `Tepehuacán • Hidalgo • Sierra Alta • ${urlRel}`,
+                                url: urlRel
+                            });
+                        }
+                    });
+                }
+            } catch (e) {}
+
+            if (mapa.size > 0) {
+                notasEdicion = [...mapa.values()];
+                document.getElementById("fuente-notas-badge").innerText = `AUTO: ${notasEdicion.length} NOTAS`;
+            } else {
+                notasEdicion = [...notasRespaldo];
+                document.getElementById("fuente-notas-badge").innerText = `ARCHIVO: ${notasEdicion.length} NOTAS`;
+            }
+
+            notasFiltradas = [...notasEdicion];
+            indiceNotaActual = Math.max(0, notasFiltradas.length - 1);
+            renderSelectorNotas();
+            renderNota();
+            actualizarIndiceModuloMenu();
+        }
+
+        function aplicarBusquedaNotas(consulta) {
+            const q = normalizarTexto(consulta).trim();
+            const badge = document.getElementById("resultado-busqueda-badge");
+            if (!q) {
+                notasFiltradas = [...notasEdicion];
+                badge.innerText = `MOSTRANDO TODAS (${notasFiltradas.length})`;
+            } else {
+                notasFiltradas = notasEdicion.filter(n =>
+                    normalizarTexto(`${n.meta} ${n.titulo} ${n.resumen} ${n.claves}`).includes(q)
+                );
+                badge.innerText = `COINCIDENCIAS: ${notasFiltradas.length} DE ${notasEdicion.length}`;
+            }
+            indiceNotaActual = 0;
+            renderSelectorNotas();
+            renderNota();
+        }
+
+        function buscarPorEtiqueta(termino) {
+            const input = document.getElementById("input-busqueda-notas");
+            if (input) input.value = termino;
+            aplicarBusquedaNotas(termino);
+        }
+
+        function limpiarBusqueda() {
+            const input = document.getElementById("input-busqueda-notas");
+            if (input) input.value = "";
+            aplicarBusquedaNotas("");
+        }
+
+        function renderSelectorNotas() {
+            const sel = document.getElementById("selector-nota-rapido");
+            if (!sel) return;
+            sel.innerHTML = "";
+            if (!notasFiltradas.length) {
+                const opt = document.createElement("option");
+                opt.textContent = "Sin coincidencias para esa búsqueda";
+                sel.appendChild(opt);
+                return;
+            }
+            notasFiltradas.forEach((n, idx) => {
+                const opt = document.createElement("option");
+                opt.value = String(idx);
+                opt.textContent = `#${idx + 1} — ${n.titulo}`;
+                if (idx === indiceNotaActual) opt.selected = true;
+                sel.appendChild(opt);
+            });
+        }
+
+        function irANotaPorIndice(idx) {
+            const num = Number(idx);
+            if (!Number.isNaN(num) && num >= 0 && num < notasFiltradas.length) {
+                indiceNotaActual = num;
+                renderNota();
+            }
+        }
+
+        function cambiarNota(delta) {
+            irANotaPorIndice(indiceNotaActual + delta);
+        }
+
+        function renderNota() {
+            const contador = document.getElementById("nota-contador");
+            const meta = document.getElementById("nota-meta");
+            const titulo = document.getElementById("nota-titulo");
+            const resumen = document.getElementById("nota-resumen");
+            const claves = document.getElementById("nota-claves");
+            const link = document.getElementById("nota-enlace-completo");
+
+            if (!notasFiltradas.length) {
+                contador.innerText = "NOTA 0 / 0";
+                meta.innerText = "SIN RESULTADOS";
+                titulo.innerText = "No hay notas que coincidan con tu búsqueda";
+                resumen.innerText = "Prueba con otro municipio, comunidad o institución, o presiona Limpiar.";
+                claves.innerText = "Sugerencias: Tepehuacán • Hidalgo • Cabildo • SEMARNATH • CNDH";
+                link.href = "#buscador-expediente";
+                return;
+            }
+
+            const n = notasFiltradas[indiceNotaActual];
+            contador.innerText = `NOTA ${indiceNotaActual + 1} / ${notasFiltradas.length}`;
+            meta.innerText = n.meta;
+            titulo.innerText = n.titulo;
+            resumen.innerText = n.resumen;
+            claves.innerText = n.claves;
+            link.href = n.url;
+
+            const sel = document.getElementById("selector-nota-rapido");
+            if (sel) sel.value = String(indiceNotaActual);
+
+            document.getElementById("btn-first-nota").disabled = indiceNotaActual === 0;
+            document.getElementById("btn-prev-nota").disabled = indiceNotaActual === 0;
+            document.getElementById("btn-next-nota").disabled = indiceNotaActual === notasFiltradas.length - 1;
+            document.getElementById("btn-last-nota").disabled = indiceNotaActual === notasFiltradas.length - 1;
+        }
+
+        function inicializarModuloMenu() {
+            const hitos = [
+                {
+                    fecha: "15 DE DICIEMBRE DE 2026",
+                    ini: "2026-12-01T00:00:00",
+                    fin: "2026-12-15T00:00:00",
+                    color: "#1D4ED8",
+                    fase: "FASE AZUL • ANTESALA",
+                    titulo: "Arranque Formal del Proceso Electoral en Hidalgo",
+                    inst: "Instancias: IEEH • 84 Ayuntamientos • 30 Diputaciones Locales",
+                    det: "Banderazo legal del Proceso Electoral Local 2026–2027 ante el IEEH.",
+                    cruce: "Cruce Diciembre 2026: Contraste entre informes municipales en la Sierra Alta y actas de Cabildo."
+                },
+                {
+                    fecha: "22 DE DICIEMBRE DE 2026",
+                    ini: "2026-12-15T00:00:00",
+                    fin: "2026-12-22T23:59:59",
+                    color: "#15803D",
+                    fase: "FASE VERDE • PROCESO ELECTORAL",
+                    titulo: "Vencimiento de la Prórroga de PROFEPA",
+                    inst: "Instancias: PROFEPA • Sierra Alta / Distrito Manganesífero",
+                    det: "Conclusión de la prórroga legal de 10 días hábiles para expedientes ambientales.",
+                    cruce: "Cruce Diciembre–Enero: Evidencia ambiental federal antes de precampañas."
+                },
+                {
+                    fecha: "30 DE DICIEMBRE DE 2026",
+                    ini: "2026-12-22T23:59:59",
+                    fin: "2026-12-30T23:59:59",
+                    color: "#EA580C",
+                    fase: "FASE NARANJA • CORTE DE CAJA",
+                    titulo: "Corte de Caja Estatal y Federal (20 Días Hábiles)",
+                    inst: "Instancias: Congreso de Hidalgo • INPI • SEGOB • CJEF",
+                    det: "Vence plazo sobre exhorto CA-YOL-V2-EXH-003 (Molango) y Consulta Previa de Huejutla.",
+                    cruce: "Cruce Enero–Febrero 2027: Insumo jurídico en definición de candidaturas."
+                },
+                {
+                    fecha: "13 Y 14 DE ENERO DE 2027",
+                    ini: "2026-12-30T23:59:59",
+                    fin: "2027-01-14T23:59:59",
+                    color: "#B91C1C",
+                    fase: "FASE ROJA • CIERRE CRÍTICO",
+                    titulo: "Vencimiento Cámara de Diputados y Prórrogas Locales",
+                    inst: "Instancias: Cámara de Diputados • Congreso del Estado de Hidalgo",
+                    det: "Vencen minutas de Ley General de Derechos de Pueblos Indígenas y prórrogas locales.",
+                    cruce: "Cruce Marzo–Junio 2027: Estándar técnico rumbo al 6 de junio de 2027."
+                }
+            ];
+
+            let idxSel = 0;
+            const pintarTermometro = () => {
+                const dEl = document.getElementById("tm-days");
+                if (!dEl) return;
+                const ahora = Date.now();
+                const h = hitos[idxSel];
+                const rest = Math.max(0, new Date(h.fin).getTime() - ahora);
+                const dur = Math.max(1, new Date(h.fin).getTime() - new Date(h.ini).getTime());
+                const pct = Math.max(0, Math.min(100, Math.round((rest / dur) * 100)));
+
+                dEl.innerText = String(Math.floor(rest / 86400000)).padStart(2, "0");
+                document.getElementById("tm-hours").innerText = String(Math.floor((rest / 3600000) % 24)).padStart(2, "0");
+                document.getElementById("tm-minutes").innerText = String(Math.floor((rest / 60000) % 60)).padStart(2, "0");
+                document.getElementById("tm-seconds").innerText = String(Math.floor((rest / 1000) % 60)).padStart(2, "0");
+
+                const barra = document.getElementById("tm-barra");
+                if (barra) {
+                    barra.style.width = `${pct}%`;
+                    barra.style.backgroundColor = h.color;
+                }
+                const pctEl = document.getElementById("tm-barra-pct");
+                if (pctEl) pctEl.innerText = `${pct}%`;
+
+                const badge = document.getElementById("tm-fase-badge");
+                if (badge) {
+                    badge.innerText = h.fase;
+                    badge.style.backgroundColor = h.color;
+                }
+                const caja = document.getElementById("tm-caja-reloj");
+                if (caja) caja.style.borderColor = h.color;
+
+                const fEl = document.getElementById("tm-ev-fecha");
+                const tEl = document.getElementById("tm-ev-titulo");
+                const iEl = document.getElementById("tm-ev-instancias");
+                const detEl = document.getElementById("tm-ev-detalle");
+                const crEl = document.getElementById("tm-ev-cruce");
+
+                if (fEl) fEl.innerText = h.fecha;
+                if (tEl) tEl.innerText = h.titulo;
+                if (iEl) iEl.innerText = h.inst;
+                if (detEl) detEl.innerText = h.det;
+                if (crEl) crEl.innerText = h.cruce;
+            };
+
+            document.querySelectorAll(".tm-btn").forEach(btn => {
+                btn.onclick = () => {
+                    idxSel = Number(btn.dataset.tmIdx || 0);
+                    pintarTermometro();
+                };
+            });
+
+            pintarTermometro();
+            if (intervaloTermometro) clearInterval(intervaloTermometro);
+            intervaloTermometro = setInterval(pintarTermometro, 1000);
+
+            actualizarIndiceModuloMenu();
+        }
+
+        async function cargarModuloMenuExterno() {
+            const target = document.getElementById("contenedor-menu-dinamico");
+            if (!target) return;
+            try {
+                const resp = await fetch("notas/menu.html", { cache: "no-store" });
+                if (!resp.ok) return;
+                const html = await resp.text();
+                if (html && html.trim().length > 0) {
+                    target.innerHTML = html;
+                    inicializarModuloMenu();
+                }
+            } catch (e) {}
+        }
+
+        actualizarRelojYFecha();
+        setInterval(actualizarRelojYFecha, 1000);
+        renderSelectorNotas();
+        renderNota();
+        cargarNotasDesdeRssYSitemap();
+        cargarModuloMenuExterno();
+    </script>
+</body>
+</html>
