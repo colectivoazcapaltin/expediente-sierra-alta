@@ -210,22 +210,68 @@
         </section>
 
         <!-- MÓDULO CRECIENTE (HERRAMIENTAS EXTERNAS EN notas/menu.html) -->
-        <section id="modulo-menu-externo" class="border-2 border-dashed border-tinta bg-white p-4">
-            <div class="flex flex-wrap items-center justify-between border-b border-borde pb-2 mb-3 gap-2">
-                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-yolitli">
-                    <i class="fa-solid fa-puzzle-piece mr-1"></i> Módulo Creciente &amp; Herramientas (notas/menu.html)
-                </span>
-                <span class="font-mono text-[10px] bg-papel border border-tinta px-2 py-0.5">
-                    CARGA DINÁMICA
-                </span>
-            </div>
-            <div id="contenedor-menu-dinamico" class="text-xs sm:text-sm text-zinc-800">
-                <p class="font-mono text-[11px] text-zinc-600">
-                    Aquí se cargan automáticamente las nuevas herramientas, mapas, termómetros y secciones desde <code class="font-bold">notas/menu.html</code> sin saturar ni tocar <code class="font-bold">index.html</code>.
-                </p>
-            </div>
-        </section>
+        function inicializarModuloMenu() {
+            const hitos = [
+                { fecha: "15 DE DICIEMBRE DE 2026", ini: "2026-12-01T00:00:00", fin: "2026-12-15T00:00:00", color: "#1D4ED8", fase: "FASE AZUL • ANTESALA", titulo: "Arranque Formal del Proceso Electoral en Hidalgo", inst: "Instancias: IEEH • 84 Ayuntamientos • 30 Diputaciones Locales", det: "Banderazo legal del Proceso Electoral Local 2026–2027 ante el IEEH.", cruce: "Cruce Diciembre 2026: Contraste entre informes municipales en la Sierra Alta y actas de Cabildo." },
+                { fecha: "22 DE DICIEMBRE DE 2026", ini: "2026-12-15T00:00:00", fin: "2026-12-22T23:59:59", color: "#15803D", fase: "FASE VERDE • PROCESO ELECTORAL", titulo: "Vencimiento de la Prórroga de PROFEPA", inst: "Instancias: PROFEPA • Sierra Alta / Distrito Manganesífero", det: "Conclusión de la prórroga legal de 10 días hábiles para expedientes ambientales.", cruce: "Cruce Diciembre–Enero: Evidencia ambiental federal antes de precampañas." },
+                { fecha: "30 DE DICIEMBRE DE 2026", ini: "2026-12-22T23:59:59", fin: "2026-12-30T23:59:59", color: "#EA580C", fase: "FASE NARANJA • CORTE DE CAJA", titulo: "Corte de Caja Estatal y Federal (20 Días Hábiles)", inst: "Instancias: Congreso de Hidalgo • INPI • SEGOB • CJEF", det: "Vence plazo sobre exhorto CA-YOL-V2-EXH-003 (Molango) y Consulta Previa de Huejutla.", cruce: "Cruce Enero–Febrero 2027: Insumo jurídico en definición de candidaturas." },
+                { fecha: "13 Y 14 DE ENERO DE 2027", ini: "2026-12-30T23:59:59", fin: "2027-01-14T23:59:59", color: "#B91C1C", fase: "FASE ROJA • CIERRE CRÍTICO", titulo: "Vencimiento Cámara de Diputados y Prórrogas Locales", inst: "Instancias: Cámara de Diputados • Congreso del Estado de Hidalgo", det: "Vencen minutas de Ley General de Derechos de Pueblos Indígenas y prórrogas locales.", cruce: "Cruce Marzo–Junio 2027: Estándar técnico rumbo al 6 de junio de 2027." }
+            ];
+            let idxSel = 0;
+            const pintarTermometro = () => {
+                const dEl = document.getElementById("tm-days");
+                if (!dEl) return;
+                const ahora = Date.now(), h = hitos[idxSel];
+                const rest = Math.max(0, new Date(h.fin).getTime() - ahora);
+                const dur = Math.max(1, new Date(h.fin).getTime() - new Date(h.ini).getTime());
+                const pct = Math.max(0, Math.min(100, Math.round((rest / dur) * 100)));
+                dEl.innerText = String(Math.floor(rest / 86400000)).padStart(2, "0");
+                document.getElementById("tm-hours").innerText = String(Math.floor((rest / 3600000) % 24)).padStart(2, "0");
+                document.getElementById("tm-minutes").innerText = String(Math.floor((rest / 60000) % 60)).padStart(2, "0");
+                document.getElementById("tm-seconds").innerText = String(Math.floor((rest / 1000) % 60)).padStart(2, "0");
+                document.getElementById("tm-barra").style.width = `${pct}%`;
+                document.getElementById("tm-barra").style.backgroundColor = h.color;
+                document.getElementById("tm-barra-pct").innerText = `${pct}%`;
+                document.getElementById("tm-fase-badge").innerText = h.fase;
+                document.getElementById("tm-fase-badge").style.backgroundColor = h.color;
+                document.getElementById("tm-caja-reloj").style.borderColor = h.color;
+                document.getElementById("tm-ev-fecha").innerText = h.fecha;
+                document.getElementById("tm-ev-titulo").innerText = h.titulo;
+                document.getElementById("tm-ev-instancias").innerText = h.inst;
+                document.getElementById("tm-ev-detalle").innerText = h.det;
+                document.getElementById("tm-ev-cruce").innerText = h.cruce;
+            };
+            document.querySelectorAll(".tm-btn").forEach(btn => {
+                btn.onclick = () => { idxSel = Number(btn.dataset.tmIdx || 0); pintarTermometro(); };
+            });
+            pintarTermometro();
+            setInterval(pintarTermometro, 1000);
 
+            const ul = document.getElementById("mc-lista-notas");
+            const badge = document.getElementById("mc-contador-notas");
+            if (ul && badge) {
+                badge.innerText = `${notasEdicion.length} NOTAS`;
+                ul.innerHTML = notasEdicion.map((n, i) => `
+                    <li class="border border-borde bg-papel p-2">
+                        <span class="font-mono text-[10px] text-yolitli font-bold block">#${i + 1} • ${n.meta}</span>
+                        <a href="${n.url}" class="font-display font-bold text-tinta hover:underline">${n.titulo}</a>
+                    </li>`).join("");
+            }
+        }
+
+        async function cargarModuloMenuExterno() {
+            const target = document.getElementById("contenedor-menu-dinamico");
+            if (!target) return;
+            try {
+                const resp = await fetch("notas/menu.html", { cache: "no-store" });
+                if (!resp.ok) return;
+                const html = await resp.text();
+                if (html && html.trim().length > 0) {
+                    target.innerHTML = html;
+                    inicializarModuloMenu();
+                }
+            } catch (e) {}
+        }
         <!-- PIE DE PÁGINA -->
         <footer class="pt-4 border-t-2 border-tinta flex flex-col sm:flex-row justify-between items-center text-[11px] font-mono text-zinc-700 gap-2">
             <div>
