@@ -74,7 +74,6 @@ def normalizar(texto: str) -> str:
 
 def recoletar_texto_notas() -> str:
     partes = []
-    # 1. Leer archivos HTML dentro de notas/
     carpeta_notas = RAIZ / "notas"
     if carpeta_notas.exists():
         for html_file in sorted(carpeta_notas.glob("*.html")):
@@ -83,7 +82,6 @@ def recoletar_texto_notas() -> str:
             txt = re.sub(r"<[^>]+>", " ", html_file.read_text(encoding="utf-8", errors="ignore"))
             partes.append(txt)
 
-    # 2. Leer rss.xml si existe
     rss_file = RAIZ / "rss.xml"
     if rss_file.exists():
         partes.append(rss_file.read_text(encoding="utf-8", errors="ignore"))
@@ -124,25 +122,47 @@ def redondear_coords(coords, decimales=4):
 
 
 def buscar_geojson() -> Path:
-    for nombre in ["MX-HID_2.json", "mx-hid_2.json", "data/MX-HID_2.json", "notas/MX-HID_2.json"]:
-        p = RAIZ / nombre
+    candidatos = [
+        RAIZ / "inventario" / "mapas" / "13_Hidalgo.json",
+        RAIZ / "inventario" / "mapas" / "MX-HID.json",
+        RAIZ / "inventario" / "mapas" / "MX-HID_2.json",
+        RAIZ / "MX-HID_2.json",
+        RAIZ / "mx-hid_2.json",
+        RAIZ / "MX-HID.json",
+        RAIZ / "13_Hidalgo.json",
+    ]
+    for p in candidatos:
         if p.exists():
             return p
-    raise FileNotFoundError("No se encontró MX-HID_2.json en la raíz ni en rutas habituales.")
+    raise FileNotFoundError(
+        "No se encontró GeoJSON de Hidalgo en inventario/mapas/ (13_Hidalgo.json / MX-HID.json) ni en la raíz."
+    )
+
+
+def extraer_features(data) -> list[dict]:
+    if isinstance(data, dict) and isinstance(data.get("features"), list):
+        return data["features"]
+    if isinstance(data, list):
+        return data
+    return []
 
 
 def main():
     ruta_geo = buscar_geojson()
-    geojson = json.loads(ruta_geo.read_text(encoding="utf-8"))
+    raw_data = json.loads(ruta_geo.read_text(encoding="utf-8"))
+    features = extraer_features(raw_data)
+
     texto_norm = recoletar_texto_notas()
     conteos = contar_menciones(texto_norm)
 
     features_salida = []
-    for feat in geojson.get("features", []):
+    for feat in features:
         props = dict(feat.get("properties") or {})
         nombre_raw = (
-            props.get("NOMGEO") or props.get("NOMBRE") or props.get("NAME")
-            or props.get("NOM_MUN") or props.get("MUNICIPIO") or "Municipio"
+            props.get("NOMGEO") or props.get("nomgeo") or props.get("NOMBRE")
+            or props.get("nombre") or props.get("NAME") or props.get("name")
+            or props.get("NOM_MUN") or props.get("nom_mun") or props.get("MUNICIPIO")
+            or props.get("municipio") or "Municipio"
         )
         clave_norm = normalizar(nombre_raw)
         menciones = conteos.get(clave_norm, 0)
@@ -171,9 +191,8 @@ def main():
 
     destino = RAIZ / "mapa-hidalgo-listo.json"
     destino.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"Listo: {destino} ({destino.stat().st_size / 1024:.1f} KB)")
+    print(f"Fuente: {ruta_geo.name} -> Generado: {destino} ({destino.stat().st_size / 1024:.1f} KB, {len(features_salida)} municipios)")
 
 
 if __name__ == "__main__":
     main()
-  
