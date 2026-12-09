@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maps Hidalgo (1 km) — Colectivo Azcapaltin</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070908;
+      color: #F4F1EA;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    header {
+      background: #0E1310;
+      border-bottom: 2px solid #C69B3A;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid #C69B3A;
+      background: #070908;
+      object-fit: contain;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      color: #F4F1EA;
+    }
+    .volver {
+      color: #C69B3A;
+      text-decoration: none;
+      border: 1px solid #C69B3A;
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+    .layout-mapa {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      min-height: calc(100vh - 82px);
+    }
+    #mapa-hidalgo-1km {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      background: #050706;
+    }
+    aside {
+      background: #0D110F;
+      border-left: 1px solid rgba(198, 155, 58, 0.25);
+      padding: 1.1rem;
+      overflow-y: auto;
+    }
+    .panel-titulo {
+      color: #C69B3A;
+      font-size: 0.82rem;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+    .tarjeta-inst {
+      background: #141A17;
+      border: 1px solid rgba(57, 229, 140, 0.22);
+      border-radius: 4px;
+      padding: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.76rem;
+    }
+    .tarjeta-inst strong { color: #39E58C; display: block; margin-bottom: 0.2rem; }
+    @media (max-width: 860px) {
+      .layout-mapa { grid-template-columns: 1fr; }
+      #mapa-hidalgo-1km { min-height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" />
+      <div>
+        <h1>Maps Hidalgo • Radios de 1 km por Institución</h1>
+        <div style="font-size:0.72rem; color:#A7B0AA;">Fondo oscuro • Contorno de Hidalgo + círculos de 1,000 m</div>
+      </div>
+    </div>
+    <a class="volver" href="gallery.html">← Volver a Gallery / Módulos</a>
+  </header>
+
+  <div class="layout-mapa">
+    <div id="mapa-hidalgo-1km"></div>
+    <aside>
+      <div class="panel-titulo">Puntos con Círculo de 1 km</div>
+      <div id="lista-puntos-1km"></div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const PUNTOS_INSTITUCIONALES = [
+      { nombre: "Presidencia Municipal de Tepehuacán de Guerrero", municipio: "Tepehuacán de Guerrero", lat: 21.0167, lng: -98.8333, clave: "Tepehuacán" },
+      { nombre: "Presidencia Municipal de Lolotla", municipio: "Lolotla", lat: 20.8439, lng: -98.7114, clave: "Lolotla" },
+      { nombre: "Presidencia Municipal de Xochicoatlán", municipio: "Xochicoatlán", lat: 20.7794, lng: -98.6989, clave: "Xochicoatlán" },
+      { nombre: "Visitaduría / Cabecera de Molango", municipio: "Molango de Escamilla", lat: 20.7889, lng: -98.7278, clave: "Molango" },
+      { nombre: "Sede / Asamblea de Consulta en Huejutla", municipio: "Huejutla de Reyes", lat: 21.1417, lng: -98.4189, clave: "Huejutla" },
+      { nombre: "Delegación / Referencia CDHEH y Poderes en Pachuca", municipio: "Pachuca de Soto", lat: 20.1011, lng: -98.7624, clave: "Pachuca" },
+      { nombre: "Sede Federal de Referencia (CNDH / INPI / SEGOB)", municipio: "Ciudad de México", lat: 19.4326, lng: -99.1332, clave: "CNDH" }
+    ];
+
+    const map = L.map("mapa-hidalgo-1km", {
+      center: [20.65, -98.75],
+      zoom: 8
+    });
+
+    // Capa base oscura y estilizada en tonos oscuros
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      maxZoom: 18
+    }).addTo(map);
+
+    // Intenta cargar contorno de Hidalgo si existe mapa-hidalgo-listo.json
+    fetch("mapa-hidalgo-listo.json", { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(geo => {
+        if (!geo) return;
+        L.geoJSON(geo, {
+          style: {
+            color: "#C69B3A",
+            weight: 2,
+            opacity: 0.9,
+            fillColor: "#1B3B2B",
+            fillOpacity: 0.22
+          }
+        }).addTo(map);
+      })
+      .catch(() => {});
+
+    const listaPanel = document.getElementById("lista-puntos-1km");
+
+    PUNTOS_INSTITUCIONALES.forEach(p => {
+      // Círculo de alcance de 1 km (1000 metros)
+      const circulo = L.circle([p.lat, p.lng], {
+        radius: 1000,
+        color: "#39E58C",
+        weight: 2,
+        fillColor: "#39E58C",
+        fillOpacity: 0.18
+      }).addTo(map);
+
+      circulo.bindPopup(`
+        <div style="color:#111; font-family:sans-serif; font-size:12px;">
+          <strong>${p.nombre}</strong><br />
+          Municipio/Zona: ${p.municipio}<br />
+          Radio de alcance: <strong>1.0 km (1,000 m)</strong>
+        </div>
+      `);
+
+      const card = document.createElement("div");
+      card.className = "tarjeta-inst";
+      card.innerHTML = `
+        <strong>${p.nombre}</strong>
+        <div>Zona: ${p.municipio}</div>
+        <div>Radio: 1,000 m (1 km)</div>
+      `;
+      card.style.cursor = "pointer";
+      card.onclick = () => {
+        map.setView([p.lat, p.lng], 13);
+        circulo.openPopup();
+      };
+      listaPanel.appendChild(card);
+    });
+  </script>
+</body>
+</html>
