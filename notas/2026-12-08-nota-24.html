@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <meta name="supported-color-schemes" content="light">
+    <title>Nota 24 | Expediente Público Colectivo Azcapaltin — Sierra Alta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                        display: ['Playfair Display', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        papel: '#F7F5F0',
+                        tinta: '#141413',
+                        yolitli: '#1B3B2B',
+                        dorado: '#9E7B2F',
+                        borde: '#D6D1C4'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root { color-scheme: light only; }
+        body {
+            background-color: #F7F5F0;
+            color: #141413;
+            -webkit-font-smoothing: antialiased;
+        }
+        .double-rule {
+            border-bottom: 1px solid #141413;
+            padding-bottom: 4px;
+            box-shadow: 0 4px 0 #141413;
+        }
+        .editorial-shadow {
+            box-shadow: 5px 5px 0px #141413;
+        }
+        .gold-shadow {
+            box-shadow: 4px 4px 0px #9E7B2F;
+        }
+    </style>
+</head>
+<body class="font-serif bg-papel text-tinta selection:bg-yolitli selection:text-papel">
+
+    <!-- BARRA SUPERIOR DE NAVEGACIÓN -->
+    <nav class="sticky top-0 z-30 bg-papel/95 backdrop-blur border-b-2 border-tinta">
+        <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+            <a href="../index.html" class="inline-flex items-center gap-2 font-bold text-yolitli hover:underline">
+                <span>&larr; Volver a la Portada</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <span class="bg-dorado text-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                    Entrega No. 24
+                </span>
+                <span class="hidden sm:inline text-zinc-600 text-[11px]">AZC-YOL-v2 &bull; EXP-PER-AZC-2026-V2</span>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-5xl mx-auto px-4 sm:px-8 py-8 space-y-8">
+
+        <!-- CABECERA MONUMENTAL CON LOGOS EN GRAN FORMATO -->
+        <header class="border-2 border-tinta bg-white p-6 sm:p-8 editorial-shadow">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 double-rule">
+                <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 bg-papel border-2 border-tinta p-2 flex items-center justify-center shrink-0 gold-shadow">
+                        <img src="../inventario/logos/logo_colazc.png"
+                             alt="Logo Principal Colectivo Azcapaltin"
+                             class="w-full h-full object-contain"
+                             onerror="this.parentElement.innerHTML='<span class=\'font-display text-3xl font-black text-yolitli\'>AZC</span>'">
+                    </div>
+                    <div>
+                        <div class="inline-flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-yolitli font-bold mb-1">
+                            <span>Biblioteca Comunicacional</span>
+                            <span>&bull;</span>
+                            <span>Expediente Sierra Alta</span>
+                        </div>
+                        <p class="font-mono text-[11px] uppercase tracking-wider text-dorado font-bold">
+                            Relatoría Consecutiva No. 24 &bull; Memoria Institucional y Trazabilidad Cívica
+                        </p>
+                        <h1 class="font-display text-3xl sm:text-5xl font-black text-tinta leading-tight mt-1">
+                            Colectivo Azcapaltin: Trazabilidad Documental, Transparencia y Derechos Humanos
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- SEGUNDO SELLO EN GRAN FORMATO -->
+                <div class="shrink-0 flex flex-col items-center justify-center bg-yolitli text-papel border-2 border-tinta px-5 py-4 min-w-[165px]">
+                    <img src="../inventario/logos/logo_colazc.png"
+                         alt="Emblema Territorial Lugar de Hormigas"
+                         class="w-16 h-16 object-contain bg-papel p-1.5 border border-dorado mb-2"
+                         onerror="this.style.display='none'">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-amber-300 font-bold">Lugar de Hormigas</span>
+                    <span class="font-mono text-xs font-bold mt-0.5">@OtongoMX</span>
+                    <span class="font-mono text-[9px] opacity-80 mt-1">Corte: 30 Nov – 02 Dic 2026</span>
+                </div>
+            </div>
+
+            <!-- FRANJA DE SELLOS E IDENTIDADES DEL ECOSISTEMA -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
+                <div class="border border-tinta bg-papel p-3.5 flex items-center gap-3">
+                    <img src="../inventario/logos/logo_colazc.png" alt="Logo Azcapaltin" class="w-12 h-12 object-contain bg-white border border-tinta p-1 shrink-0" onerror="this.style.display='none'">
+                    <div>
+                        <div class="font-mono text-[10px] uppercase text-yolitli font-bold">Raíz Náhuatl</div>
+                        <div class="font-display text-base font-bold text-tinta">Azcapaltin &bull; Macuiltochtli</div>
+                        <div class="font-mono text-[10px] text-zinc-600">Hormiguero / Quinto Conejo</div>
+                    </div>
+                </div>
+                <div class="border border-tinta bg-papel p-3.5 flex items-center gap-3">
+                    <div class="w-12 h-12 bg-yolitli text-papel border border-tinta flex items-center justify-center font-mono text-xs font-bold shrink-0">
+                        YOL
+                    </div>
+                    <div>
+                        <div class="font-mono text-[10px] uppercase text-dorado font-bold">Gobernanza Propositiva</div>
+                        <div class="font-display text-base font-bold text-tinta">Proyecto Yolitli</div>
+                        <div class="font-mono text-[10px] text-zinc-600">REF-YOLITLI-P1-2026 &bull; UGA XIV</div>
+                    </div>
+                </div>
+                <div class="border border-tinta bg-papel p-3.5 flex items-center gap-3">
+                    <div class="w-12 h-12 bg-tinta text-amber-300 border border-tinta flex items-center justify-center font-mono text-xs font-bold shrink-0">
+                        HGO
+                    </div>
+                    <div>
+                        <div class="font-mono text-[10px] uppercase text-yolitli font-bold">Autoría y Dirección</div>
+                        <div class="font-display text-base font-bold text-tinta">Mauro Brian Ulisses Corona Márquez</div>
+                        <div class="font-mono text-[10px] text-zinc-600">Sierra Alta, Hidalgo</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- TARJETAS DESTACADAS DE INDICADORES Y CIFRAS CLAVE -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="border-2 border-tinta bg-white p-4 gold-shadow">
+                <div class="font-mono text-[10px] uppercase text-yolitli font-bold">Respaldo de Cabildos</div>
+                <div class="font-display text-3xl font-black text-tinta my-1">11–0 / 10–0</div>
+                <p class="font-mono text-[10px] text-zinc-700 leading-snug">
+                    Lolotla (10 nov) y Xochicoatlán (18 nov) respaldan el regreso de la Visitaduría en Molango.
+                </p>
+            </div>
+            <div class="border-2 border-tinta bg-white p-4 gold-shadow">
+                <div class="font-mono text-[10px] uppercase text-dorado font-bold">Monto Fiscalizado</div>
+                <div class="font-display text-2xl sm:text-3xl font-black text-tinta my-1">$23.34 MDP</div>
+                <p class="font-mono text-[10px] text-zinc-700 leading-snug">
+                    7 obras FAISMUN 2024 ($23,342,760.34 MXN) bajo reserva quinquenal en Tepehuacán.
+                </p>
+            </div>
+            <div class="border-2 border-tinta bg-white p-4 gold-shadow">
+                <div class="font-mono text-[10px] uppercase text-yolitli font-bold">Corte de Plazos</div>
+                <div class="font-display text-3xl font-black text-tinta my-1">30 DIC 26</div>
+                <p class="font-mono text-[10px] text-zinc-700 leading-snug">
+                    Vencimiento simultáneo ante Congreso de Hgo., INPI, SEGOB y CJEF; prórrogas al 13–14 ene 2027.
+                </p>
+            </div>
+            <div class="border-2 border-tinta bg-yolitli text-papel p-4 editorial-shadow">
+                <div class="font-mono text-[10px] uppercase text-amber-300 font-bold">Licencia y Trazabilidad</div>
+                <div class="font-display text-2xl font-black my-1">CC BY-NC-SA</div>
+                <p class="font-mono text-[10px] text-papel/90 leading-snug">
+                    Versión 4.0 Internacional &bull; Repositorio abierto y folios verificados en PNT, CDHEH y CNDH.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN I: IDENTIDAD Y MÉTODO -->
+        <section class="border-2 border-tinta bg-white p-6 sm:p-8 editorial-shadow space-y-4">
+            <div class="flex items-center justify-between border-b border-tinta pb-2">
+                <h2 class="font-display text-2xl font-bold text-tinta">I. Identidad, Origen Biocultural y Método de Intervención</h2>
+                <span class="font-mono text-[10px] bg-papel border border-tinta px-2 py-0.5 uppercase">Sección 01</span>
+            </div>
+            <p class="text-sm sm:text-base text-zinc-800 leading-relaxed">
+                El <strong>Colectivo Azcapaltin</strong> —identificado en sus canales comunitarios, repositorios técnicos y registros públicos como <strong>Lugar de Hormigas</strong> (<code>@OtongoMX</code>), <code>@azcapaltin</code> y <strong>Azcapaltin Quinto Conejo</strong> (<em>Macuiltochtli</em>), y articulado en iniciativas técnicas y territoriales con <strong>Proyecto Yolitli</strong> (<code>REF-YOLITLI-P1-2026</code> / UGA XIV) e <strong>Iconnical Collective</strong> (<em>Ciudad Iconnical / Otongo 2.0</em>)— surge en el municipio de <strong>Tepehuacán de Guerrero, Hidalgo</strong>, con raíz comunitaria en <strong>Otongo de Guadalupe</strong>.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <div class="bg-papel border border-borde p-4">
+                    <h3 class="font-mono text-xs font-bold uppercase text-yolitli mb-2">
+                        <i class="fa-solid fa-seedling mr-1"></i> Raíz Lingüística y Simbólica
+                    </h3>
+                    <p class="text-xs sm:text-sm text-zinc-800 leading-relaxed">
+                        Su denominación proviene del náhuatl <em>azcatl</em> (hormiga) y <em>Azcapal-</em> (hormiguero o «lugar de hormigas»), en referencia al trabajo organizado, paciente y colectivo; el sobrenombre <em>Quinto Conejo</em> (<em>Macuiltochtli</em>) remite al calendario ritual mesoamericano asociado a la palabra articulada y la reflexión estratégica.
+                    </p>
+                </div>
+                <div class="bg-papel border border-borde p-4">
+                    <h3 class="font-mono text-xs font-bold uppercase text-dorado mb-2">
+                        <i class="fa-solid fa-scale-balanced mr-1"></i> Método Cívico-Documental
+                    </h3>
+                    <p class="text-xs sm:text-sm text-zinc-800 leading-relaxed">
+                        Opera como un observatorio híbrido de territorio y archivo digital, cruzando la Plataforma Nacional de Transparencia (PNT), la Ley General de Archivos, la Ley General de Responsabilidades Administrativas (LGRA), el derecho a la Consulta Previa, Libre e Informada (Convenio 169 de la OIT), el Acuerdo de Escazú y repositorios públicos de datos abiertos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN II: ACTORES E INSTANCIAS -->
+        <section class="border-2 border-tinta bg-white p-6 sm:p-8 editorial-shadow space-y-4">
+            <div class="flex items-center justify-between border-b border-tinta pb-2">
+                <h2 class="font-display text-2xl font-bold text-tinta">II. Actores, Instancias y Roles Documentados</h2>
+                <span class="font-mono text-[10px] bg-papel border border-tinta px-2 py-0.5 uppercase">Sección 02</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                <div class="border border-tinta bg-papel p-4 space-y-2">
+                    <h3 class="font-mono text-xs font-bold uppercase text-yolitli border-b border-borde pb-1">
+                        Núcleo Impulsor y Ventanillas
+                    </h3>
+                    <p><strong>Mauro Brian Ulisses Corona Márquez (Mauro Brian CM):</strong> Nacido en 1983, con trayectoria acreditada ante INAFED, SEDATU, INECC, CNDH y ONU-Hábitat; Director General e Investigador Principal del Colectivo Azcapaltin.</p>
+                    <p><strong>Sofia Agora:</strong> Promovente vinculada a actuaciones en el expediente <code>VT.H-0158-26</code> (1 de octubre de 2026) y al canal cifrado <code>SofiaAgora@proton.me</code>; ventanilla técnica y consejo colegiado en <code>obs.tech.pnt@tuta.io</code> y <code>azcapaltin@proton.me</code>.</p>
+                </div>
+
+                <div class="border border-tinta bg-papel p-4 space-y-2">
+                    <h3 class="font-mono text-xs font-bold uppercase text-dorado border-b border-borde pb-1">
+                        Ayuntamientos (2024–2027)
+                    </h3>
+                    <p><strong>Tepehuacán de Guerrero:</strong> Presidente <strong>Francisco Martínez Enríquez</strong>, secretario general <strong>Carlos Espinosa</strong>, regidora <strong>Juana Campos Torres</strong> y regidor <strong>Emmo Melo Rosales</strong>.</p>
+                    <p><strong>Lolotla:</strong> Presidenta <strong>María Díaz Bustos</strong>, síndico <strong>Carlos Monroy Ambrocio</strong>, secretario <strong>Ing. Eulalio Austria Díaz</strong>, jurídico <strong>Trinidad Ignacio Cruz</strong> y Transparencia <strong>Lic. María Leticia Bonilla Hernández</strong>.</p>
+                    <p><strong>Xochicoatlán:</strong> Presidente <strong>Lic. Erik José Ramírez Montaño</strong>, síndica <strong>Rosa María Hernández Sosa</strong>, secretario <strong>Prof. Nicolás López Soto</strong>, Transparencia <strong>Lic. Claudia Méndez Hernández</strong> y comisiones de Derechos Humanos (<strong>Briseida Arellanos Pérez</strong>), Ecología (<strong>Mtro. Saúl Montiel Martínez</strong>) y Ordenamiento Territorial (<strong>Dra. Julieta Esteban Reyes</strong>).</p>
+                </div>
+
+                <div class="border border-tinta bg-papel p-4 space-y-2">
+                    <h3 class="font-mono text-xs font-bold uppercase text-tinta border-b border-borde pb-1">
+                        Instancias Autónomas y Federales
+                    </h3>
+                    <p><strong>CDHEH</strong> (Visitaduría de Zacualtipán y oficinas centrales), <strong>CNDH</strong> (Cuarta Visitaduría General y sede Huejutla), <strong>ITAIH</strong>, <strong>INPI</strong>, <strong>SEGOB</strong>, <strong>CJEF</strong>, <strong>CONAPRED</strong>, <strong>LXVI Legislatura del Congreso de Hidalgo</strong>, <strong>PGJEH</strong> y juzgados de control del Distrito Judicial de Pachuca.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN III: CRONOLOGÍA Y FOLIOS VERIFICADOS -->
+        <section class="border-2 border-tinta bg-white p-6 sm:p-8 editorial-shadow space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-tinta pb-2">
+                <h2 class="font-display text-2xl font-bold text-tinta">III. Relatoría Cronológica de Efemérides Técnicas y Folios</h2>
+                <span class="font-mono text-[10px] bg-yolitli text-papel px-2 py-0.5 uppercase">Mar 2017 – Dic 2026</span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse border border-tinta text-xs">
+                    <thead>
+                        <tr class="bg-tinta text-papel font-mono text-[11px] uppercase">
+                            <th class="border border-tinta p-2.5">Fecha</th>
+                            <th class="border border-tinta p-2.5">Instancia / Actor</th>
+                            <th class="border border-tinta p-2.5">Hecho Documentado</th>
+                            <th class="border border-tinta p-2.5">Folio / Evidencia Oficial</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-borde">
+                        <tr class="bg-papel/60">
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">Mar 2017 – Jun 2024</td>
+                            <td class="border border-borde p-2.5 font-semibold">Azcapaltin / Mauro Brian CM</td>
+                            <td class="border border-borde p-2.5">Trazabilidad territorial en Otongo de Guadalupe y publicaciones comunitarias respaldadas con oficios municipales en Tepehuacán (25/06/2024).</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">VT.H-0158-26; @OtongoMX</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">22 – 29 Jun 2026</td>
+                            <td class="border border-borde p-2.5 font-semibold">@OtongoMX / DOF</td>
+                            <td class="border border-borde p-2.5">Arranque de campaña de contraloría cívica en Tepehuacán (22/jun) y publicación en el DOF de bases de Consulta Previa de la Ley General de Derechos de los Pueblos Indígenas (29/jun).</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">@OtongoMX; DOF (29/06/2026, Fracc. VII)</td>
+                        </tr>
+                        <tr class="bg-papel/60">
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">12 – 24 Ago 2026</td>
+                            <td class="border border-borde p-2.5 font-semibold">CONAPRED / Tepehuacán / CDHEH</td>
+                            <td class="border border-borde p-2.5">Notificación CONAPRED sobre discriminación con derechos a salvo (20/ago); presentación de Proyecto Yolitli en Cabildo (22/ago) y medidas cautelares ante CDHEH (23–24/ago).</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">REF-YOLITLI-P1-2026; SG-TEP-2027-MFTR-001; VT.H-0158-26</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">02 – 03 Sep 2026</td>
+                            <td class="border border-borde p-2.5 font-semibold">Azcapaltin / Comité Transparencia</td>
+                            <td class="border border-borde p-2.5">Auditoría sobre inexistencia de actas en comisiones edilicias; acuerdo de reserva por 5 años de expedientes de obras en Tenango y Chilijapa.</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">PNT 130224600003126 y 130224600003026; AMTG/UTM/2026/005; RRAI 659/2026</td>
+                        </tr>
+                        <tr class="bg-papel/60">
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">27 – 30 Sep 2026</td>
+                            <td class="border border-borde p-2.5 font-semibold">INPI / CNDH / ITAIH / CDHEH</td>
+                            <td class="border border-borde p-2.5">Asamblea regional en Huejutla y carta bilingüe náhuatl-español (27/sep); denuncia urgente ante CNDH (28/sep); admisión de RRAI 712/2026 contra MORENA Hidalgo (30/sep).</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">RRAI 712/2026; remisión CNDH Huejutla</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">01 – 22 Oct 2026</td>
+                            <td class="border border-borde p-2.5 font-semibold">Azcapaltin / Tepehuacán / CNDH</td>
+                            <td class="border border-borde p-2.5">Incidente CDHEH (01/oct); contraloría sobre 10 años de presupuesto y Ley General de Archivos (04/oct); exhorto Art. 141 e INDAUTOR (10–11/oct); declaraciones en Pachuca (12/oct); Oficio V4/058032 de CNDH remitiendo al INPI con vista a SEGOB y CJEF (15/oct); anuncio de Amparo Indirecto (18/oct) y prensa estatal (22/oct).</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">Folio 79930/2026; CNDH/4/2026/2820/R (Of. V4/058032); PM-TPO-TEP-2027-004</td>
+                        </tr>
+                        <tr class="bg-papel/60">
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">10 Nov 2026</td>
+                            <td class="border border-borde p-2.5 font-semibold">Cabildo Lolotla / Azcapaltin</td>
+                            <td class="border border-borde p-2.5">53ª Sesión Ordinaria aprueba por unanimidad (11–0) allanarse al exhorto para reinstalar la Visitaduría en Molango (oficina local: 4 a favor, 6 en contra, 1 abstención). Oficio público a Compañía Minera Autlán.</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">CA-YOL-V2-EXH-002; PNT 130221900002826</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">14 Nov 2026</td>
+                            <td class="border border-borde p-2.5 font-semibold">Tepehuacán / PGJEH / Azcapaltin</td>
+                            <td class="border border-borde p-2.5">Ataque armado de madrugada en Acoxcatlán; fallecen dos policías preventivos (Luis Alfredo Bautista Ortiz y Samuel Flores). Pronunciamiento del Colectivo condenando la violencia.</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">Reportes PGJEH y pronunciamiento Azcapaltin</td>
+                        </tr>
+                        <tr class="bg-papel/60">
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">18 – 25 Nov 2026</td>
+                            <td class="border border-borde p-2.5 font-semibold">Cabildo Xochicoatlán / Tlanchinol</td>
+                            <td class="border border-borde p-2.5">35ª Sesión Ordinaria (18/nov) respalda por mayoría calificada (10 a favor, 0 en contra, 0 abstenciones, 1 sin voto por salud) el regreso de la Visitaduría en Molango; rechaza infraestructura local (1–8–1). Oficios de comisiones (20–25/nov) y agenda en Tlanchinol para diciembre.</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">PNT 130226300002426; Oficio PM/MXTAI/62/11/2026</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">23 – 28 Nov 2026</td>
+                            <td class="border border-borde p-2.5 font-semibold">PGJEH / CNDH / CDHEH / Lolotla / Prensa</td>
+                            <td class="border border-borde p-2.5">Vinculación a proceso de 4 imputados en Pachuca (23–24/nov); envío de 16 archivos a CNDH por dilación en VT.H-0158-26 (24/nov); precisión administrativa en Lolotla sobre Proyecto Yolitli y Ciudad Iconnical (26/nov); queja de oficio CDHEH contra secretario Carlos Espinosa (25–27/nov) y reporte de 7 obras FAISMUN 2024 por $23,342,760.34 en Tepehuacán (27/nov).</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">Causa Penal 1634/2026; PMLH/UT//027/2026; La Silla Rota Hidalgo (27/11/2026)</td>
+                        </tr>
+                        <tr class="bg-dorado/15">
+                            <td class="border border-borde p-2.5 font-mono font-bold whitespace-nowrap">01 Dic 2026</td>
+                            <td class="border border-borde p-2.5 font-semibold">Congreso Hgo. / INPI / SEGOB / CJEF / Diputados</td>
+                            <td class="border border-borde p-2.5">Turno a comisiones en Congreso local sobre sede Molango, brigadas con intérpretes náhuatl y Ley de Economía Circular (vencimiento 30/12/2026); 4 folios federales sobre Consulta Huejutla y Ley General de Derechos de los Pueblos Indígenas (plazos 30/12/2026 y 13/01/2027).</td>
+                            <td class="border border-borde p-2.5 font-mono text-[11px]">PNT 130218300023026; CA-YOL-V2-EXH-003; PNT 340009700046526</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN IV: BALANCE SOCIOPOLÍTICO Y NOTA ANALÍTICA -->
+        <section class="border-2 border-tinta bg-white p-6 sm:p-8 editorial-shadow space-y-4">
+            <div class="flex items-center justify-between border-b border-tinta pb-2">
+                <h2 class="font-display text-2xl font-bold text-tinta">IV. Balance Sociopolítico y Nota Analítica</h2>
+                <span class="font-mono text-[10px] bg-papel border border-tinta px-2 py-0.5 uppercase">Sección 04</span>
+            </div>
+
+            <ol class="list-decimal pl-5 space-y-2.5 text-xs sm:text-sm text-zinc-800 leading-relaxed">
+                <li><strong>Precedentes intermunicipales en derechos humanos:</strong> Las votaciones unánime de Lolotla (11–0) y mayoritaria de Xochicoatlán (10–0) colocan en la agenda formal de los cabildos serranos la restitución de la Visitaduría en Molango de Escamilla, aun manteniendo cautela presupuestal sobre infraestructura física local o proyectos de mayor escala.</li>
+                <li><strong>Tensión entre opacidad administrativa y trazabilidad digital:</strong> En Tepehuacán de Guerrero se observa resistencia ante el escrutinio sobre obra pública y archivos municipales —reflejada en reservas quinquenales y descalificaciones públicas—, contrapesada por la sistematización de folios y cobertura periodística estatal.</li>
+                <li><strong>Separación estricta frente a la violencia:</strong> Tras los hechos del 14 de noviembre de 2026 en Acoxcatlán, el registro acredita la condena expresa a la violencia y la actuación por vías legales, administrativas y de derechos humanos.</li>
+                <li><strong>Inferencia de estructura operativa y neutralidad electoral (2026–2027):</strong> El cruce de horarios sincronizados en PNT, compartimentación de canales cifrados y redacción bilingüe náhuatl-español sugiere una operación descentralizada y asincrónica estimada analíticamente entre 3 y 8 colaboradores especializados (inferencia sujeta a verificación, no registro orgánico formal). Con el inicio del Proceso Electoral Local 2026–2027 (15 de diciembre de 2026), el expediente sostiene neutralidad político-partidista estricta y enfoque técnico.</li>
+            </ol>
+        </section>
+
+        <!-- SECCIÓN V: NOTA METODOLÓGICA, PROTECCIÓN DE DATOS Y LICENCIA -->
+        <footer class="border-2 border-tinta bg-tinta text-papel p-6 sm:p-8 editorial-shadow space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-700 pb-3">
+                <div class="flex items-center gap-3">
+                    <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" class="w-12 h-12 object-contain bg-papel p-1 border border-dorado" onerror="this.style.display='none'">
+                    <div>
+                        <h2 class="font-display text-xl font-bold text-amber-300">V. Nota Metodológica, Titularidad y Licencia Abierta</h2>
+                        <p class="font-mono text-[10px] text-zinc-300">EXP-PER-AZC-2026-V2 &bull; Corte al 2 de diciembre de 2026</p>
+                    </div>
+                </div>
+                <span class="font-mono text-[10px] bg-yolitli text-papel border border-amber-400/50 px-2.5 py-1 uppercase">
+                    CC BY-NC-SA 4.0
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-zinc-200 leading-relaxed">
+                <p>
+                    <strong>Estándar probatorio y protección de datos:</strong> Los hechos se sustentan en acuses PNT, actas certificadas u oficios oficiales; las valoraciones contextuales se señalan como inferencias analíticas. Se omiten datos personales no públicos de ciudadanos, testigos o brigadistas conforme a la protección de datos personales. Los expedientes en curso (<code>VT.H-0158-26</code>, <code>CNDH/4/2026/2820/R</code>, <code>RRAI 659/2026</code>, <code>RRAI 712/2026</code> y <code>Causa Penal 1634/2026</code>) conservan su estatus procesal vigente.
+                </p>
+                <p>
+                    <strong>Titularidad y uso comunitario:</strong> Difundido bajo licencia <strong>Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)</strong>, con prohibición expresa de uso político-partidista y sin perjuicio de reservas legales aplicables. Se reconoce la titularidad moral y autoría reivindicada de <strong>Mauro Brian Ulisses Corona Márquez</strong> y el <strong>Colectivo Azcapaltin</strong> conforme a la Ley Federal del Derecho de Autor (LFDA).
+                </p>
+            </div>
+        </footer>
+
+    </article>
+</body>
+</html>
