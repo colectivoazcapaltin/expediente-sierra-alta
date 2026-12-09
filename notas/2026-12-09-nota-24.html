@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <title>01. Medio Ambiente y Residuos Sólidos Urbanos: Metas del PMD 2024–2027 frente a los 1er y 2do Informes Edilicios | Expediente Sierra Alta</title>
+    <meta name="description" content="Evaluación colegiada de la Comisión de Medio Ambiente y Prevención y Gestión Integral de Residuos Sólidos Urbanos de Tepehuacán de Guerrero (2024–2027), contrastando los informes anuales frente al PMD y las constancias de transparencia.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                        display: ['Playfair Display', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        papel: '#F7F5F0',
+                        tinta: '#141413',
+                        yolitli: '#1B3B2B',
+                        dorado: '#9E7B2F',
+                        borde: '#D6D1C4'
+                    }
+                }
+            }
+        };
+        document.addEventListener("DOMContentLoaded", function () {
+            mermaid.initialize({
+                startOnLoad: true,
+                theme: 'base',
+                themeVariables: {
+                    primaryColor: '#1B3B2B',
+                    primaryTextColor: '#141413',
+                    primaryBorderColor: '#141413',
+                    lineColor: '#141413',
+                    secondaryColor: '#9E7B2F',
+                    tertiaryColor: '#F7F5F0',
+                    fontFamily: 'JetBrains Mono, monospace'
+                }
+            });
+        });
+    </script>
+    <style>
+        :root { color-scheme: light only; }
+        html, body {
+            background-color: #F7F5F0 !important;
+            color: #141413 !important;
+            -webkit-font-smoothing: antialiased;
+        }
+        .double-rule-bottom {
+            border-bottom: 1px solid #141413;
+            padding-bottom: 2px;
+            box-shadow: 0 3px 0 #141413;
+        }
+    </style>
+</head>
+<body class="font-serif bg-papel text-tinta selection:bg-yolitli selection:text-papel">
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <div class="sticky top-0 z-40 bg-papel/95 backdrop-blur border-b-2 border-tinta">
+        <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <a href="../index.html" class="flex items-center gap-2.5 font-mono text-xs font-bold text-tinta hover:text-yolitli transition">
+                <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin"
+                     class="w-7 h-7 object-contain bg-white border border-tinta p-0.5 shrink-0"
+                     onerror="this.style.display='none'">
+                <span>&larr; VOLVER A PORTADA</span>
+            </a>
+            <div class="flex items-center gap-3 font-mono text-[10px] uppercase">
+                <span class="bg-yolitli text-papel px-2 py-0.5 font-bold">ENTREGA 24 • SERIE COMISIONES #01</span>
+                <a href="../rss.xml" class="text-yolitli hover:underline font-bold hidden sm:inline">
+                    <i class="fa-solid fa-rss"></i> RSS
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-8 py-8">
+
+        <!-- CINTILLO DE METADATOS -->
+        <div class="flex flex-wrap justify-between items-center text-[11px] font-mono uppercase tracking-wider text-zinc-700 border-b border-tinta pb-2 mb-5 gap-2">
+            <span>EXPEDIENTE SIERRA ALTA &bull; TEPEHUACÁN DE GUERRERO, HGO.</span>
+            <span>FECHA DE CORTE: 09 DE DICIEMBRE DE 2026</span>
+        </div>
+
+        <!-- ENCABEZADO DE LA NOTA -->
+        <header class="double-rule-bottom pb-6 mb-6">
+            <div class="flex flex-wrap gap-2 mb-4 font-mono text-[10px] uppercase font-bold">
+                <span class="bg-yolitli text-papel px-2.5 py-1">Municipio: Tepehuacán de Guerrero, Hgo.</span>
+                <span class="bg-emerald-800 text-papel px-2.5 py-1">Periodo: 2024–2027 (1er y 2do Informe)</span>
+                <span class="bg-emerald-700 text-papel px-2.5 py-1">Análisis: Colegiado por Comisión</span>
+                <span class="bg-red-700 text-white px-2.5 py-1">Brecha PMD: Alta en Disposición Final</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl font-black text-tinta leading-tight mb-4">
+                01. Medio Ambiente y Residuos Sólidos Urbanos: Metas del PMD 2024–2027 frente a los 1er y 2do Informes Edilicios
+            </h1>
+
+            <!-- ALERTA DE CRITERIO METODOLÓGICO -->
+            <div class="border-l-4 border-yolitli bg-white p-4 border border-borde text-xs sm:text-sm text-zinc-800 leading-relaxed">
+                <p class="font-mono text-[11px] font-bold uppercase text-yolitli mb-1">
+                    <i class="fa-solid fa-scale-balanced mr-1"></i> Criterio Metodológico
+                </p>
+                <p>
+                    Este reporte evalúa el trabajo colegiado de la <strong>Comisión de Medio Ambiente y Prevención y Gestión Integral de Residuos Sólidos Urbanos</strong> del H. Ayuntamiento de Tepehuacán de Guerrero (2024–2027), contrastando los informes anuales de sus integrantes contra los compromisos aprobados en el <strong>Plan Municipal de Desarrollo (PMD) 2024–2027</strong> y las constancias de transparencia municipal.
+                </p>
+            </div>
+        </header>
+
+        <!-- SECCIÓN 1: INTEGRACIÓN DE LA COMISIÓN Y ACERVO DOCUMENTAL -->
+        <section class="mb-8">
+            <h2 class="font-display text-2xl font-bold text-tinta border-b border-tinta pb-2 mb-3">
+                1. Integración de la Comisión y Acervo Documental Verificado
+            </h2>
+            <p class="text-sm text-zinc-800 leading-relaxed mb-4">
+                De acuerdo con la relación oficial de comisiones edilicias remitida por la Secretaría General Municipal, esta comisión se integra de la siguiente manera:
+            </p>
+
+            <div class="overflow-x-auto border-2 border-tinta bg-white shadow-[3px_3px_0px_#141413]">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-tinta text-papel font-mono text-[11px] uppercase">
+                            <th class="p-3 border-b border-tinta">Cargo en la Comisión</th>
+                            <th class="p-3 border-b border-tinta">Integrante</th>
+                            <th class="p-3 border-b border-tinta">1er Informe (2025)</th>
+                            <th class="p-3 border-b border-tinta">2do Informe (2026)</th>
+                            <th class="p-3 border-b border-tinta">Ficha / Perfil</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-borde">
+                        <tr class="hover:bg-papel/60">
+                            <td class="p-3 font-mono font-bold text-yolitli">Presidencia</td>
+                            <td class="p-3 font-bold">Regidor Ing. Emmo Melo Rosales</td>
+                            <td class="p-3 font-mono">
+                                <a href="../inventario/otros/1er-inf-emmo.pdf" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 bg-papel border border-tinta px-2 py-1 hover:bg-yolitli hover:text-papel transition">
+                                    <i class="fa-solid fa-file-pdf text-red-700"></i> Ver PDF en repo
+                                </a>
+                            </td>
+                            <td class="p-3 font-mono text-[11px]">
+                                <span class="text-zinc-600 block">Archivo &gt;12 MB</span>
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="text-yolitli underline font-bold">
+                                    Enlazar copia en Drive &rarr;
+                                </a>
+                            </td>
+                            <td class="p-3 font-mono">
+                                <a href="../inventario/otros/per-01-emmo-tep.png" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 border border-tinta px-2 py-1 bg-white hover:bg-tinta hover:text-papel transition">
+                                    <i class="fa-regular fa-image"></i> Ver ficha
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-papel/60">
+                            <td class="p-3 font-mono font-bold">Integrante</td>
+                            <td class="p-3 font-bold">Regidora Lic. Nadia Ailín Gómez Crescencio</td>
+                            <td class="p-3 font-mono">
+                                <a href="../inventario/otros/1er-inf-nadia.pdf" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 bg-papel border border-tinta px-2 py-1 hover:bg-yolitli hover:text-papel transition">
+                                    <i class="fa-solid fa-file-pdf text-red-700"></i> Ver PDF en repo
+                                </a>
+                            </td>
+                            <td class="p-3 font-mono text-[11px]">
+                                <span class="text-zinc-600 block">Archivo &gt;12 MB</span>
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="text-yolitli underline font-bold">
+                                    Enlazar copia en Drive &rarr;
+                                </a>
+                            </td>
+                            <td class="p-3 font-mono">
+                                <a href="../inventario/otros/per-01-nadia-tep.png" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 border border-tinta px-2 py-1 bg-white hover:bg-tinta hover:text-papel transition">
+                                    <i class="fa-regular fa-image"></i> Ver ficha
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-papel/60">
+                            <td class="p-3 font-mono font-bold">Integrante</td>
+                            <td class="p-3 font-bold">Regidor C. Oliverio Ángeles López</td>
+                            <td class="p-3 font-mono">
+                                <a href="../inventario/otros/1er-inf-oliverio.pdf" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 bg-papel border border-tinta px-2 py-1 hover:bg-yolitli hover:text-papel transition">
+                                    <i class="fa-solid fa-file-pdf text-red-700"></i> Ver PDF en repo
+                                </a>
+                            </td>
+                            <td class="p-3 font-mono">
+                                <a href="../inventario/otros/2do-inf-oliverio.pdf" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 bg-papel border border-tinta px-2 py-1 hover:bg-yolitli hover:text-papel transition">
+                                    <i class="fa-solid fa-file-pdf text-red-700"></i> Ver PDF en repo
+                                </a>
+                            </td>
+                            <td class="p-3 font-mono">
+                                <a href="../inventario/otros/per-01-oliverio-tep.png" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 border border-tinta px-2 py-1 bg-white hover:bg-tinta hover:text-papel transition">
+                                    <i class="fa-regular fa-image"></i> Ver ficha
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: COMPROMISOS DEL PMD -->
+        <section class="mb-8 border border-tinta bg-white/80 p-5">
+            <h2 class="font-display text-2xl font-bold text-tinta border-b border-tinta pb-2 mb-3">
+                2. Compromisos del Plan Municipal de Desarrollo (PMD 2024–2027)
+            </h2>
+            <p class="text-sm text-zinc-800 leading-relaxed mb-4">
+                El <strong>PMD 2024–2027</strong> (con visión prospectiva al 2030) enmarca la política ambiental en el <strong>Acuerdo 4 (<em>"Para un Tepehuacán con desarrollo sostenible e infraestructura transformadora"</em>)</strong>, alineado con el Plan Estatal de Desarrollo 2022–2028 y los Objetivos de Desarrollo Sostenible (<strong>ODS 11 y ODS 13</strong>):
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-800 list-disc pl-5">
+                <li>
+                    <strong>Ordenamiento Ecológico (Línea 4.5.1.1):</strong> Diseñar un <strong>Plan de Ordenamiento Ecológico Municipal</strong> (línea base 2024: <code class="bg-papel border border-borde px-1.5 py-0.5 font-mono">0</code> | meta 2027: <code class="bg-papel border border-borde px-1.5 py-0.5 font-mono">1</code> instrumento vigente).
+                </li>
+                <li>
+                    <strong>Recolección diferenciada (Línea 4.6.1.1):</strong> Acondicionar un vehículo recolector de RSU domiciliarios para separar residuos orgánicos e inorgánicos desde el origen.
+                </li>
+                <li>
+                    <strong>Disposición final y saneamiento (Objetivo 4.5 y Línea 4.6.1.2):</strong> Sanear el sitio de disposición final (basurero) cumpliendo con la <strong>LGPGIR</strong> y la <strong>NOM-083-SEMARNAT-2003</strong> para sitios tipo C.
+                </li>
+                <li>
+                    <strong>Equipamiento y cultura ambiental (Líneas 4.6.2.1 y 4.6.2.2):</strong> Instalar contenedores con código colorimétrico en espacios públicos y ejecutar campañas comunitarias sobre reciclaje y manejo de residuos.
+                </li>
+                <li>
+                    <strong>Meta de infraestructura de disposición (Indicador A04):</strong> Pasar de una línea base de <code class="bg-papel border border-borde px-1.5 py-0.5 font-mono">2</code> sitios en 2024 a <code class="bg-papel border border-borde px-1.5 py-0.5 font-mono">5</code> sitios en 2027 y <code class="bg-papel border border-borde px-1.5 py-0.5 font-mono">10</code> en 2030.
+                </li>
+            </ul>
+        </section>
+
+        <!-- SECCIÓN 3: RADIOGRAFÍA VISUAL (MERMAID) -->
+        <section class="mb-8">
+            <h2 class="font-display text-2xl font-bold text-tinta border-b border-tinta pb-2 mb-4">
+                3. Radiografía Visual: Nivel de Alineación y Madurez Institucional
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-4">
+                <!-- GRÁFICA A -->
+                <div class="border-2 border-tinta bg-white p-4">
+                    <h3 class="font-mono text-xs font-bold uppercase text-yolitli mb-3">
+                        A. Distribución de la actividad reportada en los informes (1er y 2do año)
+                    </h3>
+                    <div class="mermaid">
+pie showData
+    title Enfoque de las acciones reportadas en el ramo ambiental (2024-2026)
+    "Sensibilización escolar y fauna invasora (pez diablo)" : 40
+    "Vivero municipal, semillas y reforestación" : 30
+    "Gestión externa / difusión con delegados" : 20
+    "Sesiones formales de comisión reportadas (2)" : 10
+                    </div>
+                </div>
+
+                <!-- GRÁFICA B -->
+                <div class="border-2 border-tinta bg-white p-4">
+                    <h3 class="font-mono text-xs font-bold uppercase text-yolitli mb-3">
+                        B. Brecha entre Metas del PMD 2024–2027 y Evidencia Documental (%)
+                    </h3>
+                    <div class="mermaid">
+xychart-beta
+    title "Avance documental verificado frente a metas del PMD 2024-2027 (%)"
+    x-axis ["Sensibilización (4.6.2.2)", "Estudio RSU (NMX-AA-061)", "Censo tiraderos", "Sitios NOM-083 (4.6.1.2)", "Ordenamiento Ecológico (4.5.1.1)", "Recolección separada (4.6.1.1)"]
+    y-axis "Nivel de cumplimiento documentado (%)" 0 --> 100
+    bar [75, 40, 20, 0, 0, 0]
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALERTA DE ADVERTENCIA TÉCNICA -->
+            <div class="border-l-4 border-amber-600 bg-amber-50/90 border border-amber-300 p-4 text-xs sm:text-sm text-zinc-900 leading-relaxed">
+                <p class="font-mono text-[11px] font-bold uppercase text-amber-800 mb-1">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> Nota técnica sobre el gráfico
+                </p>
+                <p>
+                    El indicador <strong>0%</strong> en sitios NOM-083, Ordenamiento Ecológico y recolección separada refleja que, al corte del 2do informe, no existen dictámenes aprobados ni regularización ambiental acreditada en los expedientes revisados; el <strong>40%</strong> en el estudio de RSU responde a que existe anuencia estatal (<code class="font-mono text-xs bg-white px-1 border">SEMARNATH/DGCC/DMIR/02123/2026</code>), pero se solicitó acotar el muestreo únicamente a la cabecera municipal (<code class="font-mono text-xs bg-white px-1 border">MTG/DEM/2026/00280</code>).
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: HALLAZGOS DEL CRUCE DOCUMENTAL -->
+        <section class="mb-8">
+            <h2 class="font-display text-2xl font-bold text-tinta border-b border-tinta pb-2 mb-4">
+                4. Hallazgos del Cruce Documental (Informes vs. PMD y Transparencia)
+            </h2>
+
+            <div class="bg-white/80 border border-tinta p-5 mb-6">
+                <h3 class="font-mono text-xs font-bold uppercase text-yolitli mb-3">
+                    4.1 Lo que sí reportan los informes (1er y 2do año)
+                </h3>
+                <ol class="list-decimal pl-5 space-y-3 text-xs sm:text-sm text-zinc-800 leading-relaxed">
+                    <li>
+                        <strong>Educación ambiental y control de especies invasoras:</strong> Acompañamiento junto con Ecología Municipal y Cultura del Agua en primarias y telesecundarias (Acoxcatlán, Tamala y San Simón) dentro de la campaña de prevención sobre el pez diablo, además de asistencia a conferencia regional de SEMARNATH en Huejutla (octubre 2024).
+                    </li>
+                    <li>
+                        <strong>Vivero municipal y reforestación:</strong> Visitas de supervisión al vivero municipal, selección de semillas adaptables a la región, entrega de plantas y campañas de reforestación con centros educativos.
+                    </li>
+                    <li>
+                        <strong>Sesiones y vinculación enunciadas:</strong>
+                        <ul class="list-disc pl-5 mt-1.5 space-y-1.5 text-zinc-700">
+                            <li>En el 2do informe de la Regidora <strong>Nadia Ailín Gómez Crescencio</strong> se reportan <strong>2 sesiones de esta comisión</strong> (06 de noviembre de 2025 y 25 de enero de 2026), aunque sin anexar actas firmadas ni dictámenes completos en el documento.</li>
+                            <li>En los informes del Regidor <strong>Emmo Melo Rosales</strong> se enuncian líneas de trabajo sobre medición de terreno bajo criterios de SEMARNAT, difusión con delegados contra tiraderos a cielo abierto y enlace con Congregación Mariana Trinitaria A.C.</li>
+                            <li>En los informes de 1er y 2do año del Regidor <strong>Oliverio Ángeles López</strong> no se desglosan actividades ni sesiones específicas de esta comisión.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <h3 class="font-mono text-xs font-bold uppercase text-tinta mb-3">
+                4.2 Matriz comparativa: PMD vs. Informes vs. Contestaciones de Transparencia
+            </h3>
+            <div class="overflow-x-auto border-2 border-tinta bg-white shadow-[3px_3px_0px_#141413]">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-tinta text-papel font-mono text-[10px] uppercase">
+                            <th class="p-3 border-b border-tinta w-1/4">Eje / Meta del PMD 2024–2027</th>
+                            <th class="p-3 border-b border-tinta w-1/4">Reportado en 1er y 2do Informes</th>
+                            <th class="p-3 border-b border-tinta w-1/4">Contestaciones Oficiales y Transparencia</th>
+                            <th class="p-3 border-b border-tinta w-1/4">Diagnóstico Institucional</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-borde align-top">
+                        <tr>
+                            <td class="p-3 font-bold">Línea 4.6.1.2 y Meta A04: Sanear disposición final bajo NOM-083-SEMARNAT-2003 (Tipo C) y pasar de 2 a 5 sitios hacia 2027.</td>
+                            <td class="p-3">Diálogos para medir un terreno conforme a criterios de SEMARNAT y mensajes contra tiraderos a cielo abierto.</td>
+                            <td class="p-3">Ecología Municipal informó que, por las especificaciones de la NOM-083-SEMARNAT-2003, no se gestionó ni regularizó espacio de confinamiento de RSU. Paralelamente, otro oficio menciona manejo en un "relleno sanitario" buscando pasar de frecuencia mensual a semanal para evitar multas.</td>
+                            <td class="p-3 bg-red-50/70"><strong class="text-red-800">Contradicción crítica:</strong> Se opera un sitio al que se denomina relleno sanitario mientras se reconoce formalmente ausencia de regularización bajo la NOM-083.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold">Instrumentos de Gestión (EGCR / PMPGIRSU): Obligatorios por LGPGIR y Ley Orgánica Municipal (art. 129 Septies–Nonies).</td>
+                            <td class="p-3">Sin dictámenes de comisión reportados ante el pleno del Cabildo.</td>
+                            <td class="p-3">En 2026 (<code class="font-mono text-[10px]">SEMARNATH/DGCC/DMIR/02123/2026</code>) se autorizó modificar el estudio de composición (NMX-AA-061-1985), pero el oficio <code class="font-mono text-[10px]">MTG/DEM/2026/00280</code> pidió restringir el muestreo solo a la cabecera municipal.</td>
+                            <td class="p-3 bg-amber-50/70"><strong class="text-amber-900">Sesgo territorial:</strong> Dejar fuera a las comunidades rurales debilita la representatividad del futuro programa municipal de residuos.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold">Inventario de tiraderos clandestinos y pasivos ambientales.</td>
+                            <td class="p-3">Campañas de difusión con delegados auxiliares para prohibir basureros a cielo abierto.</td>
+                            <td class="p-3">Ecología Municipal señaló que no existen antecedentes de gestiones pasadas y que el expediente/inventario está apenas en integración.</td>
+                            <td class="p-3"><strong class="text-tinta">Sin línea base verificable:</strong> No es posible medir reducción de tiraderos clandestinos sin un censo concluido y georreferenciado.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold">Línea 4.5.1.1: Diseñar un Plan de Ordenamiento Ecológico Municipal (meta: 1 en 2027).</td>
+                            <td class="p-3">Sin mención de avances, consultas o proyectos de dictamen en los informes de la comisión.</td>
+                            <td class="p-3">No consta proyecto o acuerdo aprobado en las constancias revisadas.</td>
+                            <td class="p-3 bg-red-50/70"><strong class="text-red-800">Rezago normativo total:</strong> El indicador permanece en 0 al cumplirse dos tercios de la administración.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold">Líneas 4.6.1.1 y 4.6.2.1: Recolector separado (orgánico/inorgánico) y contenedores por color.</td>
+                            <td class="p-3">No se reportan gestiones, presupuestos ni acuerdos de comisión sobre separación en ruta.</td>
+                            <td class="p-3">Sin evidencia documental de separación de origen ni colocación de contenedores colorimétricos.</td>
+                            <td class="p-3"><strong class="text-tinta">Brecha operativa:</strong> Persiste un esquema tradicional de recolección sin valorización ni separación.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold">Línea 4.6.2.2: Campañas de sensibilización y participación comunitaria.</td>
+                            <td class="p-3">Pláticas escolares (pez diablo), vivero municipal y reforestación.</td>
+                            <td class="p-3">Coincide con actividades reportadas por Ecología Municipal y Cultura del Agua.</td>
+                            <td class="p-3 bg-emerald-50/70"><strong class="text-yolitli">Único eje con avance visible:</strong> Aunque insuficiente sin respaldo reglamentario e infraestructura.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: AGENDA DE SEGUIMIENTO -->
+        <section class="mb-8 border-2 border-yolitli bg-white p-5 shadow-[4px_4px_0px_#1B3B2B]">
+            <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase text-yolitli mb-3">
+                <i class="fa-solid fa-bullseye"></i>
+                <h2>5. Agenda de Seguimiento para el Último Tramo (2026–2027)</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-800 leading-relaxed mb-4">
+                Para cerrar la brecha entre el Plan Municipal de Desarrollo 2024–2027 y el desempeño real de la comisión, el escrutinio público debe centrarse en cuatro exigencias verificables:
+            </p>
+            <ol class="list-decimal pl-5 space-y-2.5 text-xs sm:text-sm text-zinc-900 leading-relaxed">
+                <li>
+                    <strong>Publicidad de actas y dictámenes:</strong> Hacer públicas las actas completas de las sesiones celebradas por la comisión y sus resolutivos turnados a Cabildo.
+                </li>
+                <li>
+                    <strong>Definición jurídica y ambiental del sitio de disposición final:</strong> Aclarar el estatus legal, ubicación y medidas de saneamiento del sitio donde actualmente se depositan los RSU del municipio frente a la NOM-083-SEMARNAT-2003.
+                </li>
+                <li>
+                    <strong>Cobertura comunitaria en el diagnóstico de residuos:</strong> Garantizar que el Estudio de Generación y Caracterización (EGCR) y el PMPGIRSU incluyan localidades rurales de distintos grados de marginación y no únicamente la cabecera municipal.
+                </li>
+                <li>
+                    <strong>Ruta crítica del Ordenamiento Ecológico Municipal:</strong> Presentar calendario público de consulta y dictaminación para cumplir con la Línea de Acción 4.5.1.1 del PMD antes del cierre de la administración.
+                </li>
+            </ol>
+        </section>
+
+        <!-- PIE DE NOTA -->
+        <footer class="border-t-2 border-tinta pt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 font-mono text-[11px] text-zinc-700">
+            <div>
+                Expediente Sierra Alta &bull; Colectivo Azcapaltin &bull; Análisis documental basado en fuentes públicas municipales y solicitudes de acceso a la información.
+            </div>
+            <a href="../index.html" class="bg-tinta text-papel hover:bg-yolitli px-3 py-1.5 font-bold transition shrink-0">
+                &larr; Regresar al Índice Principal
+            </a>
+        </footer>
+
+    </main>
+</body>
+</html>
