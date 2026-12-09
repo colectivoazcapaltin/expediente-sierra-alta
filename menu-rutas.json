@@ -1,0 +1,31 @@
+{
+  "marca": "Colectivo Azcapaltin",
+  "submarca": "Expediente Sierra Alta",
+  "items": [
+    {
+      "label": "Inicio",
+      "href": "./index.html",
+      "activoEnInicio": true
+    },
+    {
+      "label": "Historial",
+      "href": "./history/"
+    },
+    {
+      "label": "Legal y Quejas",
+      "href": "./legal-y-quejas/"
+    },
+    {
+      "label": "Notas",
+      "href": "./notas/"
+    },
+    {
+      "label": "Proyecto Yólotl",
+      "href": "./proyecto-yolitli/"
+    },
+    {
+      "label": "Relatorías Públicas",
+      "href": "./relatorias-publicas/"
+    }
+  ]
+}

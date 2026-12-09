@@ -531,7 +531,176 @@
 
     <!-- MARCADOR COMPATIBLE CON generar_portal.py -->
     <script>
-        const notasEdicion = [];
+        const notasEdicion = [
+            {
+                meta: "ENTREGA 01 • JULIO – SEPTIEMBRE 2026",
+                titulo: "El candado de cinco años sobre obra pública y la parálisis del Cabildo en Tepehuacán",
+                resumen: "Auditorías documentales tramitadas vía Plataforma Nacional de Transparencia revelaron la inexistencia de actas en áreas clave del Cabildo y el bloqueo quinquenal de expedientes de obras en Tenango y Chilijapa.",
+                claves: "Solicitudes PNT: 130224600003026 (Obras Tenango/Chilijapa) y 130224600003126 (Actas de Cabildo). • Acuerdo de Reserva: Acta de la Quinta Sesión Extraordinaria del Comité de Transparencia (Oficio AMTG/UTM/2026/005, 03/09/",
+                url: "notas/2026-12-02-nota-01.html"
+            },
+            {
+                meta: "ENTREGA 02 • SEPTIEMBRE – OCTUBRE 2026",
+                titulo: "Consulta indígena en Huejutla y escalamiento ante la CNDH",
+                resumen: "Tras cuestionamientos sobre traducción y pertinencia cultural en la asamblea regional de septiembre, la Cuarta Visitaduría General de la CNDH notificó la remisión al INPI y dio vista a SEGOB y Consejería Jurídica.",
+                claves: "Asamblea Regional: 27 de septiembre de 2026, auditorio del Instituto Tecnológico de Huejutla (Huejutla de Reyes, Hidalgo). • Denuncia Urgente CNDH: Presentada el 28 de septiembre de 2026 bajo reserva de identidad para pr",
+                url: "notas/2026-12-02-nota-02.html"
+            },
+            {
+                meta: "ENTREGA 03 • OCTUBRE 2026",
+                titulo: "Extinción del ITAIH, reforma municipal y choque público en Tepehuacán",
+                resumen: "En octubre de 2026 confluyeron el traslado de las funciones de transparencia a la Contraloría estatal, el debate sobre facultades del Cabildo, las declaraciones del alcalde en Pachuca y una ofensiva de solicitudes PNT.",
+                claves: "Transición de Transparencia (06/10/2026): Reforma que extingue al ITAIH como órgano autónomo en Hidalgo y transfiere atribuciones a la Secretaría de Contraloría estatal. • Reforma Constitucional Local (06/10/2026): Dicta",
+                url: "notas/2026-12-02-nota-03.html"
+            },
+            {
+                meta: "ENTREGA 04 • NOVIEMBRE 2026",
+                titulo: "Expansión al Distrito Manganesífero, cabildos de Lolotla y Xochicoatlán y emplazamiento minero",
+                resumen: "Durante la primera quincena de noviembre de 2026, ayuntamientos vecinos abordaron el regreso de la Visitaduría en Molango mientras se planteó interlocución técnica sobre el Bosque Mesófilo y Proyecto Yolitli.",
+                claves: "Xochicoatlán (06/11/2026 y 18/11/2026): Oficio PM/MXTAI/62/11/2026 (Folio PNT 130226300002426, exhorto CA-YOL-V2-EXH-002) y votación en Trigésima Quinta Sesión Ordinaria de Cabildo. • Interlocución Minera (09–10/11/2026)",
+                url: "notas/2026-12-02-nota-04.html"
+            },
+            {
+                meta: "ENTREGA 05 • NOVIEMBRE 2026",
+                titulo: "Hechos de Acoxcatlán, respuesta cívica y auditoría laboral policial en Tepehuacán",
+                resumen: "Tras el ataque armado del 14 de noviembre de 2026 en Tepehuacán de Guerrero, el Colectivo Azcapaltin emitió posicionamiento y esquelas, pidió rigor pericial e ingresó transparencia sobre prestaciones de los agentes caídos.",
+                claves: "Fecha de los Hechos: Madrugada del 14 de noviembre de 2026, en Acoxcatlán, Tepehuacán de Guerrero, Hidalgo. • Claves del Colectivo: Pronunciamiento AZC-YOL-v2-COM-2026-1114 y esquelas AZC-YOL-v2-MEM-14NOV2026. • Solicitu",
+                url: "notas/2026-12-02-nota-05.html"
+            },
+            {
+                meta: "ENTREGA 06 • NOVIEMBRE 2026",
+                titulo: "Queja ante la CNDH por expediente CDHEH y reserva de 23.3 mdp en obras FAISMUN",
+                resumen: "Entre el 24 y el 27 de noviembre de 2026 se documentó una queja federal contra la CDHEH por el expediente VT.H-0158-26 y la cobertura estatal sobre siete obras del FAISMUN 2024 reservadas por cinco años y contratos sin actas de entrega-recepción.",
+                claves: "Queja ante CNDH (24/11/2026): Remisión de paquete documental por presunta omisión de medidas cautelares y dilación procesal vinculada al expediente estatal CDHEH VT.H-0158-26. • Cobertura Estatal (27/11/2026): Reporte so",
+                url: "notas/2026-12-02-nota-06.html"
+            },
+            {
+                meta: "ENTREGA 07 • ENTREGA 07",
+                titulo: "Raíz biocultural y trayectoria del Colectivo Azcapaltin (2017–2026)",
+                resumen: "Crónica de contexto sobre la evolución cívica desde 2017 hasta 2026 del Colectivo Azcapaltin, Lugar de Hormigas y Proyecto Yolitli en Tepehuacán de Guerrero y municipios serranos.",
+                claves: "Antecedente temporal (2017): Señalado en la relatoría de trazabilidad del expediente VT.H-0158-26 y raíz de Lugar de Hormigas (Est. 2017). • Hitos previos (2024–2025): Registros comunitarios de junio de 2024 y detonante ",
+                url: "notas/2026-12-02-nota-07.html"
+            },
+            {
+                meta: "ENTREGA 08 • ENTREGA 08",
+                titulo: "Presentación de Proyecto Yolitli ante Tepehuacán de Guerrero",
+                resumen: "El 22 de agosto de 2026 fue presentada ante el Ayuntamiento de Tepehuacán de Guerrero la iniciativa REF-YOLITLI-P1-2026 para gestión sustentable y conservación biocultural.",
+                claves: "Referencia institucional: REF-YOLITLI-P1-2026 (22 de agosto de 2026), ingresada ante el Ayuntamiento de Tepehuacán de Guerrero. • Respaldo de autoría: Registro documental vinculado ante el Instituto Nacional del Derecho ",
+                url: "notas/2026-12-02-nota-08.html"
+            },
+            {
+                meta: "ENTREGA 09 • ENTREGA 09",
+                titulo: "Auditoría PNT revela inactividad en comisiones edilicias",
+                resumen: "El análisis del Folio PNT 130224600003126 difundido el 3 de septiembre de 2026 registró cero reportes, sesiones o planes de trabajo en comisiones municipales clave.",
+                claves: "Folio PNT 130224600003126: Respuesta oficial analizada y difundida el 2 y 3 de septiembre de 2026 por @OtongoMX. • Comisiones revisadas: Agua Potable y Alcantarillado, Desarrollo Económico, Atención a Pueblos Indígenas y",
+                url: "notas/2026-12-02-nota-09.html"
+            },
+            {
+                meta: "ENTREGA 10 • ENTREGA 10",
+                titulo: "Reserva por 5 años de obras en Tenango y Chilijapa",
+                resumen: "Mediante el acta AMTG/UTM/2026/005 del 3 de septiembre de 2026, el Ayuntamiento clasificó información vinculada al Folio PNT 130224600003026, impugnada vía RRAI 659/2026.",
+                claves: "Acta AMTG/UTM/2026/005: Acuerdo de reserva por 5 años emitido en la Quinta Sesión Extraordinaria (3 de septiembre de 2026). • Folio PNT 130224600003026: Solicitud de acceso sobre proyectos y ejecución de obras en las loc",
+                url: "notas/2026-12-02-nota-10.html"
+            },
+            {
+                meta: "ENTREGA 11 • ENTREGA 11",
+                titulo: "Promoción incidental en expediente CDHEH VT.H-0158-26 y CNDH",
+                resumen: "El 30 de septiembre y 1 de octubre de 2026 se formalizó e ingresó el escrito incidental ante Presidencia de la CDHEH, SECONTRALORÍA y CNDH bajo el Folio 79930/2026.",
+                claves: "Expediente CDHEH VT.H-0158-26: Escrito de Promoción de Incidentes, Unificación de Cuadernos y Copias Certificadas (30 sep 2026). • Remisión oficial (1 oct 2026, 08:32 a. m.): Ingreso dirigido a Presidencia de la CDHEH co",
+                url: "notas/2026-12-02-nota-11.html"
+            },
+            {
+                meta: "ENTREGA 12 • ENTREGA 12",
+                titulo: "Auditoría ciudadana a 10 años de presupuesto y archivos",
+                resumen: "El 4 de octubre de 2026 el Colectivo Azcapaltin emitió un Comunicado de Observación y Contraloría Social invocando la Ley General de Archivos ante el Ayuntamiento.",
+                claves: "Comunicado del 4 de octubre de 2026: Observación y Contraloría Social difundida por Colectivo Azcapaltin y @OtongoMX. • Periodo auditado: Bloque sistemático de solicitudes PNT sobre 10 años de ejercicio presupuestal y do",
+                url: "notas/2026-12-02-nota-12.html"
+            },
+            {
+                meta: "ENTREGA 13 • ENTREGA 13",
+                titulo: "Réplicas oficiales y dictamen de metadatos en VT.H-0158-26",
+                resumen: "El 14 de octubre de 2026 convergieron posicionamientos públicos de funcionarios municipales y el cierre técnico (17:23 CST) de metadatos gráficos para el expediente VT.H-0158-26.",
+                claves: "Corte técnico (14 oct 2026, 17:09 y 17:23 CST): Auditoría archivística y consolidación de matriz de metadatos gráficos. • Expediente VT.H-0158-26: Integración formal del dictamen de autenticidad de capturas de pantalla e",
+                url: "notas/2026-12-02-nota-13.html"
+            },
+            {
+                meta: "ENTREGA 14 • ENTREGA 14",
+                titulo: "Cobertura estatal sobre fiscalización de apoyos en Acuimantla",
+                resumen: "El 22 de octubre de 2026 los medios La Airosa y Criterio Hidalgo reportaron requerimientos de información dirigidos a fiscalizar apoyos vinculados a la regidora Juana Campos Torres.",
+                claves: "Cobertura periodística (22 oct 2026): Publicaciones en los medios estatales La Airosa y Criterio Hidalgo. • Sujeto fiscalizado: Solicitudes de transparencia sobre apoyos económicos en Acuimantla vinculados a la regidora ",
+                url: "notas/2026-12-02-nota-14.html"
+            },
+            {
+                meta: "ENTREGA 15 • ENTREGA 15",
+                titulo: "Oficio público de interlocución dirigido a Compañía Minera Autlán",
+                resumen: "El 10 de noviembre de 2026 el diario Criterio Hidalgo reportó el envío de un oficio público de interlocución territorial por parte del Colectivo Azcapaltin y Lugar de Hormigas.",
+                claves: "Fecha del registro (10 nov 2026): Reporte hemerográfico publicado en el diario estatal Criterio Hidalgo. • Actores involucrados: Colectivo Azcapaltin y Lugar de Hormigas como remitentes; Compañía Minera Autlán como desti",
+                url: "notas/2026-12-02-nota-15.html"
+            },
+            {
+                meta: "ENTREGA 16 • ENTREGA 16",
+                titulo: "Queja ante CONAPRED y admisión de recursos RRAI en agosto 2026",
+                resumen: "En agosto de 2026 se documentaron gestiones ante CONAPRED (12 y 20 de agosto) y la admisión de los recursos RRAI 659/2026 y RRAI 651/2026 (24 de agosto) sobre obras municipales.",
+                claves: "Trámite CONAPRED (12 y 20 ago 2026): Presentación de queja por discriminación (12 ago) y archivo procedimental por ratificación (20 ago) con derechos a salvo. • Admisión RRAI 659/2026 y RRAI 651/2026 (24 ago 2026): Admis",
+                url: "notas/2026-12-03-nota-16.html"
+            },
+            {
+                meta: "ENTREGA 17 • ENTREGA 17",
+                titulo: "Oficio V4/058032 de la CNDH y consulta previa en Huejutla",
+                resumen: "El 15 de octubre de 2026 la CNDH emitió el Oficio V4/058032 (CNDH/4/2026/2820/R) sobre la consulta de Huejutla del 27 de septiembre, remitiendo al INPI y dando vista a SEGOB y CJEF.",
+                claves: "Consulta Regional en Huejutla (27 y 28 sep 2026): Asamblea regional y denuncia urgente enviada a la CNDH bajo reserva de identidad sobre traducción y pertinencia cultural. • Oficio V4/058032 (15 oct 2026): Emitido por la",
+                url: "notas/2026-12-03-nota-17.html"
+            },
+            {
+                meta: "ENTREGA 18 • ENTREGA 18",
+                titulo: "Actuaciones en CDHEH, folio 3826 y debate en octubre de 2026",
+                resumen: "Entre el 8 y el 13 de octubre de 2026 se documentaron oficios en CNDH y CDHEH, respuesta sobre Proyecto Yolitli (folio 3826), exhorto al Art. 141 y declaraciones públicas.",
+                claves: "Folio 3826 y CNDH 79930/2026 (8 oct 2026): Respuesta municipal sobre Proyecto Yolitli (folio 3826) y ratificación/canalización en CNDH (Oficio 050236). • Folio 130226900004926 (9 oct 2026): Confirmación de investigación ",
+                url: "notas/2026-12-03-nota-18.html"
+            },
+            {
+                meta: "ENTREGA 19 • ENTREGA 19",
+                titulo: "Respaldo de cabildos a Visitaduría en Molango y gestión legislativa",
+                resumen: "En noviembre de 2026 se documentó un exhorto a la LXVI Legislatura de Hidalgo y acuerdos de cabildo en Lolotla (10 nov) y Xochicoatlán (18 nov) sobre la Visitaduría en Molango.",
+                claves: "Cabildos en la Sierra Alta (10 y 18 nov 2026): Votaciones en Lolotla (10 nov, 11–0) y Xochicoatlán (18 nov, 10–0, encabezado por Erik José Ramírez Montaño) respaldando el regreso de la Visitaduría en Molango. • Gestión a",
+                url: "notas/2026-12-03-nota-19.html"
+            },
+            {
+                meta: "ENTREGA 20 • ENTREGA 20",
+                titulo: "Hechos del 14 de noviembre, Causa Penal 1634/2026 y CNDH/CDHEH",
+                resumen: "La madrugada del 14 de noviembre ocurrió un ataque en Acoxcatlán con dos policías fallecidos; entre el 23 y el 27 de noviembre se reportaron imputaciones, remisión a CNDH y queja en CDHEH.",
+                claves: "Hechos del 14 de noviembre de 2026: Ataque armado contra el domicilio del alcalde en Acoxcatlán; fallecieron los policías preventivos Luis Alfredo Bautista Ortiz y Samuel Flores. • Causa Penal 1634/2026 (23–27 nov 2026):",
+                url: "notas/2026-12-03-nota-20.html"
+            },
+            {
+                meta: "ENTREGA 21 • ENTREGA 21",
+                titulo: "Reserva de siete obras FAISMUN 2024 y cierre en Lolotla",
+                resumen: "Entre el 26 y el 28 de noviembre de 2026 se documentaron el cierre del folio 130221900002826 en Lolotla y señalamientos sobre siete obras del FAISMUN 2024 por $23,342,760.34 en Tepehuacán.",
+                claves: "Siete obras FAISMUN 2024 ($23,342,760.34 MXN): Cobertura estatal (27 nov) y señalamientos (28 nov) sobre reserva por cinco años en Tepehuacán y falta de actas de entrega-recepción/finiquito en dos contratos. • Folio 1302",
+                url: "notas/2026-12-03-nota-21.html"
+            },
+            {
+                meta: "ENTREGA 22 • ENTREGA 22",
+                titulo: "Solicitudes PNT federales y legislativas del 1 de diciembre de 2026",
+                resumen: "El 1 de diciembre de 2026 se registraron folios PNT ante INPI, SEGOB, CJEF y Cámara de Diputados sobre la consulta de Huejutla, el oficio V4/058032 y derechos de pueblos indígenas.",
+                claves: "Folios INPI / SEGOB / CJEF (1 dic 2026): PNT 340009700046526, 340026200251326 y 340010700031026 sobre Consulta Previa en Huejutla (27 sep 2026) y oficio V4/058032 (plazo: 30 dic 2026; prórroga: 13 ene 2027). • Folio Cáma",
+                url: "notas/2026-12-03-nota-22.html"
+            },
+            {
+                meta: "ENTREGA 23 • ENTREGA 23",
+                titulo: "Guía de Análisis: Comisiones del Cabildo (1er y 2do Informe)",
+                resumen: "Radiografía por comisión en Tepehuacán de Guerrero (2024–2027) a partir de la contestación de la Secretaría General Municipal (Lic. Jesús Contreras Cortés), el Plan Municipal de Desarrollo, el Atlas municipal y el 1er Informe de Gobierno.",
+                claves: "Ficha Técnica Colectivo Azcapaltin Lugar de Hormigas &bull; Proyecto Yolitli Clave: AZC-YOL-v2 Territorio: Tepehuacán de Guerrero y Sierra Alta, Hgo. Enfoque: Fiscalización cívica, PNT, archivos, derechos humanos y UGA X",
+                url: "notas/2026-12-08-nota-23.html"
+            },
+            {
+                meta: "ENTREGA 24 • ENTREGA 24",
+                titulo: "Entrega 24",
+                resumen: "Crónica documental verificada del Colectivo Azcapaltin.",
+                claves: "Colectivo Azcapaltin",
+                url: "notas/menu.html"
+            }
+        ];
     </script>
 
     <script>
