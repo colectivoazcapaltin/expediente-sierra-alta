@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatoría Técnica Semanal — Colectivo Azcapaltin (Corte al 10 de diciembre de 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-primary: #0A0C0B;
+      --bg-surface: #111513;
+      --bg-card: #161C19;
+      --bg-subtle: #1D2521;
+      --text-primary: #F2F5F3;
+      --text-secondary: #B8C4BE;
+      --text-muted: #7F8D86;
+      --accent-green: #39E58C;
+      --accent-gold: #C69B3A;
+      --accent-blue: #60A5FA;
+      --accent-amber: #F59E0B;
+      --accent-rose: #F87171;
+      --border-subtle: rgba(242, 245, 243, 0.11);
+      --border-strong: rgba(57, 229, 140, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.72;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Top Header */
+    .masthead {
+      background: linear-gradient(135deg, #111513 0%, #151F1A 55%, #111513 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .masthead::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(57, 229, 140, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .emblem-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-green);
+      background: rgba(57, 229, 140, 0.08);
+      display: grid;
+      place-items: center;
+      color: var(--accent-green);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+    }
+
+    .doc-tag {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-green);
+    }
+
+    .doc-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(198, 155, 58, 0.14);
+      border: 1px solid rgba(198, 155, 58, 0.4);
+      color: #F3D078;
+      font-size: 12px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+    }
+
+    h1 {
+      font-size: clamp(26px, 3.8vw, 38px);
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 860px;
+    }
+
+    /* Notice Banner */
+    .notice {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-gold);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .notice strong {
+      color: #F3D078;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    h2 {
+      font-size: 22px;
+      color: var(--text-primary);
+    }
+
+    .section-code {
+      font-size: 12px;
+      color: var(--accent-blue);
+    }
+
+    h3 {
+      font-size: 17px;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--accent-green);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value.gold { color: #F3D078; }
+    .kpi-value.blue { color: var(--accent-blue); }
+    .kpi-value.rose { color: var(--accent-rose); }
+
+    .kpi-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Table */
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.018);
+    }
+
+    .frente-name {
+      color: var(--text-primary);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .folio-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(96, 165, 250, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      color: #93C5FD;
+      font-size: 11px;
+    }
+
+    .date-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(57, 229, 140, 0.1);
+      border: 1px solid rgba(57, 229, 140, 0.28);
+      color: var(--accent-green);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .date-chip.gold {
+      background: rgba(198, 155, 58, 0.14);
+      border-color: rgba(198, 155, 58, 0.38);
+      color: #F3D078;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .chart-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 255px;
+      width: 100%;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid rgba(57, 229, 140, 0.32);
+      margin-left: 8px;
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -35px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      border: 3px solid var(--bg-primary);
+    }
+
+    .tl-item.upcoming::before {
+      background: #F3D078;
+    }
+
+    .tl-date {
+      font-size: 12px;
+      color: var(--accent-green);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .tl-item.upcoming .tl-date {
+      color: #F3D078;
+    }
+
+    .tl-title {
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .tl-desc {
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      margin: 0;
+    }
+
+    /* Analytical Cards */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .panel-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+      font-size: 13.8px;
+    }
+
+    ul.clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent-green);
+    }
+
+    .watch-card {
+      background: linear-gradient(145deg, #151C18 0%, #111513 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .masthead, .kpi-card, .table-wrap, .chart-card, .tl-item, .panel, .watch-card, .notice {
+        background: #ffffff;
+        color: #111111;
+        border-color: #cccccc;
+      }
+      p, td, li, .lead, .kpi-desc, .tl-desc {
+        color: #222222;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="emblem-group">
+          <div class="emblem">AZC</div>
+          <div>
+            <div class="doc-tag mono">Colectivo Azcapaltin · Portafolio y Vigilancia Territorial</div>
+            <div class="doc-sub mono">Relatoría Técnica Semanal · Corte Consolidado al 10 de diciembre de 2026</div>
+          </div>
+        </div>
+        <div class="status-pill mono">
+          <span class="status-dot"></span>
+          Corte Programado · 10 Dic 2026 (09:42 AM)
+        </div>
+      </div>
+      <h1 class="display">Nota Semanal de Vigilancia Institucional, Obra Pública y Derechos Territoriales</h1>
+      <p class="lead">
+        Síntesis técnica del primer corte semanal consolidado al 10 de diciembre de 2026 (sin novedades adicionales tras el corte de las 08:30 AM), articulando los cinco frentes activos del colectivo, sus vencimientos próximos y su lectura socioterritorial y comunicacional.
+      </p>
+    </header>
+
+    <div class="notice">
+      <strong>Nota metodológica y de trazabilidad:</strong> Este entregable se construye a partir del <em>Dossier semanal del Colectivo Azcapaltin</em> al 10 de diciembre de 2026 (9:42 AM) y del cuaderno de referencia del portafolio. Las cifras financieras y plazos aproximados (como ~$115–$135 mdp estimados en 61 obras de 2024 en Tepehuacán de Guerrero o la fecha estimada ~22 de diciembre de 2026 en ampliaciones ambientales) se consignan tal como figuran en el dossier vigente.
+    </div>
+
+    <section aria-labelledby="sec-kpis">
+      <div class="section-header">
+        <h2 id="sec-kpis" class="display">Indicadores Clave del Corte</h2>
+        <span class="section-code mono">01 / PANORAMA EJECUTIVO</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label mono">Frentes Activos Monitoreados</div>
+          <div class="kpi-value mono">5 Ejes</div>
+          <p class="kpi-desc">Gaceta/Cartografía, Obra Pública Municipal, Cabildos y DH, Cerco Ambiental/Minero y Frente Federal/Global.</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label mono">Obras 2024 "Sin Recepcionar"</div>
+          <div class="kpi-value gold mono">61 Obras</div>
+          <p class="kpi-desc">Reconocidas ante Contraloría en oficio del 7 de diciembre (folio 130224600006426); estimación de ~$115–$135 mdp.</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label mono">Gaceta y Cartografía</div>
+          <div class="kpi-value blue mono">Entrega 24</div>
+          <p class="kpi-desc">Serie Comisiones #01 (Medio Ambiente), mapa de 84 municipios (JSON), RSS y difusión en @AZCAPLATIN; Fichas #02–#13 esta semana.</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label mono">Ventana Crítica de Plazos</div>
+          <div class="kpi-value rose mono">15 Dic – 13 Ene</div>
+          <p class="kpi-desc">Del arranque electoral local en Hidalgo (15 dic) al cierre de plazos federales/legislativos (30 dic 2026 / 13 ene 2027).</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-tablero">
+      <div class="section-header">
+        <h2 id="sec-tablero" class="display">Tablero de Seguimiento Semanal</h2>
+        <span class="section-code mono">02 / MATRIZ DE FRENTES Y VENCIMIENTOS</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Frente / Eje de Vigilancia</th>
+              <th style="width: 46%;">Último Avance Documentado</th>
+              <th style="width: 30%;">Próxima Fecha Clave / Plazo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="frente-name">Gaceta Digital y Cartografía</span>
+                <span class="mono" style="font-size:11.5px; color:var(--text-muted);">colectivoazcapaltin.github.io</span>
+              </td>
+              <td>
+                Publicada la Entrega 24 (Serie Comisiones #01: Medio Ambiente), estrenado el mapa interactivo de los 84 municipios de Hidalgo (JSON), canal RSS y difusión en Telegram (@AZCAPLATIN).
+              </td>
+              <td>
+                <span class="date-chip mono">Esta semana</span>
+                <p class="kpi-desc" style="margin-top:8px;">Liberación escalonada de las Fichas #02 a #13 de las comisiones edilicias de Tepehuacán.</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="frente-name">Obra Pública Municipal</span>
+                <span class="mono" style="font-size:11.5px; color:var(--text-muted);">Tepehuacán de Guerrero</span>
+                <span class="folio-badge mono">Folio 130224600006426</span>
+              </td>
+              <td>
+                Oficio del 7 de diciembre donde el Ayuntamiento reconoce 61 obras públicas de 2024 "Sin recepcionar" ante Contraloría (estimadas en ~$115–$135 mdp).
+              </td>
+              <td>
+                <span class="date-chip gold mono">15 de diciembre de 2026</span>
+                <p class="kpi-desc" style="margin-top:8px;">Arranque formal del Proceso Electoral Local 2026–2027 en Hidalgo.</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="frente-name">Cabildos y Derechos Humanos</span>
+                <span class="mono" style="font-size:11.5px; color:var(--text-muted);">Sierra Alta y Congreso</span>
+                <span class="folio-badge mono">Folio 130224600006326</span>
+              </td>
+              <td>
+                Comisión Edilicia de Derechos Humanos de Tepehuacán dictaminó procedente el exhorto; pendiente votación en Pleno. En Tlanchinol sigue agendado para Asamblea de diciembre.
+              </td>
+              <td>
+                <span class="date-chip gold mono">30 de diciembre de 2026</span>
+                <p class="kpi-desc" style="margin-top:8px;">Plazo límite del Congreso de Hidalgo para responder al exhorto CA-YOL-V2-EXH-003.</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="frente-name">Cerco Ambiental y Minero</span>
+                <span class="mono" style="font-size:11.5px; color:var(--text-muted);">PROFEPA, CONAGUA, Economía</span>
+                <span class="folio-badge mono">AC/CT-CONAGUA-1075/2026</span>
+                <span class="folio-badge mono">Folio 340009400307626</span>
+                <span class="folio-badge mono">SE2641960</span>
+              </td>
+              <td>
+                Oficios de prórroga confirmados en PROFEPA y CONAGUA, más recurso de revisión activo contra Secretaría de Economía.
+              </td>
+              <td>
+                <span class="date-chip mono">~22 de diciembre de 2026</span>
+                <p class="kpi-desc" style="margin-top:8px;">Vencimiento de ampliaciones de plazo ambiental (10 días hábiles).</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="frente-name">Frente Federal Indígena y Proyección Global</span>
+                <span class="mono" style="font-size:11.5px; color:var(--text-muted);">INPI, SEGOB, CJEF, Diputados, España</span>
+              </td>
+              <td>
+                Solicitudes activas en INPI, SEGOB, CJEF y Cámara de Diputados sobre la Consulta de Huejutla; candidatura del Proyecto Yolitli en evaluación en la Impact Social Cup 2026–2027 (España).
+              </td>
+              <td>
+                <span class="date-chip gold mono">30 Dic 2026 / 13 Ene 2027</span>
+                <p class="kpi-desc" style="margin-top:8px;">Vencimiento de plazos legales en dependencias federales y Congreso de la Unión.</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-visuales">
+      <div class="section-header">
+        <h2 id="sec-visuales" class="display">Visualización de Magnitudes y Calendario Operativo</h2>
+        <span class="section-code mono">03 / GRÁFICAS Y LÍNEA DE TIEMPO</span>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3 class="mono" style="font-size:14px; color:var(--accent-gold);">Estimación Financiera — 61 Obras de 2024 (Tepehuacán)</h3>
+          <div class="chart-box">
+            <canvas id="obrasChart"></canvas>
+          </div>
+          <p class="chart-caption mono">
+            Rango estimado en el dossier (~$115 mdp piso / ~$125 mdp punto medio / ~$135 mdp techo) para 61 obras reportadas como "Sin recepcionar" ante Contraloría (oficio del 7 de diciembre, folio 130224600006426).
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <h3 class="mono" style="font-size:14px; color:var(--accent-blue);">Despliegue Editorial de Comisiones (Tepehuacán)</h3>
+          <div class="chart-box">
+            <canvas id="comisionesChart"></canvas>
+          </div>
+          <p class="chart-caption mono">
+            Ficha #01 (Medio Ambiente) ya publicada en Entrega 24; Fichas #02 a #13 (12 fichas) programadas para liberación escalonada esta semana.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <h3 style="margin-bottom: 14px;">Línea de Tiempo: Cierre Reciente y Ventana Crítica (Dic 2026 – Ene 2027)</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date mono">7 de diciembre de 2026 · Hito Documental</div>
+            <div class="tl-title">Oficio del Ayuntamiento de Tepehuacán ante Contraloría (Folio 130224600006426)</div>
+            <p class="tl-desc">Reconocimiento formal de 61 obras públicas de 2024 en estatus "Sin recepcionar", con monto estimado de ~$115–$135 mdp.</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-date mono">10 de diciembre de 2026 · Corte Semanal</div>
+            <div class="tl-title">Consolidación del Tablero de Vigilancia (08:30 AM y 09:42 AM)</div>
+            <p class="tl-desc">Publicación de Entrega 24 (Comisión #01: Medio Ambiente), mapa interactivo de 84 municipios de Hidalgo (JSON), RSS y difusión en @AZCAPLATIN; liberación escalonada de Fichas #02–#13 en curso.</p>
+          </div>
+
+          <div class="tl-item upcoming">
+            <div class="tl-date mono">15 de diciembre de 2026 · Hito Político-Electoral</div>
+            <div class="tl-title">Arranque Formal del Proceso Electoral Local 2026–2027 en Hidalgo</div>
+            <p class="tl-desc">Primer corte político tras la apertura del año electoral estatal, con impacto directo en la agenda pública y la fiscalización municipal.</p>
+          </div>
+
+          <div class="tl-item upcoming">
+            <div class="tl-date mono">~22 de diciembre de 2026 · Plazo Administrativo</div>
+            <div class="tl-title">Vencimiento de Ampliaciones de Plazo Ambiental (10 días hábiles)</div>
+            <p class="tl-desc">Cierre de prórrogas confirmadas en PROFEPA y CONAGUA (AC/CT-CONAGUA-1075/2026, folio 340009400307626), en paralelo al recurso de revisión SE2641960 ante Economía.</p>
+          </div>
+
+          <div class="tl-item upcoming">
+            <div class="tl-date mono">30 de diciembre de 2026 · Doble Vencimiento Institucional</div>
+            <div class="tl-title">Respuesta del Congreso de Hidalgo y Plazos Federales/Legislativos</div>
+            <p class="tl-desc">Límite para respuesta del Congreso estatal al exhorto CA-YOL-V2-EXH-003 y primer tramo de vencimientos legales en instancias federales y Congreso de la Unión.</p>
+          </div>
+
+          <div class="tl-item upcoming">
+            <div class="tl-date mono">13 de enero de 2027 · Cierre de Ventana Federal</div>
+            <div class="tl-title">Vencimiento de Plazos en Dependencias Federales y Congreso de la Unión</div>
+            <p class="tl-desc">Cierre del horizonte legal registrado para solicitudes en INPI, SEGOB, CJEF y Cámara de Diputados vinculadas a la Consulta de Huejutla.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-lectura">
+      <div class="section-header">
+        <h2 id="sec-lectura" class="display">Lectura Socioterritorial, Archivística y de Comunicación</h2>
+        <span class="section-code mono">04 / ANÁLISIS INTEGRAL DEL CONSULTOR</span>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="panel">
+          <span class="panel-tag mono">Administración de Archivos y Trazabilidad</span>
+          <h3>Control de Folios y Cuello de Botella en Recepción</h3>
+          <ul class="clean-list">
+            <li>El reconocimiento de 61 obras de 2024 "Sin recepcionar" (folio 130224600006426) evidencia una brecha entre ejecución/reporte y cierre administrativo formal ante Contraloría.</li>
+            <li>La coexistencia de folios municipales (130224600006426, 130224600006326), ambientales/hídricos (AC/CT-CONAGUA-1075/2026, 340009400307626) y del recurso SE2641960 exige un registro unificado de fechas de notificación y cómputo de días hábiles.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <span class="panel-tag mono">Sociología Comunitaria y Territorialidad</span>
+          <h3>Asimetría Institucional y Escala Multinivel</h3>
+          <ul class="clean-list">
+            <li>La agenda abarca simultáneamente la microescala local (comisiones edilicias y obras en Tepehuacán; asamblea de Tlanchinol), la articulación regional/estatal (Sierra Alta, Congreso local, 15 de diciembre electoral) y la escala federal/internacional (INPI, SEGOB, CJEF, Diputados e Impact Social Cup en Las Rozas, Madrid).</li>
+            <li>En cabildos, el dictamen favorable de la Comisión de Derechos Humanos en Tepehuacán (folio 130224600006326) aún depende de votación en Pleno, mientras Tlanchinol mantiene su desahogo en diciembre.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <span class="panel-tag mono">Dirección de Arte y Estrategia Publicitaria</span>
+          <h3>Infraestructura Abierta y Narrativa de Próxima Semana</h3>
+          <ul class="clean-list">
+            <li>La combinación de gaceta web (colectivoazcapaltin.github.io), mapa JSON de 84 municipios, RSS y Telegram (@AZCAPLATIN) fortalece la verificabilidad pública frente a la opacidad documental.</li>
+            <li>Para la semana rumbo al 17 de diciembre, conviene acompañar la liberación de las Fichas #02–#13 con piezas visuales breves que distingan hechos ya documentados de plazos por vencer.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-vigilar">
+      <div class="section-header">
+        <h2 id="sec-vigilar" class="display">Radar Rumbo al Próximo Jueves (17 de Diciembre de 2026)</h2>
+        <span class="section-code mono">05 / PRIORIDADES DE MONITOREO</span>
+      </div>
+
+      <div class="watch-card">
+        <ul class="clean-list" style="margin-top:0;">
+          <li><strong>Banderazo electoral del 15 de diciembre:</strong> Observar el primer corte político tras el inicio oficial del Proceso Electoral Local 2026–2027 en Hidalgo y su eventual incidencia en cabildos y fiscalización.</li>
+          <li><strong>Sesiones de Cabildo de diciembre:</strong> Verificar si el Pleno de Tepehuacán somete a votación el dictamen procedente de Derechos Humanos (folio 130224600006326) y si la Asamblea de Tlanchinol desahoga el exhorto agendado.</li>
+          <li><strong>Actualización de la Impact Social Cup:</strong> Comprobar si el portal del certamen publica novedades sobre la evaluación del Proyecto Yolitli tras el encuentro en Las Rozas, Madrid.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span class="mono">Relatoría Técnica Semanal · Colectivo Azcapaltin · Corte: 10 de diciembre de 2026 (09:42 AM)</span>
+      <span class="mono">Próximo corte programado: Jueves 17 de diciembre de 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    const obrasCtx = document.getElementById('obrasChart').getContext('2d');
+    new Chart(obrasCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Estimación Mínima', 'Punto Medio', 'Estimación Máxima'],
+        datasets: [{
+          label: 'Millones de MXN (~mdp)',
+          data: [115, 125, 135],
+          backgroundColor: [
+            'rgba(96, 165, 250, 0.72)',
+            'rgba(198, 155, 58, 0.82)',
+            'rgba(57, 229, 140, 0.72)'
+          ],
+          borderColor: [
+            '#60A5FA',
+            '#C69B3A',
+            '#39E58C'
+          ],
+          borderWidth: 1.5,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: '#B8C4BE', font: { family: 'JetBrains Mono', size: 11 } }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#B8C4BE', font: { family: 'JetBrains Mono', size: 11 } },
+            grid: { color: 'rgba(242,245,243,0.06)' }
+          },
+          y: {
+            min: 90,
+            max: 145,
+            ticks: {
+              color: '#B8C4BE',
+              font: { family: 'JetBrains Mono', size: 11 },
+              callback: (v) => '$' + v + 'M'
+            },
+            grid: { color: 'rgba(242,245,243,0.08)' }
+          }
+        }
+      }
+    });
+
+    const comCtx = document.getElementById('comisionesChart').getContext('2d');
+    new Chart(comCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Ficha #01 Publicada (Entrega 24)', 'Fichas #02–#13 Programadas Esta Semana'],
+        datasets: [{
+          data: [1, 12],
+          backgroundColor: [
+            'rgba(57, 229, 140, 0.85)',
+            'rgba(96, 165, 250, 0.72)'
+          ],
+          borderColor: '#161C19',
+          borderWidth: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#B8C4BE', font: { family: 'JetBrains Mono', size: 11 }, padding: 14 }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
