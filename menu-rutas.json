@@ -8,6 +8,10 @@
       "activoEnInicio": true
     },
     {
+      "label": "Backup",
+      "href": "./backup/"
+    },
+    {
       "label": "Historial",
       "href": "./history/"
     },
