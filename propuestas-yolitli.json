@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "modelo": "Matriz Progresiva Inversa 10 Años (2026-2036)",
+    "carpeta": "proyecto-yolitli/",
+    "colectivo": "Colectivo Azcapaltin"
+  },
+  "propuestas": [
+    {
+      "id": "YOL-PROP-MOLANGO-001",
+      "claveMatriz": "AZC-YOL-v2 • BH-003 / BH-005",
+      "titulo": "Reapertura y Restitución de la Visitaduría Regional de la CDHEH en Molango de Escamilla",
+      "estadoActual": "PROPUESTA ESCALADA A EXHORTO INTERMUNICIPAL ACTIVO",
+      "porcentajeAvance": 34,
+      "horizonteAnios": 10,
+      "anioMeta": 2036,
+      "resumenPlausible": "Avance plausible del 34% (Tramo Años 2–3 de la Matriz Inversa): ya existe diagnóstico de reducción de 11 a 10 visitadurías, expediente técnico del Colectivo, exhorto intermunicipal CA-YOL-V2-EXH-002 y votación unánime de respaldo (11–0) del Cabildo de Lolotla el 10/11/2026. Falta adhesión de ayuntamientos vecinos (Tepehuacán, Xochicoatlán, Tlanchinol, Molango), acuerdo del Consejo Consultivo de la CDHEH, partida presupuestal en el Congreso de Hidalgo y apertura física con personal.",
+      "fasesInversas": [
+        {
+          "tramo": "Fase 1 (0–20%)",
+          "nombre": "Expediente Técnico y Diagnóstico de Cobertura",
+          "estado": "completada",
+          "detalle": "100% — Documentado cierre post-2023 y concentración en Zacualtipán."
+        },
+        {
+          "tramo": "Fase 2 (21–40%)",
+          "nombre": "Exhorto Intermunicipal y Acuerdos de Cabildo",
+          "estado": "activa",
+          "detalle": "70% de fase — Lolotla aprobó 11–0 (10/11/2026); en trámite Xochicoatlán y Tepehuacán."
+        },
+        {
+          "tramo": "Fase 3 (41–65%)",
+          "nombre": "Acuerdo del Consejo CDHEH y Etiquetado Presupuestal",
+          "estado": "pendiente",
+          "detalle": "0% — Requiere aprobación del Consejo Consultivo CDHEH y presupuesto estatal."
+        },
+        {
+          "tramo": "Fase 4 (66–85%)",
+          "nombre": "Reapertura Física de Sede y Atención Itinerante Serrana",
+          "estado": "pendiente",
+          "detalle": "0% — Instalación de oficina en Molango y brigadas periódicas."
+        },
+        {
+          "tramo": "Fase 5 (86–100%)",
+          "nombre": "Consolidación Decenal y Evaluación de Eficacia (2036)",
+          "estado": "pendiente",
+          "detalle": "0% — Operación estable verificada por contraloría ciudadana."
+        }
+      ],
+      "queFaltaConcreto": [
+        "Sumar al menos 3 actas de Cabildo adicionales de la Sierra Alta (Molango, Tepehuacán de Guerrero, Xochicoatlán o Tlanchinol) al exhorto CA-YOL-V2-EXH-002.",
+        "Obtener pronunciamiento formal de la Presidencia y Consejo Consultivo de la CDHEH revirtiendo la supresión de la sede Molango.",
+        "Asegurar partida presupuestal en el Presupuesto de Egresos del Estado de Hidalgo para renta, personal jurídico y movilidad serrana.",
+        "Verificar la apertura operativa de ventanilla presencial en Molango de Escamilla."
+      ],
+      "notasDesarrollo": [
+        {
+          "fecha": "2026-10-11",
+          "etapa": "Nota 01 • Diagnóstico Base (12%)",
+          "titulo": "Expediente Técnico: Impacto de la supresión de la Visitaduría de Molango en la Sierra Alta",
+          "resumen": "Se documenta la reducción de 11 a 10 visitadurías y la sobrecarga de distancia hacia Zacualtipán para comunidades indígenas y rurales.",
+          "archivo": "proyecto-yolitli/nota-molango-01-diagnostico.html"
+        },
+        {
+          "fecha": "2026-11-06",
+          "etapa": "Nota 02 • Escalamiento a Exhorto (22%)",
+          "titulo": "Emisión del Exhorto Intermunicipal CA-YOL-V2-EXH-002 y requerimiento en Xochicoatlán (Folio 130226300002426)",
+          "resumen": "La propuesta ciudadana transita formalmente a exhorto intermunicipal dirigido a los cabildos de la región.",
+          "archivo": "proyecto-yolitli/nota-molango-02-exhorto.html"
+        },
+        {
+          "fecha": "2026-11-10",
+          "etapa": "Nota 03 • Primer Respaldo Unánime de Cabildo (34%)",
+          "titulo": "Cabildo de Lolotla aprueba 11–0 respaldar la restitución de la Visitaduría en Molango (Folio 130221900002826)",
+          "resumen": "En la 53ª Sesión Ordinaria, el Ayuntamiento de Lolotla se allana por unanimidad a la petición de restitución ante la CDHEH.",
+          "archivo": "proyecto-yolitli/nota-molango-03-cabildo-lolotla.html"
+        }
+      ]
+    }
+  ]
+}

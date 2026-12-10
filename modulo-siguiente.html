@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto YOLITLI — Visor Progresivo de Propuestas (Horizonte 10 Años)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0A0C0B;
+      --bg-panel: #111513;
+      --bg-card: #161B18;
+      --ink-light: #F4F1EA;
+      --ink-muted: #A7B0AA;
+      --yolitli: #1B3B2B;
+      --yolitli-bright: #39E58C;
+      --gold: #C69B3A;
+      --blue-info: #60A5FA;
+      --border-dark: rgba(198, 155, 58, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.65;
+    }
+
+    header.top-yolitli {
+      background: radial-gradient(circle at top, #182720 0%, #0A0C0B 78%);
+      border-bottom: 2px solid var(--gold);
+      padding: 2rem 1.5rem;
+    }
+    .header-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand-box img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: #0D110F;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.65rem, 3.4vw, 2.5rem);
+      color: var(--ink-light);
+    }
+    .acciones-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .btn-nav {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-decoration: none;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.5rem 0.9rem;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .btn-nav:hover {
+      background: var(--gold);
+      color: #0A0C0B;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Explicación metodológica: Matriz Progresiva Inversa 10 Años */
+    .panel-metodologia {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-left: 4px solid var(--yolitli-bright);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+    .panel-metodologia h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .panel-metodologia p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    .escala-10-anios {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+    }
+    .hito-escala {
+      background: var(--bg-card);
+      border: 1px solid rgba(198, 155, 58, 0.22);
+      border-radius: 4px;
+      padding: 0.65rem;
+    }
+    .hito-escala strong { color: var(--yolitli-bright); display: block; }
+
+    /* Tarjeta de Caso / Propuesta en Seguimiento */
+    .tarjeta-propuesta {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-top: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .cabecera-propuesta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      margin-bottom: 0.45rem;
+    }
+    .badge {
+      padding: 0.16rem 0.5rem;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .b-exhorto { background: rgba(198, 155, 58, 0.22); color: #F5C96B; border: 1px solid #C69B3A; }
+    .b-matriz { background: #18211C; color: #D1DBD5; border: 1px solid #33423A; }
+    .b-horizonte { background: rgba(57, 229, 140, 0.14); color: #39E58C; border: 1px solid #39E58C; }
+
+    .marcador-avance {
+      background: #0B0E0C;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 0.85rem 1.15rem;
+      min-width: 240px;
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .porcentaje-grande {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--yolitli-bright);
+      line-height: 1.1;
+    }
+    .brecha-restante {
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-top: 0.25rem;
+    }
+
+    /* Barra visual de progreso segmentada en 10 años / 5 fases */
+    .barra-contenedor {
+      background: #090C0A;
+      border: 1px solid #26302B;
+      border-radius: 6px;
+      padding: 1rem;
+    }
+    .barra-track {
+      width: 100%;
+      height: 16px;
+      background: #1A211E;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .barra-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1B3B2B 0%, #39E58C 75%, #C69B3A 100%);
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+    .fases-grid {
+      margin-top: 0.9rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+    .fase-item {
+      background: #141916;
+      border: 1px solid #252E29;
+      border-radius: 4px;
+      padding: 0.6rem;
+    }
+    .fase-item.completada { border-left: 3px solid #39E58C; }
+    .fase-item.activa { border-left: 3px solid #C69B3A; background: #191E1A; }
+    .fase-item.pendiente { opacity: 0.68; border-left: 3px solid #4B5563; }
+
+    /* Bitácora cronológica de notas subsecuentes */
+    .bitacora-notas {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .bitacora-notas h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--ink-light);
+    }
+    .nota-paso {
+      background: var(--bg-card);
+      border-left: 3px solid var(--gold);
+      padding: 0.85rem 1rem;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .nota-paso-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--gold);
+    }
+    .nota-paso a {
+      color: var(--ink-light);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .nota-paso a:hover { color: var(--yolitli-bright); text-decoration: underline; }
+    .nota-paso p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      border-top: 1px solid #1E2522;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-yolitli">
+    <div class="header-wrap">
+      <div class="brand-box">
+        <img src="inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" />
+        <div>
+          <div class="kicker">Módulo Creciente 03 • Carpeta proyecto-yolitli/</div>
+          <h1>Visor Progresivo de Propuestas — Matriz Inversa 10 Años</h1>
+        </div>
+      </div>
+      <div class="acciones-header">
+        <a class="btn-nav" href="gallery.html">← Volver a Gallery</a>
+        <a class="btn-nav" href="maps.html">Ver Maps (1 km)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- METODOLOGÍA DE MEDICIÓN PLAUSIBLE (MATRIZ PROGRESIVA INVERSA 10 AÑOS) -->
+    <section class="panel-metodologia">
+      <h2>¿Cómo se mide el avance plausible en Proyecto YOLITLI (2026–2036)?</h2>
+      <p>
+        Bajo la <strong>Matriz Progresiva Inversa a 10 años</strong>, partimos del estado objetivo cumplido (<strong>100% — Año 10 / 2036</strong>) y descontamos hacia atrás los requisitos técnicos, jurídicos, presupuestales y comunitarios indispensables. Así, cada nota publicada en <code>proyecto-yolitli/</code> mueve un indicador verificable y muestra con realismo <strong>qué falta y cuánto falta</strong> hasta la conclusión.
+      </p>
+      <div class="escala-10-anios">
+        <div class="hito-escala"><strong>0% – 20% • Año 1 (2026–2027)</strong>Diagnóstico territorial, fundamentación jurídica y radicación formal de propuesta/exhorto.</div>
+        <div class="hito-escala"><strong>21% – 40% • Años 2–3 (2027–2029)</strong>Respaldo intermunicipal, acuerdos de Cabildo, mesas técnicas y vinculación estatal/federal.</div>
+        <div class="hito-escala"><strong>41% – 65% • Años 4–6 (2029–2032)</strong>Asignación presupuestal oficial, decreto/acuerdo administrativo e instalación operativa.</div>
+        <div class="hito-escala"><strong>66% – 85% • Años 7–8 (2032–2034)</strong>Operación continua en territorio, auditoría ciudadana y ampliación de cobertura serrana.</div>
+        <div class="hito-escala"><strong>86% – 100% • Años 9–10 (2034–2036)</strong>Consolidación institucional irreversible, evaluación decenal y cierre de expediente.</div>
+      </div>
+    </section>
+
+    <!-- CONTENEDOR DINÁMICO DE PROPUESTAS (CARGA DESDE proyecto-yolitli/ + JSON) -->
+    <div id="contenedor-propuestas-yolitli"></div>
+  </main>
+
+  <footer>
+    Colectivo Azcapaltin • Proyecto YOLITLI • Carpeta proyecto-yolitli/ — Licencia CC BY-NC-SA 4.0
+  </footer>
+
+  <script>
+    const REPO_OWNER = "colectivoazcapaltin";
+    const REPO_NAME = "expediente-sierra-alta";
+    const REPO_BRANCH = "main";
+
+    // Caso piloto real basado en expedientes del repositorio: Reapertura de la Visitaduría Regional de la CDHEH en Molango
+    const PROPUESTAS_BASE = [
+      {
+        id: "YOL-PROP-MOLANGO-001",
+        claveMatriz: "AZC-YOL-v2 • BH-003 / BH-005",
+        titulo: "Reapertura y Restitución de la Visitaduría Regional de la CDHEH en Molango de Escamilla",
+        estadoActual: "PROPUESTA ESCALADA A EXHORTO INTERMUNICIPAL ACTIVO",
+        porcentajeAvance: 34,
+        horizonteAnios: 10,
+        anioMeta: 2036,
+        resumenPlausible: "Avance plausible del 34% (Tramo Años 2–3 de la Matriz Inversa): ya existe diagnóstico de reducción de 11 a 10 visitadurías, expediente técnico del Colectivo, exhorto intermunicipal CA-YOL-V2-EXH-002 y votación unánime de respaldo (11–0) del Cabildo de Lolotla el 10/11/2026. Falta adhesión de ayuntamientos vecinos (Tepehuacán, Xochicoatlán, Tlanchinol, Molango), acuerdo del Consejo Consultivo de la CDHEH, partida presupuestal en el Congreso de Hidalgo y apertura física con personal.",
+        fasesInversas: [
+          { tramo: "Fase 1 (0–20%)", nombre: "Expediente Técnico y Diagnóstico de Cobertura", estado: "completada", detalle: "100% — Documentado cierre post-2023 y concentración en Zacualtipán." },
+          { tramo: "Fase 2 (21–40%)", nombre: "Exhorto Intermunicipal y Acuerdos de Cabildo", estado: "activa", detalle: "70% de fase — Lolotla aprobó 11–0 (10/11/2026); en trámite Xochicoatlán y Tepehuacán." },
+          { tramo: "Fase 3 (41–65%)", nombre: "Acuerdo del Consejo CDHEH y Etiquetado Presupuestal", estado: "pendiente", detalle: "0% — Requiere aprobación del Consejo Consultivo CDHEH y presupuesto estatal." },
+          { tramo: "Fase 4 (66–85%)", nombre: "Reapertura Física de Sede y Atención Itinerante Serrana", estado: "pendiente", detalle: "0% — Instalación de oficina en Molango y brigadas periódicas." },
+          { tramo: "Fase 5 (86–100%)", nombre: "Consolidación Decenal y Evaluación de Eficacia (2036)", estado: "pendiente", detalle: "0% — Operación estable verificada por contraloría ciudadana." }
+        ],
+        queFaltaConcreto: [
+          "Sumar al menos 3 actas de Cabildo adicionales de la Sierra Alta (Molango, Tepehuacán de Guerrero, Xochicoatlán o Tlanchinol) al exhorto CA-YOL-V2-EXH-002.",
+          "Obtener pronunciamiento formal de la Presidencia y Consejo Consultivo de la CDHEH revirtiendo la supresión de la sede Molango.",
+          "Asegurar partida presupuestal en el Presupuesto de Egresos del Estado de Hidalgo para renta, personal jurídico y movilidad serrana.",
+          "Verificar la apertura operativa de ventanilla presencial en Molango de Escamilla."
+        ],
+        notasDesarrollo: [
+          {
+            fecha: "2026-10-11",
+            etapa: "Nota 01 • Diagnóstico Base (12%)",
+            titulo: "Expediente Técnico: Impacto de la supresión de la Visitaduría de Molango en la Sierra Alta",
+            resumen: "Se documenta la reducción de 11 a 10 visitadurías y la sobrecarga de distancia hacia Zacualtipán para comunidades indígenas y rurales.",
+            archivo: "proyecto-yolitli/nota-molango-01-diagnostico.html"
+          },
+          {
+            fecha: "2026-11-06",
+            etapa: "Nota 02 • Escalamiento a Exhorto (22%)",
+            titulo: "Emisión del Exhorto Intermunicipal CA-YOL-V2-EXH-002 y requerimiento en Xochicoatlán (Folio 130226300002426)",
+            resumen: "La propuesta ciudadana transita formalmente a exhorto intermunicipal dirigido a los cabildos de la región.",
+            archivo: "proyecto-yolitli/nota-molango-02-exhorto.html"
+          },
+          {
+            fecha: "2026-11-10",
+            etapa: "Nota 03 • Primer Respaldo Unánime de Cabildo (34%)",
+            titulo: "Cabildo de Lolotla aprueba 11–0 respaldar la restitución de la Visitaduría en Molango (Folio 130221900002826)",
+            resumen: "En la 53ª Sesión Ordinaria, el Ayuntamiento de Lolotla se allana por unanimidad a la petición de restitución ante la CDHEH.",
+            archivo: "proyecto-yolitli/nota-molango-03-cabildo-lolotla.html"
+          }
+        ]
+      }
+    ];
+
+    function renderizarPropuestas(lista) {
+      const contenedor = document.getElementById("contenedor-propuestas-yolitli");
+      if (!contenedor) return;
+
+      contenedor.innerHTML = lista.map(p => {
+        const faltante = Math.max(0, 100 - p.porcentajeAvance);
+        return `
+          <article class="tarjeta-propuesta">
+            <div class="cabecera-propuesta">
+              <div style="max-width:740px;">
+                <div class="badges">
+                  <span class="badge b-exhorto">${p.estadoActual}</span>
+                  <span class="badge b-matriz">${p.claveMatriz}</span>
+                  <span class="badge b-horizonte">Horizonte: ${p.horizonteAnios} años (Meta ${p.anioMeta})</span>
+                </div>
+                <h2 style="font-family:'Playfair Display', Georgia, serif; font-size:1.55rem; color:#F4F1EA;">${p.titulo}</h2>
+                <p style="font-size:0.9rem; color:#A7B0AA; margin-top:0.5rem;">${p.resumenPlausible}</p>
+              </div>
+
+              <div class="marcador-avance">
+                <div style="font-size:0.7rem; color:#A7B0AA; text-transform:uppercase;">Avance Plausible</div>
+                <div class="porcentaje-grande">${p.porcentajeAvance}%</div>
+                <div class="brecha-restante">Brecha restante: ${faltante}%</div>
+              </div>
+            </div>
+
+            <div class="barra-contenedor">
+              <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:#A7B0AA; margin-bottom:0.45rem;">
+                <span>Inicio (0% • 2026)</span>
+                <span>Avance actual: ${p.porcentajeAvance}%</span>
+                <span>Conclusión Matriz Inversa (100% • ${p.anioMeta})</span>
+              </div>
+              <div class="barra-track">
+                <div class="barra-fill" style="width:${p.porcentajeAvance}%;"></div>
+              </div>
+
+              <div class="fases-grid">
+                ${p.fasesInversas.map(f => `
+                  <div class="fase-item ${f.estado}">
+                    <div style="color:#C69B3A; font-weight:700;">${f.tramo}</div>
+                    <div style="color:#F4F1EA; margin:0.2rem 0;">${f.nombre}</div>
+                    <div style="color:#A7B0AA;">${f.detalle}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div style="background:#161B18; border:1px solid rgba(198,155,58,0.25); border-radius:5px; padding:1rem;">
+              <strong style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#C69B3A; text-transform:uppercase;">
+                ¿Qué falta exactamente para cerrar el ${faltante}% restante?
+              </strong>
+              <ul style="margin-top:0.55rem; padding-left:1.25rem; font-size:0.86rem; color:#E5ECE8; display:flex; flex-direction:column; gap:0.35rem;">
+                ${p.queFaltaConcreto.map(q => `<li>${q}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="bitacora-notas">
+              <h3>Bitácora de Notas Sofisticadas de Desarrollo (carpeta <code>proyecto-yolitli/</code>)</h3>
+              ${p.notasDesarrollo.map(n => `
+                <div class="nota-paso">
+                  <div class="nota-paso-top">
+                    <span>${n.fecha} • ${n.etapa}</span>
+                    <span>Archivo: ${n.archivo}</span>
+                  </div>
+                  <a href="${n.archivo}">${n.titulo}</a>
+                  <p>${n.resumen}</p>
+                </div>
+              `).join("")}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function cargarNotasProyectoYolitli() {
+      let listaFinal = [...PROPUESTAS_BASE];
+      try {
+        // 1. Si existe proyecto-yolitli/propuestas-yolitli.json lo toma como fuente maestra
+        const rJson = await fetch("proyecto-yolitli/propuestas-yolitli.json", { cache: "no-store" });
+        if (rJson.ok) {
+          const data = await rJson.json();
+          if (Array.isArray(data.propuestas) && data.propuestas.length) {
+            listaFinal = data.propuestas;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        // 2. Escanea archivos HTML adicionales subidos a proyecto-yolitli/ en GitHub
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/proyecto-yolitli?ref=${REPO_BRANCH}`;
+        const resp = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } });
+        if (resp.ok) {
+          const files = await resp.json();
+          const htmlFiles = Array.isArray(files)
+            ? files.filter(f => f.type === "file" && f.name.endsWith(".html"))
+            : [];
+          if (htmlFiles.length && listaFinal[0]) {
+            const yaRegistrados = new Set(listaFinal[0].notasDesarrollo.map(n => n.archivo));
+            htmlFiles.forEach(f => {
+              const ruta = `proyecto-yolitli/${f.name}`;
+              if (!yaRegistrados.has(ruta)) {
+                listaFinal[0].notasDesarrollo.push({
+                  fecha: "2026-12-10",
+                  etapa: "Nota detectada en proyecto-yolitli/",
+                  titulo: f.name,
+                  resumen: "Documento HTML detectado automáticamente en la carpeta proyecto-yolitli/ del repositorio.",
+                  archivo: ruta
+                });
+              }
+            });
+          }
+        }
+      } catch (_) {}
+
+      renderizarPropuestas(listaFinal);
+    }
+
+    cargarNotasProyectoYolitli();
+  </script>
+</body>
+</html>
