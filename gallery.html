@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colectivo Azcapaltin • Proyecto YOLITLI — Ejes y Módulos del Expediente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0A0C0B;
+      --bg-panel: #111513;
+      --bg-card: #161C18;
+      --ink-light: #F4F1EA;
+      --ink-muted: #B4BEB8;
+      --yolitli-bright: #39E58C;
+      --gold: #C69B3A;
+      --gold-soft: rgba(198, 155, 58, 0.28);
+      --border-subtle: rgba(244, 241, 234, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.68;
+    }
+
+    /* Barra RSS pausada y de ritmo pausado (72s por ciclo) */
+    .rss-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #0D120F;
+      border-bottom: 1px solid var(--gold-soft);
+      padding: 0.45rem 1rem;
+      overflow: hidden;
+    }
+    .rss-badge {
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0A0C0B;
+      background: var(--gold);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+    }
+    .rss-toggle {
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--yolitli-bright);
+      background: rgba(57, 229, 140, 0.1);
+      border: 1px solid rgba(57, 229, 140, 0.35);
+      border-radius: 3px;
+      padding: 0.2rem 0.55rem;
+      cursor: pointer;
+    }
+    .rss-toggle:hover {
+      background: rgba(57, 229, 140, 0.2);
+    }
+    .rss-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .rss-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.2rem;
+      animation: rss-desplazamiento 72s linear infinite;
+      will-change: transform;
+    }
+    .rss-bar:hover .rss-track,
+    .rss-bar.pausado .rss-track {
+      animation-play-state: paused;
+    }
+    @keyframes rss-desplazamiento {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .rss-item {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+    .rss-num {
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 0.35rem;
+    }
+
+    /* Encabezado editorial */
+    header.hero {
+      background: radial-gradient(circle at top, #182820 0%, #0A0C0B 75%);
+      border-bottom: 2px solid var(--gold);
+      padding: 2rem 1.5rem 2.2rem;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .brand img {
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 2px solid var(--gold); background: #0D110F; padding: 4px; object-fit: contain;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yolitli-bright);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .nav-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-decoration: none;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.42rem 0.85rem;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover { background: var(--gold); color: #0A0C0B; font-weight: 700; }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      color: var(--ink-light);
+      margin-bottom: 0.45rem;
+    }
+    .lead {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      max-width: 900px;
+    }
+
+    /* Cuadrícula de 3 módulos con nuevos titulares editoriales */
+    main { padding: 2.2rem 1.5rem 4rem; }
+    .grid-modulos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
+    }
+    article.modulo-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--gold-soft);
+      border-top: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+    article.modulo-card.destacado {
+      border-top-color: var(--yolitli-bright);
+    }
+    .modulo-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    article.modulo-card.destacado .modulo-tag {
+      color: var(--yolitli-bright);
+    }
+    .modulo-titulo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32rem;
+      line-height: 1.28;
+      color: var(--ink-light);
+      margin-bottom: 0.55rem;
+    }
+    .modulo-desc {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.85rem;
+    }
+    .modulo-lista {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .modulo-lista strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+    }
+    .modulo-lista ul {
+      padding-left: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .btn-modulo {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.72rem 1rem;
+      border-radius: 4px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: rgba(198, 155, 58, 0.08);
+      transition: all 0.2s ease;
+    }
+    .btn-modulo:hover {
+      background: var(--gold);
+      color: #0A0C0B;
+    }
+    .btn-modulo.primario {
+      border-color: var(--yolitli-bright);
+      color: #0A0C0B;
+      background: var(--yolitli-bright);
+    }
+    .btn-modulo.primario:hover {
+      background: #52f09e;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.6rem 1.5rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="rss-bar" id="barraRss" role="region" aria-label="Bitácora en cinta RSS">
+    <span class="rss-badge">BITÁCORA • RSS</span>
+    <button type="button" class="rss-toggle" id="btnPausaRss" aria-pressed="false">Pausar cinta</button>
+    <div class="rss-viewport">
+      <div class="rss-track" id="cintaRss">
+        <span class="rss-item"><span class="rss-num">19</span>Respaldo de cabildos a Visitaduría en Molango y gestión legislativa</span>
+        <span class="rss-item"><span class="rss-num">20</span>Hechos del 14 de noviembre, Causa Penal 1634/2026 y CNDH/CDHEH</span>
+        <span class="rss-item"><span class="rss-num">21</span>Reserva de siete obras FAISMUN 2024 y cierre en Lolotla</span>
+        <span class="rss-item"><span class="rss-num">22</span>Seguimiento intermunicipal y trazabilidad en Proyecto YOLITLI</span>
+        <!-- Duplicado para desplazamiento continuo sin salto -->
+        <span class="rss-item"><span class="rss-num">19</span>Respaldo de cabildos a Visitaduría en Molango y gestión legislativa</span>
+        <span class="rss-item"><span class="rss-num">20</span>Hechos del 14 de noviembre, Causa Penal 1634/2026 y CNDH/CDHEH</span>
+        <span class="rss-item"><span class="rss-num">21</span>Reserva de siete obras FAISMUN 2024 y cierre en Lolotla</span>
+        <span class="rss-item"><span class="rss-num">22</span>Seguimiento intermunicipal y trazabilidad en Proyecto YOLITLI</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="top-nav">
+        <div class="brand">
+          <img src="inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" />
+          <div>
+            <div class="eyebrow">Colectivo Azcapaltin • Proyecto YOLITLI</div>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:#B4BEB8;">
+              Expediente Sierra Alta • Acceso a Módulos de Trabajo
+            </div>
+          </div>
+        </div>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="maps.html">Territorio y Radios</a>
+          <a href="modulo-siguiente.html">Propuestas y Notas</a>
+        </nav>
+      </div>
+
+      <h1>Territorio, Archivo Vivo y Ruta de Propuestas</h1>
+      <p class="lead">
+        Tres puertas de entrada complementarias para explorar el mapa de actores en la Sierra Alta, consultar el acervo documental y seguir el avance plausible de las propuestas en <strong>proyecto-yolitli/</strong>.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid-modulos" aria-label="Módulos del portafolio">
+      <!-- Módulo 01 -->
+      <article class="modulo-card">
+        <div>
+          <div class="modulo-tag">Eje 01 • Geografía y Actores</div>
+          <h2 class="modulo-titulo">Mapa Vivo de la Sierra Alta y Puntos de Atención (1 km)</h2>
+          <p class="modulo-desc">
+            Visualización cartográfica en modo oscuro con radios de referencia de 1 km alrededor de los ayuntamientos, organismos de derechos humanos y actores clave registrados en el expediente.
+          </p>
+          <div class="modulo-lista">
+            <strong>9 puntos de referencia registrados en maps.html:</strong>
+            <ul>
+              <li>Ayuntamiento de Tepehuacán de Guerrero</li>
+              <li>CNDH y CDHEH</li>
+              <li>ITAIH / Contraloría Estatal</li>
+              <li>Ayuntamientos de Lolotla y Xochicoatlán</li>
+              <li>Visitaduría / Molango, CONAPRED y Compañía Minera Autlán</li>
+            </ul>
+          </div>
+        </div>
+        <a class="btn-modulo" href="maps.html">Explorar Mapa y Radios (1 km)</a>
+      </article>
+
+      <!-- Módulo 02 -->
+      <article class="modulo-card">
+        <div>
+          <div class="modulo-tag">Eje 02 • Memoria y Expedientes</div>
+          <h2 class="modulo-titulo">Archivo Abierto: Exhortos, Actas y Folios PNT</h2>
+          <p class="modulo-desc">
+            Repositorio organizado por clave (<code>ex-</code> / <code>proj-</code> / <code>prop-</code>) para revisar expedientes técnicos, normativa interna del colectivo y respuestas de transparencia sin editar HTML.
+          </p>
+          <div class="modulo-lista">
+            <strong>Tres frentes documentales activos:</strong>
+            <ul>
+              <li>Proyectos, Propuestas y Exhortos (<code>inventario/proyectos/</code>)</li>
+              <li>Documentos del Colectivo (Constitución, Reglamentos, Actas)</li>
+              <li>Biblioteca de PDFs y Folios PNT (<code>inventario/PDF_consult/</code>)</li>
+            </ul>
+          </div>
+        </div>
+        <a class="btn-modulo" href="#archivo-abierto">Abrir Archivo y Folios</a>
+      </article>
+
+      <!-- Módulo 03 -->
+      <article class="modulo-card destacado">
+        <div>
+          <div class="modulo-tag">Eje 03 • Avance Decenal y Bitácora</div>
+          <h2 class="modulo-titulo">Ruta de Propuestas YOLITLI (2026–2036) y Notas por Título</h2>
+          <p class="modulo-desc">
+            Visor de avance plausible con la Matriz Progresiva Inversa a 10 años, brecha pendiente y listado de notas de desarrollo en <code>proyecto-yolitli/</code> ordenadas por título legible.
+          </p>
+          <div class="modulo-lista">
+            <strong>Caso piloto activo — Molango (34% avance / 66% brecha):</strong>
+            <ul>
+              <li>Exhorto intermunicipal CA-YOL-V2-EXH-002 en seguimiento</li>
+              <li>Acuerdos de cabildo en Lolotla (11–0) y Xochicoatlán</li>
+              <li>Bitácora de notas con lectura directa por título</li>
+            </ul>
+          </div>
+        </div>
+        <a class="btn-modulo primario" href="modulo-siguiente.html">Entrar a Propuestas y Notas</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Colectivo Azcapaltin • Proyecto YOLITLI • Ciudad Iconnical — Licencia CC BY-NC-SA 4.0
+  </footer>
+
+  <script>
+    const barraRss = document.getElementById("barraRss");
+    const btnPausaRss = document.getElementById("btnPausaRss");
+    btnPausaRss.addEventListener("click", () => {
+      const pausado = barraRss.classList.toggle("pausado");
+      btnPausaRss.setAttribute("aria-pressed", String(pausado));
+      btnPausaRss.textContent = pausado ? "Reanudar cinta" : "Pausar cinta";
+    });
+  </script>
+</body>
+</html>
