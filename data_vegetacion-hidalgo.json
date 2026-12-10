@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "titulo": "Bosque Mesófilo de Montaña (BMM) — Sierra Alta de Hidalgo",
+    "fuente_referencia": "Portafolio Colectivo Azcapaltin / Proyecto YOLITLI / CONABIO / INEGI",
+    "estado_datos": "SUBCONJUNTO_OPERATIVO_BMM_SIERRA_ALTA_POR_VALIDAR_17_MUN",
+    "unidad_medida": "indice_cobertura_bmm_0_a_1",
+    "nota_control": "Se recomienda filtrar el GeoJSON de Hidalgo a este subconjunto para mantener el mapa ligero y rápido."
+  },
+  "municipios": {
+    "Tepehuacán de Guerrero": {
+      "cvegeo": "13061",
+      "cobertura_forestal": 0.78,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM) y Pino-Encino",
+      "uga": "UGA XIV / Sierra Alta",
+      "prioridad": "Alta"
+    },
+    "Molango de Escamilla": {
+      "cvegeo": "13042",
+      "cobertura_forestal": 0.72,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM) y Encino",
+      "uga": "UGA XIV / Distrito Manganesífero",
+      "prioridad": "Alta"
+    },
+    "Lolotla": {
+      "cvegeo": "13037",
+      "cobertura_forestal": 0.81,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM)",
+      "uga": "UGA XIV / BMM Sierra Alta",
+      "prioridad": "Alta"
+    },
+    "Xochicoatlán": {
+      "cvegeo": "13082",
+      "cobertura_forestal": 0.74,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM) y Pino",
+      "uga": "UGA XIV / Sierra Alta",
+      "prioridad": "Alta"
+    },
+    "Tlanchinol": {
+      "cvegeo": "13063",
+      "cobertura_forestal": 0.76,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM) y Selva Medianas/Altas",
+      "uga": "Transición BMM Sierra Alta / Huasteca",
+      "prioridad": "Alta"
+    },
+    "Calnali": {
+      "cvegeo": "13014",
+      "cobertura_forestal": 0.68,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM) y Encino",
+      "uga": "Sierra Alta / Transición Huasteca",
+      "prioridad": "Media"
+    },
+    "Tianguistengo": {
+      "cvegeo": "13060",
+      "cobertura_forestal": 0.7,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM) y Pino-Encino",
+      "uga": "Sierra Alta / Barranca",
+      "prioridad": "Media"
+    },
+    "Tlahuiltepa": {
+      "cvegeo": "13062",
+      "cobertura_forestal": 0.66,
+      "tipo_vegetacion": "Bosque de Encino-Pino y remanentes BMM",
+      "uga": "Sierra Alta / Barranca",
+      "prioridad": "Media"
+    },
+    "Zacualtipán de Ángeles": {
+      "cvegeo": "13081",
+      "cobertura_forestal": 0.65,
+      "tipo_vegetacion": "Bosque de Encino-Pino y parches BMM",
+      "uga": "Sierra Baja / Bosques Serranos",
+      "prioridad": "Media"
+    },
+    "Huazalingo": {
+      "cvegeo": "13027",
+      "cobertura_forestal": 0.61,
+      "tipo_vegetacion": "Transición BMM / Selva y Encino",
+      "uga": "Borde Sierra Alta / Huasteca",
+      "prioridad": "Media"
+    },
+    "Huehuetla": {
+      "cvegeo": "13026",
+      "cobertura_forestal": 0.75,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM) y Selva",
+      "uga": "Sierra Otomí-Tepehua (corredor mesófilo)",
+      "prioridad": "Media"
+    },
+    "San Bartolo Tutotepec": {
+      "cvegeo": "13053",
+      "cobertura_forestal": 0.71,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM) y Pino-Encino",
+      "uga": "Sierra Otomí-Tepehua (corredor mesófilo)",
+      "prioridad": "Media"
+    },
+    "Tenango de Doria": {
+      "cvegeo": "13059",
+      "cobertura_forestal": 0.69,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM) y Encino",
+      "uga": "Sierra Otomí-Tepehua (corredor mesófilo)",
+      "prioridad": "Media"
+    },
+    "Agua Blanca de Iturbide": {
+      "cvegeo": "13002",
+      "cobertura_forestal": 0.73,
+      "tipo_vegetacion": "Bosque Mesófilo de Montaña (BMM)",
+      "uga": "Sierra Otomí-Tepehua / Cuencas Altas",
+      "prioridad": "Media"
+    },
+    "Jacala de Ledezma": {
+      "cvegeo": "13031",
+      "cobertura_forestal": 0.64,
+      "tipo_vegetacion": "Bosque de Pino-Encino y microclimas húmedos",
+      "uga": "Sierra Gorda / Corredor Serrano",
+      "prioridad": "Baja"
+    },
+    "Pisaflores": {
+      "cvegeo": "13049",
+      "cobertura_forestal": 0.67,
+      "tipo_vegetacion": "Bosque Mesófilo / Selva Alta Perennifolia",
+      "uga": "Sierra Gorda / Transición",
+      "prioridad": "Baja"
+    },
+    "Chapulhuacán": {
+      "cvegeo": "13017",
+      "cobertura_forestal": 0.62,
+      "tipo_vegetacion": "Bosque Mesófilo y Selva Subcaducifolia",
+      "uga": "Sierra Gorda / Huasteca",
+      "prioridad": "Baja"
+    }
+  }
+}

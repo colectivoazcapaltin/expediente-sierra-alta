@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maps Hidalgo (Capas Municipales + Radios 1 km) — Colectivo Azcapaltin</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070908;
+      color: #F4F1EA;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    header {
+      background: #0E1310;
+      border-bottom: 2px solid #C69B3A;
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #C69B3A;
+      background: #F7F5F0;
+      padding: 2px;
+      object-fit: contain;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.3rem;
+      color: #F4F1EA;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .volver {
+      color: #C69B3A;
+      text-decoration: none;
+      border: 1px solid #C69B3A;
+      padding: 0.42rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      transition: 0.2s;
+    }
+    .volver:hover {
+      background: #C69B3A;
+      color: #070908;
+      font-weight: 700;
+    }
+    .layout-mapa {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      min-height: calc(100vh - 80px);
+    }
+    #mapa-hidalgo-1km {
+      width: 100%;
+      height: 100%;
+      min-height: 580px;
+      background: #050706;
+    }
+    aside {
+      background: #0D110F;
+      border-left: 1px solid rgba(198, 155, 58, 0.3);
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .bloque-panel {
+      background: #121815;
+      border: 1px solid rgba(198, 155, 58, 0.28);
+      border-radius: 4px;
+      padding: 0.85rem;
+    }
+    .panel-titulo {
+      color: #C69B3A;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid rgba(198, 155, 58, 0.22);
+      padding-bottom: 0.35rem;
+    }
+    .leyenda-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      margin-bottom: 0.35rem;
+      color: #E2DFD7;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #C69B3A;
+      display: inline-block;
+      shrink: 0;
+    }
+    .tarjeta-inst {
+      background: #141A17;
+      border: 1px solid rgba(57, 229, 140, 0.22);
+      border-radius: 4px;
+      padding: 0.7rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tarjeta-inst:hover {
+      border-color: #C69B3A;
+      background: #19211D;
+    }
+    .tarjeta-inst strong { color: #39E58C; display: block; margin-bottom: 0.2rem; }
+    .etiqueta-punto {
+      background: rgba(11, 14, 12, 0.9);
+      color: #F4F1EA;
+      border: 1px solid #C69B3A;
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .nota-link {
+      display: block;
+      color: #39E58C;
+      text-decoration: none;
+      font-size: 0.72rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.12);
+    }
+    .nota-link:hover { text-decoration: underline; }
+    .estado-carga {
+      font-size: 0.7rem;
+      color: #A7B0AA;
+      margin-top: 0.35rem;
+    }
+    @media (max-width: 900px) {
+      .layout-mapa { grid-template-columns: 1fr; }
+      #mapa-hidalgo-1km { min-height: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" onerror="this.style.display='none'" />
+      <div>
+        <h1>Maps Hidalgo • Polígonos Municipales + Radios de 1 km</h1>
+        <div style="font-size:0.72rem; color:#A7B0AA;">Enfoque Bosque Mesófilo / Sierra Alta (subconjunto ligero) sincronizadas con RSS/Sitemap • Sin API key</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="volver" href="index.html">← Portada</a>
+      <a class="volver" href="gallery.html">Galería / Módulos</a>
+    </div>
+  </header>
+
+  <div class="layout-mapa">
+    <div id="mapa-hidalgo-1km"></div>
+    <aside>
+      <!-- Leyenda de 5 categorías sincronizada con index.html y menu.html -->
+      <div class="bloque-panel">
+        <div class="panel-titulo">Simbología Municipal (5 Categorías)</div>
+        <div class="leyenda-item"><span class="swatch" style="background:#3F3F46;"></span> Cat. 1 (0 notas): Sin mención en archivo</div>
+        <div class="leyenda-item"><span class="swatch" style="background:#0369A1;"></span> Cat. 2 (1 nota): Mención inicial</div>
+        <div class="leyenda-item"><span class="swatch" style="background:#D97706;"></span> Cat. 3 (2 notas): Seguimiento abierto</div>
+        <div class="leyenda-item"><span class="swatch" style="background:#059669;"></span> Cat. 4 (3–5 notas): Vigilancia activa</div>
+        <div class="leyenda-item"><span class="swatch" style="background:#39E58C;"></span> Cat. 5 (6+ notas): Foco prioritario</div>
+        <div id="estado-geojson" class="estado-carga">Cargando límites municipales de Hidalgo (INEGI / mapasimbb)...</div>
+      </div>
+
+      <!-- Detalle del municipio seleccionado al hacer clic en el mapa -->
+      <div class="bloque-panel">
+        <div class="panel-titulo">Expediente del Municipio Seleccionado</div>
+        <div id="mun-sel-nombre" style="font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; color:#F4F1EA;">
+          Tepehuacán de Guerrero
+        </div>
+        <div id="mun-sel-badge" style="font-size:0.72rem; color:#39E58C; margin:0.25rem 0 0.5rem;">
+          Haz clic en cualquier municipio del mapa para ver sus notas
+        </div>
+        <div id="mun-sel-lista"></div>
+      </div>
+
+      <!-- Puntos institucionales con radio de 1 km -->
+      <div class="bloque-panel">
+        <div class="panel-titulo">Puntos Institucionales (Radio 1 km)</div>
+        <div id="lista-puntos-1km"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // 1. Puntos institucionales de referencia con círculo de 1,000 metros
+    const PUNTOS_INSTITUCIONALES = [
+      { nombre: "Presidencia Municipal de Tepehuacán de Guerrero", municipio: "Tepehuacán de Guerrero", lat: 21.0167, lng: -98.8333 },
+      { nombre: "Presidencia Municipal de Lolotla", municipio: "Lolotla", lat: 20.8439, lng: -98.7114 },
+      { nombre: "Presidencia Municipal de Xochicoatlán", municipio: "Xochicoatlán", lat: 20.7794, lng: -98.6989 },
+      { nombre: "Visitaduría / Cabecera de Molango", municipio: "Molango de Escamilla", lat: 20.7889, lng: -98.7278 },
+      { nombre: "Sede / Asamblea de Consulta en Huejutla", municipio: "Huejutla de Reyes", lat: 21.1417, lng: -98.4189 },
+      { nombre: "Delegación / Referencia CDHEH y Poderes en Pachuca", municipio: "Pachuca de Soto", lat: 20.1011, lng: -98.7624 },
+      { nombre: "Sede Federal de Referencia (CNDH / INPI / SEGOB)", municipio: "Ciudad de México", lat: 19.4326, lng: -99.1332 }
+    ];
+
+    const map = L.map("mapa-hidalgo-1km", {
+      center: [20.58, -98.88],
+      zoom: 8,
+      attributionControl: false
+    });
+
+    // Capa base oscura limpia (Carto Dark Matter sin etiquetas saturadas, opcional y desactivable)
+    const capaBaseOscura = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd",
+      maxZoom: 18,
+      opacity: 0.55
+    }).addTo(map);
+
+    const grupoPoligonos = L.layerGroup().addTo(map);
+    const grupoVegetacion = L.layerGroup();
+    const grupoRadios = L.layerGroup().addTo(map);
+
+    L.control.layers(
+      { "Mapa Base Oscuro": capaBaseOscura, "Solo Fondo Negro": L.layerGroup() },
+      {
+        "Polígonos Municipales (5 Cat.)": grupoPoligonos,
+        "Cobertura Vegetal / UGA": grupoVegetacion,
+        "Radios Institucionales (1 km)": grupoRadios
+      },
+      { collapsed: false }
+    ).addTo(map);
+
+    let notasArchivo = [];
+    let datosVegetacion = {};
+
+    function colorVegetacion(valor) {
+      const v = Number(valor || 0);
+      if (v >= 0.70) return { fill: "#14532D", opacity: 0.65, label: `Alta (${Math.round(v * 100)}%)` };
+      if (v >= 0.50) return { fill: "#15803D", opacity: 0.55, label: `Media-Alta (${Math.round(v * 100)}%)` };
+      if (v >= 0.30) return { fill: "#65A30D", opacity: 0.50, label: `Moderada (${Math.round(v * 100)}%)` };
+      if (v > 0) return { fill: "#A16207", opacity: 0.45, label: `Baja (${Math.round(v * 100)}%)` };
+      return { fill: "#27272A", opacity: 0.30, label: "Sin dato en capa" };
+    }
+
+    async function cargarCapaVegetacion(geoData) {
+      try {
+        const resp = await fetch("data/vegetacion-hidalgo.json", { cache: "no-store" });
+        if (!resp.ok) return;
+        const json = await resp.json();
+        datosVegetacion = json.municipios || {};
+        if (!geoData) return;
+
+        L.geoJSON(geoData, {
+          style: feature => {
+            const props = feature.properties || {};
+            const nom = props.NOMGEO || props.NOM_MUN || props.municipio || props.name || "";
+            const registro = datosVegetacion[nom] || Object.values(datosVegetacion).find(
+              item => normalizarTexto(nom).includes(normalizarTexto((item && item.nombre) || ""))
+            );
+            const v = registro ? registro.cobertura_forestal : 0;
+            const c = colorVegetacion(v);
+            return {
+              color: "#A7F3D0",
+              weight: 1.0,
+              opacity: 0.75,
+              fillColor: c.fill,
+              fillOpacity: c.opacity
+            };
+          },
+          onEachFeature: (feature, layer) => {
+            const props = feature.properties || {};
+            const nom = props.NOMGEO || props.NOM_MUN || props.municipio || props.name || "Municipio de Hidalgo";
+            const reg = datosVegetacion[nom] || {};
+            const v = reg.cobertura_forestal ?? 0;
+            const uga = reg.uga || "Por vincular a catálogo territorial";
+            const c = colorVegetacion(v);
+            layer.bindPopup(`
+              <div style="color:#111; font-family:sans-serif; font-size:12px;">
+                <strong>${nom}</strong><br/>
+                Cobertura estimada: <strong>${c.label}</strong><br/>
+                Unidad / Referencia: ${uga}
+              </div>
+            `);
+          }
+        }).addTo(grupoVegetacion);
+      } catch (e) {}
+    }
+
+    function normalizarTexto(txt) {
+      return (txt || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    }
+
+    function normalizarRutaRelativa(rawUrl) {
+      if (!rawUrl) return "";
+      const limpio = rawUrl.trim();
+      const idx = limpio.toLowerCase().indexOf("notas/");
+      return idx !== -1 ? limpio.slice(idx) : limpio.replace(/^\.?\//, "");
+    }
+
+    function limpiarHtml(t) {
+      return (t || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function notasDeMunicipio(nombreMun) {
+      const limpio = normalizarTexto(nombreMun);
+      const raiz = limpio.split(" de ")[0].trim();
+      if (!raiz) return [];
+      return notasArchivo.filter(n => normalizarTexto(`${n.titulo} ${n.resumen} ${n.meta}`).includes(raiz));
+    }
+
+    function colorCategoria5(cantidad) {
+      if (cantidad >= 6) return { fill: "#39E58C", opacity: 0.55, label: `Cat. 5 • ${cantidad} notas (6+)` };
+      if (cantidad >= 3) return { fill: "#059669", opacity: 0.50, label: `Cat. 4 • ${cantidad} notas (3–5)` };
+      if (cantidad === 2) return { fill: "#D97706", opacity: 0.50, label: "Cat. 3 • 2 notas" };
+      if (cantidad === 1) return { fill: "#0369A1", opacity: 0.45, label: "Cat. 2 • 1 nota" };
+      return { fill: "#27272A", opacity: 0.35, label: "Cat. 1 • 0 notas" };
+    }
+
+    function mostrarDetalleMunicipio(nombreMun) {
+      const lista = notasDeMunicipio(nombreMun);
+      const cat = colorCategoria5(lista.length);
+      document.getElementById("mun-sel-nombre").innerText = nombreMun;
+      document.getElementById("mun-sel-badge").innerText = cat.label;
+      const cont = document.getElementById("mun-sel-lista");
+      if (!lista.length) {
+        cont.innerHTML = `<div style="font-size:0.72rem; color:#A7B0AA;">Sin entregas vinculadas directamente en rss.xml/sitemap.xml.</div>`;
+        return;
+      }
+      cont.innerHTML = lista.map(n => `
+        <a class="nota-link" href="${n.url}">${n.titulo} &rarr;</a>
+      `).join("");
+    }
+
+    async function cargarNotas() {
+      const mapa = new Map();
+      try {
+        const r = await fetch("rss.xml", { cache: "no-store" });
+        if (r.ok) {
+          const doc = new DOMParser().parseFromString(await r.text(), "application/xml");
+          [...doc.querySelectorAll("item")].forEach(it => {
+            const url = normalizarRutaRelativa(it.querySelector("link")?.textContent || "");
+            if (!/^notas\/.+\.html?$/i.test(url) || /menu\.html$/i.test(url)) return;
+            mapa.set(url.toLowerCase(), {
+              titulo: limpiarHtml(it.querySelector("title")?.textContent) || url,
+              resumen: limpiarHtml(it.querySelector("description")?.textContent) || "",
+              meta: limpiarHtml(it.querySelector("pubDate")?.textContent) || "",
+              url
+            });
+          });
+        }
+      } catch (e) {}
+
+      try {
+        const s = await fetch("sitemap.xml", { cache: "no-store" });
+        if (s.ok) {
+          const doc = new DOMParser().parseFromString(await s.text(), "application/xml");
+          [...doc.querySelectorAll("url > loc")].forEach(loc => {
+            const url = normalizarRutaRelativa(loc.textContent || "");
+            if (!/^notas\/.+\.html?$/i.test(url) || /menu\.html$/i.test(url)) return;
+            if (!mapa.has(url.toLowerCase())) {
+              mapa.set(url.toLowerCase(), {
+                titulo: url.split("/").pop().replace(/\.html?$/i, "").replace(/[-_]+/g, " ").toUpperCase(),
+                resumen: "",
+                meta: "",
+                url
+              });
+            }
+          });
+        }
+      } catch (e) {}
+
+      notasArchivo = [...mapa.values()];
+    }
+
+    async function cargarLimitesHidalgo() {
+      const estadoEl = document.getElementById("estado-geojson");
+      // Cascada de fuentes sin token: archivo local -> CDN mapasimbb (CVE_ENT 13 = Hidalgo) -> API INEGI
+      const fuentes = [
+        { nombre: "mapa-hidalgo-listo.json (local)", url: "mapa-hidalgo-listo.json" },
+        { nombre: "CDN mapasimbb (INEGI Hidalgo 13)", url: "https://cdn.jsdelivr.net/gh/alanma23cp/mapasimbb@main/municipios/13.json" },
+        { nombre: "API Marco Geoestadístico INEGI (13)", url: "https://gaia.inegi.org.mx/wscatgeo/v2/geo/mgee/13" }
+      ];
+
+      let geoData = null;
+      let fuenteUsada = "";
+
+      for (const f of fuentes) {
+        try {
+          const resp = await fetch(f.url, { cache: "no-store" });
+          if (resp.ok) {
+            const json = await resp.json();
+            if (json && (json.features || json.type === "FeatureCollection")) {
+              geoData = json;
+              fuenteUsada = f.nombre;
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!geoData) {
+        estadoEl.innerText = "No se pudo cargar GeoJSON externo; mostrando radios de 1 km.";
+        return;
+      }
+
+      estadoEl.innerText = `Capa activa: ${fuenteUsada} (${geoData.features?.length || 84} polígonos)`;
+
+      await cargarCapaVegetacion(geoData);
+      // Filtra los polígonos para enfocar el mapa en los municipios del catálogo activo (ej. BMM / Sierra Alta)
+      const clavesActivas = new Set(
+        Object.values(datosVegetacion || {}).map(m => String(m.cvegeo || "").trim()).filter(Boolean)
+      );
+      const nombresActivos = new Set(
+        Object.keys(datosVegetacion || {}).map(n => normalizarTexto(n))
+      );
+
+      const geoFiltrado = (clavesActivas.size > 0 || nombresActivos.size > 0) && Array.isArray(geoData.features)
+        ? {
+            ...geoData,
+            features: geoData.features.filter(feat => {
+              const p = feat.properties || {};
+              const cve = String(p.CVEGEO || p.CVE_MUN || "").trim();
+              const nom = normalizarTexto(p.NOMGEO || p.NOM_MUN || p.municipio || p.name || "");
+              return (cve && clavesActivas.has(cve)) || (nom && nombresActivos.has(nom));
+            })
+          }
+        : geoData;
+
+      const capaGeo = L.geoJSON(geoFiltrado && geoFiltrado.features && geoFiltrado.features.length ? geoFiltrado : geoData, {
+        style: feature => {
+          const props = feature.properties || {};
+          const nom = props.NOMGEO || props.NOM_MUN || props.municipio || props.name || "";
+          const count = notasDeMunicipio(nom).length;
+          const cat = colorCategoria5(count);
+          return {
+            color: "#C69B3A",
+            weight: 1.2,
+            opacity: 0.85,
+            fillColor: cat.fill,
+            fillOpacity: cat.opacity
+          };
+        },
+        onEachFeature: (feature, layer) => {
+          const props = feature.properties || {};
+          const nom = props.NOMGEO || props.NOM_MUN || props.municipio || props.name || "Municipio de Hidalgo";
+          const cve = props.CVEGEO || props.CVE_MUN || "";
+          const count = notasDeMunicipio(nom).length;
+          const cat = colorCategoria5(count);
+
+          layer.bindPopup(`
+            <div style="color:#111; font-family:sans-serif; font-size:12px;">
+              <strong>${nom}</strong> ${cve ? `(${cve})` : ""}<br/>
+              Estado documental: <strong>${cat.label}</strong>
+            </div>
+          `);
+
+          layer.on("click", () => {
+            mostrarDetalleMunicipio(nom);
+          });
+        }
+      }).addTo(grupoPoligonos);
+
+      try {
+        map.fitBounds(capaGeo.getBounds(), { padding: [20, 20] });
+      } catch (e) {}
+    }
+
+    function dibujarPuntos1Km() {
+      const listaPanel = document.getElementById("lista-puntos-1km");
+      PUNTOS_INSTITUCIONALES.forEach(p => {
+        const circulo = L.circle([p.lat, p.lng], {
+          radius: 1000,
+          color: "#39E58C",
+          weight: 2.2,
+          fillColor: "#39E58C",
+          fillOpacity: 0.22
+        }).addTo(grupoRadios);
+
+        const marcador = L.circleMarker([p.lat, p.lng], {
+          radius: 4.5,
+          color: "#C69B3A",
+          fillColor: "#C69B3A",
+          fillOpacity: 1
+        }).addTo(grupoRadios);
+
+        marcador.bindTooltip(p.municipio, {
+          permanent: true,
+          direction: "top",
+          className: "etiqueta-punto"
+        });
+
+        const popupHtml = `
+          <div style="color:#111; font-family:sans-serif; font-size:12px;">
+            <strong>${p.nombre}</strong><br />
+            Municipio/Zona: ${p.municipio}<br />
+            Radio de alcance: <strong>1.0 km (1,000 m)</strong>
+          </div>
+        `;
+        circulo.bindPopup(popupHtml);
+        marcador.bindPopup(popupHtml);
+
+        const card = document.createElement("div");
+        card.className = "tarjeta-inst";
+        card.innerHTML = `
+          <strong>${p.nombre}</strong>
+          <div>Zona: ${p.municipio}</div>
+          <div>Radio: 1,000 m (1 km)</div>
+        `;
+        card.onclick = () => {
+          map.setView([p.lat, p.lng], 13);
+          circulo.openPopup();
+          mostrarDetalleMunicipio(p.municipio);
+        };
+        listaPanel.appendChild(card);
+      });
+    }
+
+    (async function iniciarMapa() {
+      await cargarNotas();
+      dibujarPuntos1Km();
+      await cargarLimitesHidalgo();
+      mostrarDetalleMunicipio("Tepehuacán de Guerrero");
+    })();
+  </script>
+</body>
+</html>
