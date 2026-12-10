@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>Relatoría Técnica Semanal: Tablero Consolidado de Vigilancia al 10 de diciembre de 2026 | Expediente Sierra Alta</title>
+    <meta name="description" content="Relatoría Técnica Semanal del Colectivo Azcapaltin con corte al 10 de diciembre de 2026 (9:42 AM): vigilancia en gaceta digital, obra pública en Tepehuacán de Guerrero, cabildos, cerco ambiental y frente federal indígena." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                        display: ['Playfair Display', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        papel: '#F7F5F0',
+                        tinta: '#141413',
+                        yolitli: '#1B3B2B',
+                        dorado: '#9E7B2F',
+                        borde: '#D6D1C4'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root { color-scheme: light only; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 108px;
+            background-color: #F7F5F0 !important;
+            color: #141413 !important;
+        }
+        body {
+            background-color: #F7F5F0 !important;
+            color: #141413 !important;
+            -webkit-font-smoothing: antialiased;
+        }
+        .double-rule-bottom {
+            border-bottom: 1px solid #141413;
+            padding-bottom: 2px;
+            box-shadow: 0 3px 0 #141413;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+        }
+    </style>
+</head>
+<body class="font-serif bg-papel text-tinta selection:bg-yolitli selection:text-papel">
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR DEL ECOSISTEMA -->
+    <header class="sticky top-0 z-40 bg-papel/95 backdrop-blur border-b-2 border-tinta no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <a href="../index.html" class="flex items-center gap-2.5 font-mono text-xs font-bold text-tinta hover:text-yolitli transition">
+                <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin"
+                     class="w-7 h-7 object-contain bg-white border border-tinta p-0.5 shrink-0"
+                     onerror="this.style.display='none'">
+                <span>&larr; PORTADA</span>
+            </a>
+
+            <nav aria-label="Navegación del portal" class="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[10px] uppercase font-bold">
+                <a href="../index.html#archivo-notas" class="text-tinta hover:text-yolitli transition">Visor de Notas</a>
+                <span class="text-zinc-400">&bull;</span>
+                <a href="../index.html#buscador-expediente" class="text-tinta hover:text-yolitli transition">Buscador</a>
+                <span class="text-zinc-400">&bull;</span>
+                <a href="../index.html#modulo-menu-externo" class="text-tinta hover:text-yolitli transition">Herramientas</a>
+                <span class="text-zinc-400">&bull;</span>
+                <a href="../gallery.html" class="text-dorado hover:underline transition">Galería</a>
+                <span class="text-zinc-400 hidden sm:inline">&bull;</span>
+                <span class="bg-yolitli text-papel px-2 py-0.5 hidden md:inline">RELATORÍA SEMANAL • 10 DIC 2026</span>
+                <a href="../rss.xml" class="text-yolitli hover:underline">
+                    <i class="fa-solid fa-rss"></i> RSS
+                </a>
+            </nav>
+        </div>
+
+        <!-- SUB-BARRA DE SECCIONES INTERNAS DE LA NOTA -->
+        <div class="bg-white/90 border-t border-borde">
+            <div class="max-w-5xl mx-auto px-4 sm:px-8 py-1.5 flex items-center gap-3 overflow-x-auto font-mono text-[10px] uppercase whitespace-nowrap">
+                <span class="text-yolitli font-bold shrink-0"><i class="fa-solid fa-compass mr-1"></i> En esta nota:</span>
+                <a href="#sec-kpis" class="hover:text-yolitli hover:underline">1. Indicadores</a>
+                <span class="text-zinc-400">|</span>
+                <a href="#sec-tablero" class="hover:text-yolitli hover:underline">2. Tablero Semanal</a>
+                <span class="text-zinc-400">|</span>
+                <a href="#sec-visuales" class="hover:text-yolitli hover:underline">3. Gráficas y Línea de Tiempo</a>
+                <span class="text-zinc-400">|</span>
+                <a href="#sec-lectura" class="hover:text-yolitli hover:underline">4. Lectura Integral</a>
+                <span class="text-zinc-400">|</span>
+                <a href="#sec-radar" class="hover:text-yolitli hover:underline">5. Radar 17 Dic</a>
+                <span class="text-zinc-400">|</span>
+                <a href="#sec-relacionadas" class="hover:text-yolitli hover:underline">6. Notas Relacionadas</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-8 py-8">
+
+        <!-- CINTILLO DE METADATOS -->
+        <div class="flex flex-wrap justify-between items-center text-[11px] font-mono uppercase tracking-wider text-zinc-700 border-b border-tinta pb-2 mb-5 gap-2">
+            <span>EXPEDIENTE SIERRA ALTA &bull; COLECTIVO AZCAPALTIN &bull; PROYECTO YOLITLI</span>
+            <span>CORTE SEMANAL: JUEVES 10 DE DICIEMBRE DE 2026 (09:42 AM)</span>
+        </div>
+
+        <!-- ENCABEZADO DE LA NOTA -->
+        <header class="double-rule-bottom pb-6 mb-6">
+            <div class="flex flex-wrap gap-2 mb-4 font-mono text-[10px] uppercase font-bold">
+                <span class="bg-yolitli text-papel px-2.5 py-1">Relatoría Técnica Semanal</span>
+                <span class="bg-tinta text-papel px-2.5 py-1">Clave: AZC-YOL-V2</span>
+                <span class="bg-dorado text-papel px-2.5 py-1">Cobertura: Sierra Alta, Hidalgo y Nivel Federal</span>
+                <span class="bg-emerald-800 text-papel px-2.5 py-1">5 Frentes de Vigilancia Activos</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl font-black text-tinta leading-tight mb-4">
+                Relatoría Técnica Semanal: Balance de Vigilancia Institucional, Obra Pública y Derechos Territoriales al 10 de diciembre de 2026
+            </h1>
+
+            <p class="text-sm sm:text-base text-zinc-800 leading-relaxed mb-4">
+                Sin novedades adicionales respecto al corte de las 08:30 AM del 10 de diciembre de 2026, los rastreos en prensa de Hidalgo, repositorios abiertos (<code class="font-mono text-xs bg-white border border-borde px-1.5 py-0.5">colectivoazcapaltin.github.io</code>) y registros públicos consolidan el tablero semanal en cinco ejes de seguimiento y marcan la ventana crítica de plazos institucionales rumbo al cierre de diciembre de 2026 y enero de 2027.
+            </p>
+
+            <!-- CRITERIO METODOLÓGICO -->
+            <div class="border-l-4 border-yolitli bg-white p-4 border border-borde text-xs sm:text-sm text-zinc-800 leading-relaxed">
+                <p class="font-mono text-[11px] font-bold uppercase text-yolitli mb-1">
+                    <i class="fa-solid fa-scale-balanced mr-1"></i> Criterio Metodológico y Trazabilidad
+                </p>
+                <p>
+                    Esta relatoría sistematiza el <strong>Dossier semanal del Colectivo Azcapaltin</strong> (corte del 10 de diciembre de 2026, 9:42 AM). Se distingue entre actos ya documentados mediante folios, oficios o publicaciones verificables y los plazos estimados o por vencer en instancias municipales, estatales, federales e internacionales.
+                </p>
+            </div>
+        </header>
+
+        <!-- SECCIÓN 1: INDICADORES CLAVE -->
+        <section id="sec-kpis" class="mb-8">
+            <div class="flex flex-wrap items-baseline justify-between border-b border-tinta pb-2 mb-4 gap-2">
+                <h2 class="font-display text-2xl font-bold text-tinta">
+                    1. Indicadores Clave del Corte Semanal
+                </h2>
+                <span class="font-mono text-[10px] uppercase text-yolitli font-bold">01 / SÍNTESIS CUANTITATIVA</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="border-2 border-tinta bg-white p-4 shadow-[3px_3px_0px_#141413]">
+                    <div class="font-mono text-[10px] uppercase text-zinc-600 mb-1">Frentes de Vigilancia</div>
+                    <div class="font-display text-3xl font-black text-yolitli mb-1">5 Ejes</div>
+                    <p class="text-xs text-zinc-800 leading-snug">
+                        Gaceta/Cartografía, Obra Pública, Cabildos y DH, Cerco Ambiental/Minero y Frente Federal/Global.
+                    </p>
+                </div>
+
+                <div class="border-2 border-tinta bg-white p-4 shadow-[3px_3px_0px_#9E7B2F]">
+                    <div class="font-mono text-[10px] uppercase text-zinc-600 mb-1">Obras 2024 "Sin Recepcionar"</div>
+                    <div class="font-display text-3xl font-black text-dorado mb-1">61 Obras</div>
+                    <p class="text-xs text-zinc-800 leading-snug">
+                        Reconocidas por Tepehuacán ante Contraloría (oficio 7 dic, folio <code class="font-mono text-[10px]">130224600006426</code>; ~$115–$135 mdp estimados).
+                    </p>
+                </div>
+
+                <div class="border-2 border-tinta bg-white p-4 shadow-[3px_3px_0px_#1B3B2B]">
+                    <div class="font-mono text-[10px] uppercase text-zinc-600 mb-1">Gaceta y Cartografía</div>
+                    <div class="font-display text-3xl font-black text-tinta mb-1">Entrega 24</div>
+                    <p class="text-xs text-zinc-800 leading-snug">
+                        Comisión #01 publicada, mapa JSON de 84 municipios, RSS y <code class="font-mono text-[10px]">@AZCAPLATIN</code>; Fichas #02–#13 esta semana.
+                    </p>
+                </div>
+
+                <div class="border-2 border-tinta bg-white p-4 shadow-[3px_3px_0px_#141413]">
+                    <div class="font-mono text-[10px] uppercase text-zinc-600 mb-1">Ventana de Vencimientos</div>
+                    <div class="font-display text-2xl font-black text-red-800 mb-1">15 Dic – 13 Ene</div>
+                    <p class="text-xs text-zinc-800 leading-snug">
+                        Del inicio del Proceso Electoral Local en Hidalgo al cierre de plazos legales federales y legislativos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: TABLERO DE SEGUIMIENTO SEMANAL -->
+        <section id="sec-tablero" class="mb-8">
+            <div class="flex flex-wrap items-baseline justify-between border-b border-tinta pb-2 mb-4 gap-2">
+                <h2 class="font-display text-2xl font-bold text-tinta">
+                    2. Tablero de Seguimiento Semanal (Al 10 de diciembre de 2026)
+                </h2>
+                <span class="font-mono text-[10px] uppercase text-yolitli font-bold">02 / MATRIZ DE FRENTES Y PLAZOS</span>
+            </div>
+
+            <div class="overflow-x-auto border-2 border-tinta bg-white shadow-[3px_3px_0px_#141413]">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-tinta text-papel font-mono text-[10px] uppercase">
+                            <th class="p-3 border-b border-tinta w-1/4">Frente / Eje de Vigilancia</th>
+                            <th class="p-3 border-b border-tinta w-2/4">Último Avance Documentado</th>
+                            <th class="p-3 border-b border-tinta w-1/4">Próxima Fecha Clave / Plazo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-borde align-top">
+                        <tr class="hover:bg-papel/60">
+                            <td class="p-3">
+                                <span class="font-bold text-tinta block">Gaceta Digital y Cartografía</span>
+                                <span class="font-mono text-[10px] text-yolitli block mt-0.5">colectivoazcapaltin.github.io</span>
+                            </td>
+                            <td class="p-3 text-zinc-800 leading-relaxed">
+                                Publicada la <strong>Entrega 24</strong> (Serie Comisiones #01: Medio Ambiente), estrenado el mapa interactivo de los 84 municipios de Hidalgo (JSON), canal RSS y difusión en Telegram (<code class="font-mono text-[10px] bg-papel px-1 border">@AZCAPLATIN</code>).
+                            </td>
+                            <td class="p-3">
+                                <span class="inline-block bg-yolitli text-papel font-mono text-[10px] font-bold px-2 py-0.5 mb-1">ESTA SEMANA</span>
+                                <p class="text-zinc-800">Liberación escalonada de las Fichas #02 a #13 de las comisiones edilicias de Tepehuacán.</p>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-papel/60">
+                            <td class="p-3">
+                                <span class="font-bold text-tinta block">Obra Pública Municipal</span>
+                                <span class="font-mono text-[10px] text-zinc-600 block mt-0.5">Tepehuacán de Guerrero</span>
+                                <span class="inline-block mt-1.5 font-mono text-[10px] bg-papel border border-tinta px-1.5 py-0.5">Folio 130224600006426</span>
+                            </td>
+                            <td class="p-3 text-zinc-800 leading-relaxed">
+                                Oficio del 7 de diciembre donde el Ayuntamiento reconoce <strong>61 obras públicas de 2024 "Sin recepcionar"</strong> ante Contraloría (estimadas en ~$115–$135 mdp).
+                            </td>
+                            <td class="p-3">
+                                <span class="inline-block bg-dorado text-papel font-mono text-[10px] font-bold px-2 py-0.5 mb-1">15 DE DICIEMBRE DE 2026</span>
+                                <p class="text-zinc-800">Arranque formal del Proceso Electoral Local 2026–2027 en Hidalgo.</p>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-papel/60">
+                            <td class="p-3">
+                                <span class="font-bold text-tinta block">Cabildos y Derechos Humanos</span>
+                                <span class="font-mono text-[10px] text-zinc-600 block mt-0.5">Sierra Alta y Congreso</span>
+                                <span class="inline-block mt-1.5 font-mono text-[10px] bg-papel border border-tinta px-1.5 py-0.5">Folio 130224600006326</span>
+                            </td>
+                            <td class="p-3 text-zinc-800 leading-relaxed">
+                                Comisión Edilicia de Derechos Humanos de Tepehuacán dictaminó procedente el exhorto; pendiente votación en Pleno. En Tlanchinol sigue agendado para Asamblea de diciembre.
+                            </td>
+                            <td class="p-3">
+                                <span class="inline-block bg-dorado text-papel font-mono text-[10px] font-bold px-2 py-0.5 mb-1">30 DE DICIEMBRE DE 2026</span>
+                                <p class="text-zinc-800">Plazo límite del Congreso de Hidalgo para responder al exhorto <code class="font-mono text-[10px]">CA-YOL-V2-EXH-003</code>.</p>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-papel/60">
+                            <td class="p-3">
+                                <span class="font-bold text-tinta block">Cerco Ambiental y Minero</span>
+                                <span class="font-mono text-[10px] text-zinc-600 block mt-0.5">PROFEPA, CONAGUA, Economía</span>
+                                <span class="inline-block mt-1.5 font-mono text-[10px] bg-papel border border-tinta px-1.5 py-0.5">AC/CT-CONAGUA-1075/2026</span>
+                                <span class="inline-block mt-1 font-mono text-[10px] bg-papel border border-tinta px-1.5 py-0.5">Folio 340009400307626</span>
+                                <span class="inline-block mt-1 font-mono text-[10px] bg-papel border border-tinta px-1.5 py-0.5">SE2641960</span>
+                            </td>
+                            <td class="p-3 text-zinc-800 leading-relaxed">
+                                Oficios de prórroga confirmados en PROFEPA y CONAGUA, más recurso de revisión activo contra Secretaría de Economía.
+                            </td>
+                            <td class="p-3">
+                                <span class="inline-block bg-tinta text-papel font-mono text-[10px] font-bold px-2 py-0.5 mb-1">~22 DE DICIEMBRE DE 2026</span>
+                                <p class="text-zinc-800">Vencimiento de ampliaciones de plazo ambiental (10 días hábiles).</p>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-papel/60">
+                            <td class="p-3">
+                                <span class="font-bold text-tinta block">Frente Federal Indígena y Proyección Global</span>
+                                <span class="font-mono text-[10px] text-zinc-600 block mt-0.5">INPI, SEGOB, CJEF, Diputados, España</span>
+                            </td>
+                            <td class="p-3 text-zinc-800 leading-relaxed">
+                                Solicitudes activas en INPI, SEGOB, CJEF y Cámara de Diputados sobre la Consulta de Huejutla; candidatura del <strong>Proyecto Yolitli</strong> en evaluación en la <em>Impact Social Cup 2026–2027</em> (España).
+                            </td>
+                            <td class="p-3">
+                                <span class="inline-block bg-red-800 text-white font-mono text-[10px] font-bold px-2 py-0.5 mb-1">30 DIC 2026 / 13 ENE 2027</span>
+                                <p class="text-zinc-800">Vencimiento de plazos legales en dependencias federales y Congreso de la Unión.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: GRÁFICAS Y LÍNEA DE TIEMPO -->
+        <section id="sec-visuales" class="mb-8">
+            <div class="flex flex-wrap items-baseline justify-between border-b border-tinta pb-2 mb-4 gap-2">
+                <h2 class="font-display text-2xl font-bold text-tinta">
+                    3. Visualización de Magnitudes y Línea de Tiempo Operativa
+                </h2>
+                <span class="font-mono text-[10px] uppercase text-yolitli font-bold">03 / GRÁFICAS Y CRONOGRAMA</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+                <!-- GRÁFICA 1 -->
+                <div class="border-2 border-tinta bg-white p-4 shadow-[3px_3px_0px_#141413]">
+                    <h3 class="font-mono text-xs font-bold uppercase text-yolitli mb-3">
+                        A. Estimación Financiera — 61 Obras de 2024 "Sin Recepcionar" (Tepehuacán)
+                    </h3>
+                    <div class="relative h-60 w-full">
+                        <canvas id="obrasChart"></canvas>
+                    </div>
+                    <p class="font-mono text-[10px] text-zinc-600 mt-3 leading-relaxed">
+                        Rango estimado en el dossier (~$115 mdp piso / ~$125 mdp referencia media / ~$135 mdp techo) para 61 obras reconocidas ante Contraloría el 7 de diciembre (folio 130224600006426).
+                    </p>
+                </div>
+
+                <!-- GRÁFICA 2 -->
+                <div class="border-2 border-tinta bg-white p-4 shadow-[3px_3px_0px_#141413]">
+                    <h3 class="font-mono text-xs font-bold uppercase text-yolitli mb-3">
+                        B. Despliegue Editorial de la Serie Comisiones (Tepehuacán)
+                    </h3>
+                    <div class="relative h-60 w-full">
+                        <canvas id="comisionesChart"></canvas>
+                    </div>
+                    <p class="font-mono text-[10px] text-zinc-600 mt-3 leading-relaxed">
+                        Ficha #01 (Medio Ambiente) ya publicada en Entrega 24; Fichas #02 a #13 (12 entregas) programadas para liberación escalonada esta semana.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LÍNEA DE TIEMPO -->
+            <div class="border-2 border-tinta bg-white p-5">
+                <h3 class="font-mono text-xs font-bold uppercase text-tinta border-b border-borde pb-2 mb-4">
+                    <i class="fa-solid fa-timeline text-yolitli mr-1"></i> C. Línea de Tiempo: Hitos Recientes y Vencimientos Críticos (Dic 2026 – Ene 2027)
+                </h3>
+
+                <ol class="relative border-l-2 border-tinta ml-3 space-y-5">
+                    <li class="pl-5 relative">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-yolitli border-2 border-tinta"></span>
+                        <div class="font-mono text-[10px] font-bold uppercase text-yolitli">07 de diciembre de 2026 &bull; Hito Documental</div>
+                        <h4 class="font-display text-base font-bold text-tinta">Oficio del Ayuntamiento de Tepehuacán ante Contraloría (Folio 130224600006426)</h4>
+                        <p class="text-xs text-zinc-800 mt-0.5">Reconocimiento formal de 61 obras públicas de 2024 en estatus "Sin recepcionar", estimadas en ~$115–$135 mdp.</p>
+                    </li>
+
+                    <li class="pl-5 relative">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-yolitli border-2 border-tinta"></span>
+                        <div class="font-mono text-[10px] font-bold uppercase text-yolitli">10 de diciembre de 2026 &bull; Corte Semanal (09:42 AM)</div>
+                        <h4 class="font-display text-base font-bold text-tinta">Consolidación del Tablero de Vigilancia y Entrega 24</h4>
+                        <p class="text-xs text-zinc-800 mt-0.5">Publicación de Serie Comisiones #01 (Medio Ambiente), mapa JSON de 84 municipios de Hidalgo, RSS y canal <code class="font-mono text-[10px]">@AZCAPLATIN</code>; inicio de liberación escalonada de Fichas #02–#13.</p>
+                    </li>
+
+                    <li class="pl-5 relative">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-dorado border-2 border-tinta"></span>
+                        <div class="font-mono text-[10px] font-bold uppercase text-dorado">15 de diciembre de 2026 &bull; Hito Político-Electoral</div>
+                        <h4 class="font-display text-base font-bold text-tinta">Arranque Formal del Proceso Electoral Local 2026–2027 en Hidalgo</h4>
+                        <p class="text-xs text-zinc-800 mt-0.5">Primer corte político tras la apertura oficial del año electoral estatal, con incidencia directa en cabildos y rendición de cuentas municipal.</p>
+                    </li>
+
+                    <li class="pl-5 relative">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-dorado border-2 border-tinta"></span>
+                        <div class="font-mono text-[10px] font-bold uppercase text-dorado">~22 de diciembre de 2026 &bull; Plazo Administrativo</div>
+                        <h4 class="font-display text-base font-bold text-tinta">Vencimiento de Ampliaciones de Plazo Ambiental (10 días hábiles)</h4>
+                        <p class="text-xs text-zinc-800 mt-0.5">Cierre de prórrogas confirmadas en PROFEPA y CONAGUA (<code class="font-mono text-[10px]">AC/CT-CONAGUA-1075/2026</code>, folio <code class="font-mono text-[10px]">340009400307626</code>), en paralelo al recurso <code class="font-mono text-[10px]">SE2641960</code> ante Economía.</p>
+                    </li>
+
+                    <li class="pl-5 relative">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-red-800 border-2 border-tinta"></span>
+                        <div class="font-mono text-[10px] font-bold uppercase text-red-800">30 de diciembre de 2026 &bull; Doble Vencimiento Institucional</div>
+                        <h4 class="font-display text-base font-bold text-tinta">Respuesta del Congreso de Hidalgo y Primer Tramo de Plazos Federales</h4>
+                        <p class="text-xs text-zinc-800 mt-0.5">Plazo límite del Congreso estatal para responder al exhorto <code class="font-mono text-[10px]">CA-YOL-V2-EXH-003</code> y vencimientos legales en dependencias federales y Congreso de la Unión.</p>
+                    </li>
+
+                    <li class="pl-5 relative">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-red-800 border-2 border-tinta"></span>
+                        <div class="font-mono text-[10px] font-bold uppercase text-red-800">13 de enero de 2027 &bull; Cierre de Ventana Federal</div>
+                        <h4 class="font-display text-base font-bold text-tinta">Vencimiento de Plazos en Dependencias Federales y Congreso de la Unión</h4>
+                        <p class="text-xs text-zinc-800 mt-0.5">Cierre del horizonte legal registrado para solicitudes activas en INPI, SEGOB, CJEF y Cámara de Diputados sobre la Consulta de Huejutla.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: LECTURA INTEGRAL DEL CONSULTOR -->
+        <section id="sec-lectura" class="mb-8">
+            <div class="flex flex-wrap items-baseline justify-between border-b border-tinta pb-2 mb-4 gap-2">
+                <h2 class="font-display text-2xl font-bold text-tinta">
+                    4. Lectura Archivística, Socioterritorial y de Comunicación
+                </h2>
+                <span class="font-mono text-[10px] uppercase text-yolitli font-bold">04 / ANÁLISIS MULTIDISCIPLINARIO</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <article class="border border-tinta bg-white p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase text-yolitli mb-1">
+                        <i class="fa-solid fa-folder-tree mr-1"></i> Administración de Archivos
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-tinta mb-2">Trazabilidad de Folios y Recepción</h3>
+                    <p class="text-xs text-zinc-800 leading-relaxed">
+                        El reconocimiento de 61 obras de 2024 "Sin recepcionar" (<code class="font-mono text-[10px]">130224600006426</code>) confirma una brecha crítica de cierre administrativo ante Contraloría. La convivencia con folios de cabildo (<code class="font-mono text-[10px]">130224600006326</code>), hídricos/ambientales (<code class="font-mono text-[10px]">AC/CT-CONAGUA-1075/2026</code>, <code class="font-mono text-[10px]">340009400307626</code>) y el recurso <code class="font-mono text-[10px]">SE2641960</code> exige control estricto de días hábiles rumbo al 22 y 30 de diciembre.
+                    </p>
+                </article>
+
+                <article class="border border-tinta bg-white p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase text-dorado mb-1">
+                        <i class="fa-solid fa-people-group mr-1"></i> Sociología Comunitaria
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-tinta mb-2">Articulación Multiescalar</h3>
+                    <p class="text-xs text-zinc-800 leading-relaxed">
+                        El expediente conecta simultáneamente el ámbito municipal (Tepehuacán y Tlanchinol), la escala regional y estatal (Sierra Alta, Congreso de Hidalgo y arranque electoral del 15 de diciembre) y la interlocución federal e internacional (INPI, SEGOB, CJEF, Cámara de Diputados y la evaluación del Proyecto Yolitli en la <em>Impact Social Cup</em> en Las Rozas, Madrid).
+                    </p>
+                </article>
+
+                <article class="border border-tinta bg-white p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase text-tinta mb-1">
+                        <i class="fa-solid fa-bullhorn mr-1"></i> Comunicación y Arte
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-tinta mb-2">Infraestructura Abierta</h3>
+                    <p class="text-xs text-zinc-800 leading-relaxed">
+                        La integración entre gaceta web, mapa JSON de 84 municipios, RSS y Telegram (<code class="font-mono text-[10px]">@AZCAPLATIN</code>) convierte cada documento en un activo verificable. Para acompañar las Fichas #02 a #13 esta semana, conviene mantener titulares sobrios que separen evidencia documentada de plazos en curso.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: RADAR RUMBO AL PRÓXIMO JUEVES -->
+        <section id="sec-radar" class="mb-8 border-2 border-yolitli bg-white p-5 shadow-[4px_4px_0px_#1B3B2B]">
+            <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase text-yolitli mb-3">
+                <i class="fa-solid fa-satellite-dish"></i>
+                <h2>5. Radar Rumbo al Próximo Jueves (17 de Diciembre de 2026)</h2>
+            </div>
+            <ol class="list-decimal pl-5 space-y-2.5 text-xs sm:text-sm text-zinc-900 leading-relaxed">
+                <li>
+                    <strong>El banderazo electoral del 15 de diciembre:</strong> Registrar el primer corte político tras el inicio oficial del Proceso Electoral Local 2026–2027 en Hidalgo y su efecto sobre la agenda pública municipal.
+                </li>
+                <li>
+                    <strong>Sesiones de Cabildo de diciembre:</strong> Confirmar si el Pleno de Tepehuacán vota el dictamen favorable de la Comisión Edilicia de Derechos Humanos (folio <code class="font-mono text-xs bg-papel px-1 border">130224600006326</code>) y si la Asamblea de Tlanchinol desahoga el exhorto agendado.
+                </li>
+                <li>
+                    <strong>Actualización de la Impact Social Cup:</strong> Verificar si el portal oficial del certamen actualiza el estatus de evaluación del <strong>Proyecto Yolitli</strong> tras el evento en Las Rozas, Madrid.
+                </li>
+            </ol>
+        </section>
+
+        <!-- SECCIÓN 6: NAVEGACIÓN A OTRAS NOTAS Y SECCIONES DEL SITIO -->
+        <section id="sec-relacionadas" class="mb-8 border-2 border-tinta bg-white p-5 no-print">
+            <div class="flex flex-wrap items-center justify-between border-b border-tinta pb-2 mb-4 gap-2">
+                <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-tinta">
+                    <i class="fa-solid fa-compass text-yolitli mr-1"></i> Navegación por el Expediente y Notas Relacionadas
+                </h2>
+                <span id="rel-fuente-badge" class="font-mono text-[9px] bg-papel border border-tinta px-2 py-0.5 uppercase">
+                    ÍNDICE DEL PORTAL
+                </span>
+            </div>
+
+            <!-- Accesos directos a secciones de index.html y gallery.html -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5 font-mono text-[11px]">
+                <a href="../index.html#archivo-notas" class="border border-tinta bg-papel hover:bg-tinta hover:text-papel p-2.5 text-center font-bold transition">
+                    <i class="fa-solid fa-newspaper block text-yolitli mb-1"></i> Visor de Notas
+                </a>
+                <a href="../index.html#buscador-expediente" class="border border-tinta bg-papel hover:bg-tinta hover:text-papel p-2.5 text-center font-bold transition">
+                    <i class="fa-solid fa-magnifying-glass block text-yolitli mb-1"></i> Buscador Clave
+                </a>
+                <a href="../index.html#modulo-menu-externo" class="border border-tinta bg-papel hover:bg-tinta hover:text-papel p-2.5 text-center font-bold transition">
+                    <i class="fa-solid fa-puzzle-piece block text-yolitli mb-1"></i> Herramientas y Mapa
+                </a>
+                <a href="../gallery.html" class="border border-tinta bg-yolitli text-papel hover:bg-tinta p-2.5 text-center font-bold transition">
+                    <i class="fa-solid fa-layer-group block text-amber-300 mb-1"></i> Galería YOLITLI
+                </a>
+            </div>
+
+            <!-- Listado de notas relacionadas (auto-sincronizado con ../rss.xml y respaldo estático) -->
+            <h3 class="font-mono text-[10px] font-bold uppercase text-zinc-600 mb-2.5">
+                Entregas recientes y relacionadas en <code class="font-bold">notas/</code>:
+            </h3>
+            <div id="grid-notas-relacionadas" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <a href="2026-12-09-nota-24.html" class="border border-tinta bg-papel/70 hover:bg-white p-3 block transition">
+                    <span class="font-mono text-[9px] font-bold uppercase text-yolitli block">ENTREGA 24 • SERIE COMISIONES #01</span>
+                    <span class="font-display font-bold text-tinta block mt-1">Medio Ambiente y Residuos Sólidos Urbanos: Metas del PMD 2024–2027</span>
+                    <span class="font-mono text-[10px] text-yolitli underline block mt-2">Abrir nota &rarr;</span>
+                </a>
+                <a href="2026-12-08-nota-23.html" class="border border-tinta bg-papel/70 hover:bg-white p-3 block transition">
+                    <span class="font-mono text-[9px] font-bold uppercase text-yolitli block">ENTREGA 23 • CABILDO TEPEHUACÁN</span>
+                    <span class="font-display font-bold text-tinta block mt-1">Guía de análisis: las 13 Comisiones del Cabildo en Tepehuacán de Guerrero</span>
+                    <span class="font-mono text-[10px] text-yolitli underline block mt-2">Abrir nota &rarr;</span>
+                </a>
+                <a href="2026-12-02-nota-06.html" class="border border-tinta bg-papel/70 hover:bg-white p-3 block transition">
+                    <span class="font-mono text-[9px] font-bold uppercase text-yolitli block">SIERRA ALTA • DERECHOS Y OBRA</span>
+                    <span class="font-display font-bold text-tinta block mt-1">Queja ante la CNDH por expediente CDHEH y reserva de 23.3 mdp en obras FAISMUN</span>
+                    <span class="font-mono text-[10px] text-yolitli underline block mt-2">Abrir nota &rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- PIE DE NOTA -->
+        <footer class="border-t-2 border-tinta pt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 font-mono text-[11px] text-zinc-700">
+            <div>
+                Expediente Sierra Alta &bull; Colectivo Azcapaltin &bull; Corte: 10 de diciembre de 2026 (09:42 AM) &bull; Próximo corte: 17 de diciembre de 2026.
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0 no-print">
+                <a href="../gallery.html" class="border border-tinta bg-white hover:bg-tinta hover:text-papel px-3 py-1.5 font-bold transition">
+                    Galería
+                </a>
+                <a href="../index.html" class="bg-tinta text-papel hover:bg-yolitli px-3 py-1.5 font-bold transition">
+                    &larr; Regresar al Índice Principal
+                </a>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Gráfica A: Estimación financiera de las 61 obras de 2024
+        const obrasCtx = document.getElementById('obrasChart').getContext('2d');
+        new Chart(obrasCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Estimación Mínima', 'Referencia Media', 'Estimación Máxima'],
+                datasets: [{
+                    label: 'Millones de MXN (~mdp)',
+                    data: [115, 125, 135],
+                    backgroundColor: ['#1B3B2B', '#9E7B2F', '#141413'],
+                    borderColor: '#141413',
+                    borderWidth: 1.5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#141413', font: { family: 'JetBrains Mono', size: 11 } }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#141413', font: { family: 'JetBrains Mono', size: 11 } },
+                        grid: { color: 'rgba(20, 20, 19, 0.08)' }
+                    },
+                    y: {
+                        min: 90,
+                        max: 145,
+                        ticks: {
+                            color: '#141413',
+                            font: { family: 'JetBrains Mono', size: 11 },
+                            callback: (v) => '$' + v + 'M'
+                        },
+                        grid: { color: 'rgba(20, 20, 19, 0.1)' }
+                    }
+                }
+            }
+        });
+
+        // Gráfica B: Avance editorial de la Serie Comisiones
+        const comCtx = document.getElementById('comisionesChart').getContext('2d');
+        new Chart(comCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Ficha #01 Publicada (Entrega 24)', 'Fichas #02–#13 Programadas Esta Semana'],
+                datasets: [{
+                    data: [1, 12],
+                    backgroundColor: ['#1B3B2B', '#9E7B2F'],
+                    borderColor: '#F7F5F0',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '58%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#141413', font: { family: 'JetBrains Mono', size: 11 }, padding: 12 }
+                    }
+                }
+            }
+        });
+
+        // Sincronización automática con ../rss.xml para mostrar notas relacionadas reales
+        async function cargarNotasRelacionadas() {
+            const grid = document.getElementById('grid-notas-relacionadas');
+            const badge = document.getElementById('rel-fuente-badge');
+            if (!grid) return;
+
+            try {
+                const resp = await fetch('../rss.xml', { cache: 'no-store' });
+                if (!resp.ok) return;
+                const xml = new DOMParser().parseFromString(await resp.text(), 'application/xml');
+                const actual = window.location.pathname.split('/').pop().toLowerCase();
+                const items = [...xml.querySelectorAll('item')]
+                    .map(it => {
+                        const raw = (it.querySelector('link')?.textContent || '').trim();
+                        const archivo = raw.split('/').pop();
+                        return {
+                            archivo,
+                            titulo: (it.querySelector('title')?.textContent || archivo).replace(/<[^>]+>/g, '').trim(),
+                            fecha: (it.querySelector('pubDate')?.textContent || 'EXPEDIENTE SIERRA ALTA').replace(/<[^>]+>/g, '').trim()
+                        };
+                    })
+                    .filter(n => n.archivo && n.archivo.toLowerCase() !== actual && n.archivo.toLowerCase() !== 'menu.html');
+
+                if (items.length > 0) {
+                    const recientes = items.slice(-3).reverse();
+                    grid.innerHTML = recientes.map(n => `
+                        <a href="${n.archivo}" class="border border-tinta bg-papel/70 hover:bg-white p-3 block transition">
+                            <span class="font-mono text-[9px] font-bold uppercase text-yolitli block">${n.fecha}</span>
+                            <span class="font-display font-bold text-tinta block mt-1">${n.titulo}</span>
+                            <span class="font-mono text-[10px] text-yolitli underline block mt-2">Abrir nota &rarr;</span>
+                        </a>
+                    `).join('');
+                    if (badge) badge.innerText = `RSS EN VIVO (${items.length} NOTAS)`;
+                }
+            } catch (e) {}
+        }
+
+        cargarNotasRelacionadas();
+    </script>
+</body>
+</html>
