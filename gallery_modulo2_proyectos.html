@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acervo y Módulos Crecientes — Colectivo Azcapaltin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0A0C0B;
+      --bg-panel: #111513;
+      --bg-card: #161B18;
+      --ink-light: #F4F1EA;
+      --ink-muted: #A7B0AA;
+      --yolitli: #1B3B2B;
+      --yolitli-bright: #39E58C;
+      --gold: #C69B3A;
+      --border-dark: rgba(198, 155, 58, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Encabezado Institucional Imponente */
+    .hero-institucional {
+      background: radial-gradient(circle at top, #182720 0%, #0A0C0B 72%);
+      border-bottom: 2px solid var(--gold);
+      padding: 2.5rem 1.5rem 2.25rem;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-frame {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      padding: 8px;
+      background: #0E1210;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 36px rgba(198, 155, 58, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1.titulo-imponente {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3.35rem);
+      font-weight: 800;
+      color: var(--ink-light);
+      letter-spacing: 0.02em;
+    }
+    .subtitulo-hero {
+      max-width: 780px;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+    .nav-pildoras {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+    .nav-pildoras a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-decoration: none;
+      color: var(--ink-light);
+      border: 1px solid var(--border-dark);
+      background: rgba(27, 59, 43, 0.35);
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .nav-pildoras a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(198, 155, 58, 0.12);
+    }
+
+    /* Cinta tipo Casa de Bolsa / Reloj Digital */
+    .cinta-bolsa {
+      background: #050706;
+      border-bottom: 1px solid #232B27;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      min-height: 52px;
+    }
+    .etiqueta-bolsa {
+      background: var(--gold);
+      color: #080908;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .pista-bolsa-wrap {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .pista-bolsa {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      white-space: nowrap;
+      animation: tickerDesplazar 42s linear infinite;
+      padding-left: 1.5rem;
+    }
+    .pista-bolsa:hover { animation-play-state: paused; }
+    .item-bolsa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #E7EFEA;
+      text-decoration: none;
+    }
+    .num-digital {
+      background: #101714;
+      color: #39E58C;
+      border: 1px solid rgba(57, 229, 140, 0.35);
+      padding: 0.16rem 0.48rem;
+      border-radius: 3px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .separador-bolsa { color: var(--gold); opacity: 0.7; }
+    @keyframes tickerDesplazar {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Contenedor de 3 Módulos Crecientes */
+    .contenedor-modulos {
+      max-width: 1180px;
+      margin: 2.5rem auto 2.5rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .modulo-creciente {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-top: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .modulo-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .modulo-titulo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--ink-light);
+      margin-top: 0.25rem;
+    }
+    .modulo-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-top: 0.5rem;
+    }
+    .zona-dinamica {
+      background: var(--bg-card);
+      border: 1px dashed rgba(198, 155, 58, 0.35);
+      border-radius: 4px;
+      padding: 0.9rem;
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .btn-modulo {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0B0E0C;
+      background: var(--gold);
+      padding: 0.65rem 1rem;
+      border-radius: 4px;
+      transition: opacity 0.2s ease;
+    }
+    .btn-modulo:hover { opacity: 0.9; }
+    .btn-secundario {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    /* Sección Expandida del Módulo 02: Biblioteca + Zona de Proyectos/Propuestas/Exhortos */
+    .seccion-modulo-02 {
+      max-width: 1180px;
+      margin: 0 auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+    .marco-biblioteca {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-top: 4px solid var(--yolitli-bright);
+      border-radius: 6px;
+      padding: 1.75rem;
+    }
+    .cabecera-b2 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(198, 155, 58, 0.2);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .filtros-clave {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .btn-filtro {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: #161B18;
+      color: var(--ink-light);
+      border: 1px solid rgba(198, 155, 58, 0.35);
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-filtro.activo, .btn-filtro:hover {
+      background: var(--gold);
+      color: #0A0C0B;
+      font-weight: 700;
+    }
+    .grid-acervo-3col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+    .columna-acervo {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 5px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .columna-acervo h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--ink-light);
+      border-bottom: 1px solid rgba(198, 155, 58, 0.25);
+      padding-bottom: 0.45rem;
+    }
+    .tarjeta-doc {
+      background: #0E1210;
+      border: 1px solid rgba(198, 155, 58, 0.22);
+      border-radius: 4px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .badges-doc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+    }
+    .badge-tipo {
+      padding: 0.12rem 0.42rem;
+      border-radius: 3px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-ex { background: rgba(198, 155, 58, 0.2); color: #F5C96B; border: 1px solid #C69B3A; }
+    .badge-proj { background: rgba(57, 229, 140, 0.16); color: #39E58C; border: 1px solid #39E58C; }
+    .badge-prop { background: rgba(96, 165, 250, 0.18); color: #93C5FD; border: 1px solid #60A5FA; }
+    .badge-matriz { background: #18211C; color: #D1DBD5; border: 1px solid #33423A; }
+    .titulo-doc {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-light);
+      text-decoration: none;
+    }
+    .titulo-doc:hover { color: var(--gold); text-decoration: underline; }
+    .meta-doc {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+    .regla-nomenclatura {
+      margin-top: 1.25rem;
+      background: #0B0E0C;
+      border-left: 3px solid var(--gold);
+      padding: 0.85rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    .regla-nomenclatura code { color: var(--yolitli-bright); }
+
+    footer {
+      border-top: 1px solid #1E2522;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. ENCABEZADO INSTITUCIONAL IMPONENTE -->
+  <header class="hero-institucional">
+    <div class="hero-inner">
+      <div class="logo-frame">
+        <img src="inventario/logos/logo_colazc.png" alt="Emblema Colectivo Azcapaltin" />
+      </div>
+      <div class="kicker">Colectivo Azcapaltin • Lugar de Hormigas • Proyecto YOLITLI</div>
+      <h1 class="titulo-imponente">Expediente Sierra Alta — Acervo y Módulos</h1>
+      <p class="subtitulo-hero">
+        Arquitectura modular de consulta documental, cartografía territorial de Hidalgo, biblioteca de expedientes, proyectos y exhortos con nomenclatura Matriz YOLITLI.
+      </p>
+      <nav class="nav-pildoras" aria-label="Navegación principal">
+        <a href="index.html">Portada de Notas</a>
+        <a href="#modulo-1-maps">01. Maps (1 km)</a>
+        <a href="#catalogo-pdfs-oficial">02. Biblioteca, Proyectos y Marco Oficial</a>
+        <a href="#modulo-3-expansion">03. Próximo Módulo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. CINTA CORREDIZA TIPO CASA DE BOLSA / RELOJ DIGITAL -->
+  <section class="cinta-bolsa" aria-label="Titulares en movimiento desde RSS">
+    <div class="etiqueta-bolsa">FEED LIVE • RSS</div>
+    <div class="pista-bolsa-wrap">
+      <div class="pista-bolsa" id="pista-titulares-bolsa">
+        <span class="item-bolsa"><span class="num-digital">01</span> Cargando titulares desde rss.xml...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TRES MÓDULOS CRECIENTES -->
+  <main class="contenedor-modulos">
+
+    <!-- MÓDULO CRECIENTE 1: MAPS (HIDALGO FONDO NEGRO + RADIOS DE 1 KM) -->
+    <article class="modulo-creciente" id="modulo-1-maps">
+      <div>
+        <div class="modulo-tag">Módulo Creciente 01 • Cartografía</div>
+        <h2 class="modulo-titulo">Maps: Hidalgo y Alcance de 1 km</h2>
+        <p class="modulo-desc">
+          Enlace a la vista cartográfica en fondo oscuro sobre Hidalgo y municipios/instituciones detectadas en los titulares, trazando radios de 1 km por punto.
+        </p>
+        <div class="zona-dinamica" id="resumen-instituciones-mapa">
+          Detectando instituciones y municipios desde los titulares del RSS...
+        </div>
+      </div>
+      <a class="btn-modulo" href="maps.html">Abrir Página Maps (1 km)</a>
+    </article>
+
+    <!-- MÓDULO CRECIENTE 2: BIBLIOTECA PDF + PROYECTOS/EXHORTOS + DOCUMENTACIÓN OFICIAL -->
+    <article class="modulo-creciente" id="modulo-2-biblioteca">
+      <div>
+        <div class="modulo-tag">Módulo Creciente 02 • Acervo Documental</div>
+        <h2 class="modulo-titulo">Biblioteca, Proyectos y Marco Oficial</h2>
+        <p class="modulo-desc">
+          Repositorio indexado por clave <code>ex-</code> / <code>proj-</code> / <code>prop-</code> + clave Matriz YOLITLI en <code>inventario/proyectos/</code>, PDFs de expedientes y normativa interna del Colectivo.
+        </p>
+        <div class="zona-dinamica" id="resumen-modulo-2">
+          <strong>3 ejes activos sin editar HTML:</strong><br />
+          • Zona de Proyectos, Propuestas y Exhortos (<code>inventario/proyectos/</code>)<br />
+          • Documentación Oficial del Colectivo (Constitución, Reglamentos, Actas)<br />
+          • Biblioteca de PDFs y Folios PNT (<code>inventario/PDF_consult/</code>)
+        </div>
+      </div>
+      <a class="btn-modulo" href="#catalogo-pdfs-oficial">Abrir Biblioteca y Proyectos</a>
+    </article>
+
+    <!-- MÓDULO CRECIENTE 3: ACCESO A SIGUIENTE PÁGINA CRECIENTE -->
+    <article class="modulo-creciente" id="modulo-3-expansion">
+      <div>
+        <div class="modulo-tag">Módulo Creciente 03 • Expansión Escalonada</div>
+        <h2 class="modulo-titulo">Siguiente Módulo Creciente</h2>
+        <p class="modulo-desc">
+          Puerta de enlace hacia el siguiente módulo independiente que construiremos a continuación, manteniendo intacta la estructura de esta página.
+        </p>
+        <div class="zona-dinamica">
+          Listo para vincular la siguiente página modular del portafolio sin modificar los módulos 1 y 2.
+        </div>
+      </div>
+      <a class="btn-modulo btn-secundario" href="modulo-siguiente.html">Ir al Siguiente Módulo</a>
+    </article>
+
+  </main>
+
+  <!-- SECCIÓN DETALLADA DEL MÓDULO 02: ZONA DE PROYECTOS/EXHORTOS + MARCO OFICIAL + BIBLIOTECA PDF -->
+  <section class="seccion-modulo-02" id="catalogo-pdfs-oficial">
+    <div class="marco-biblioteca">
+      <div class="cabecera-b2">
+        <div>
+          <div class="modulo-tag">Módulo Creciente 02 • Indexación Automática por Clave</div>
+          <h2 class="modulo-titulo">Biblioteca PDF, Documentación Oficial y Zona de Proyectos / Exhortos</h2>
+        </div>
+        <div class="filtros-clave" role="group" aria-label="Filtrar proyectos por prefijo">
+          <button class="btn-filtro activo" data-filtro="TODOS">Todos</button>
+          <button class="btn-filtro" data-filtro="EX">Exhortos (ex-)</button>
+          <button class="btn-filtro" data-filtro="PROJ">Proyectos (proj-)</button>
+          <button class="btn-filtro" data-filtro="PROP">Propuestas (prop-)</button>
+        </div>
+      </div>
+
+      <div class="grid-acervo-3col">
+        <!-- COLUMNA A: ZONA DE PROYECTOS, PROPUESTAS Y EXHORTOS (inventario/proyectos/) -->
+        <div class="columna-acervo" style="border-top: 3px solid #39E58C;">
+          <h3>A. Zona de Proyectos, Propuestas y Exhortos</h3>
+          <p style="font-size:0.8rem; color:var(--ink-muted);">
+            Carpeta vinculada: <code>inventario/proyectos/</code> (lectura automática vía API de GitHub + <code>biblioteca-acervo.json</code>).
+          </p>
+          <div id="lista-proyectos-exhortos" style="display:flex; flex-direction:column; gap:0.65rem;">
+            <div class="tarjeta-doc">
+              <span class="meta-doc">Escaneando inventario/proyectos/...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA B: DOCUMENTACIÓN OFICIAL DEL COLECTIVO AZCAPALTIN -->
+        <div class="columna-acervo" style="border-top: 3px solid #C69B3A;">
+          <h3>B. Documentación Oficial del Colectivo</h3>
+          <p style="font-size:0.8rem; color:var(--ink-muted);">
+            Constitución, gobernanza, reglamentos internos y directrices institucionales de Colectivo Azcapaltin.
+          </p>
+          <div id="lista-documentacion-oficial" style="display:flex; flex-direction:column; gap:0.65rem;">
+            <div class="tarjeta-doc">
+              <div class="badges-doc">
+                <span class="badge-tipo badge-matriz">OFICIAL • AZC-YOL-v2</span>
+              </div>
+              <span class="titulo-doc">Carta Magna Institucional y Constitución del Colectivo</span>
+              <span class="meta-doc">Pendiente de vincular PDF en biblioteca-acervo.json</span>
+            </div>
+            <div class="tarjeta-doc">
+              <div class="badges-doc">
+                <span class="badge-tipo badge-matriz">REGLAMENTO 01</span>
+              </div>
+              <span class="titulo-doc">Reglamento de Gobernanza, Investiduras y Cinco Asientos Estratégicos</span>
+              <span class="meta-doc">Pendiente de vincular PDF en biblioteca-acervo.json</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA C: BIBLIOTECA GENERAL DE PDFs Y FOLIOS PNT -->
+        <div class="columna-acervo" style="border-top: 3px solid #60A5FA;">
+          <h3>C. Biblioteca Ordenada de PDFs y Folios</h3>
+          <p style="font-size:0.8rem; color:var(--ink-muted);">
+            Carpeta vinculada: <code>inventario/PDF_consult/</code> y expedientes públicos en PDF.
+          </p>
+          <div id="lista-biblioteca-pdfs" style="display:flex; flex-direction:column; gap:0.65rem;">
+            <div class="tarjeta-doc">
+              <span class="meta-doc">Escaneando inventario/PDF_consult/...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="regla-nomenclatura">
+        <strong>Convención estándar para nombres de archivo en <code>inventario/proyectos/</code> (compatible con URLs web):</strong><br />
+        Usa guiones en lugar de diagonales dentro del nombre de archivo para evitar subcarpetas accidentales:<br />
+        <code>[ex|proj|prop]-[CLAVE_MATRIZ_YOLITLI]-[ID_ARCHIVO].[ext]</code><br />
+        Ejemplos válidos: <code>ex-AZC-YOL-v2-BH-003-001.pdf</code> • <code>proj-AZC-YOL-v2-BH-005-001.pdf</code> • <code>prop-AZC-YOL-v2-BH-005-002.pdf</code>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Colectivo Azcapaltin • Lugar de Hormigas • Proyecto YOLITLI — Licencia CC BY-NC-SA 4.0
+  </footer>
+
+  <script>
+    const REPO_OWNER = "colectivoazcapaltin";
+    const REPO_NAME = "expediente-sierra-alta";
+    const REPO_BRANCH = "main";
+
+    const INSTITUCIONES_REFERENCIA = [
+      { nombre: "Ayuntamiento de Tepehuacán de Guerrero", clave: "Tepehuacán" },
+      { nombre: "CNDH (Comisión Nacional de los Derechos Humanos)", clave: "CNDH" },
+      { nombre: "CDHEH (Comisión de Derechos Humanos del Estado de Hidalgo)", clave: "CDHEH" },
+      { nombre: "INPI", clave: "INPI" },
+      { nombre: "SEGOB", clave: "SEGOB" },
+      { nombre: "ITAIH / Contraloría Estatal", clave: "ITAIH" },
+      { nombre: "Ayuntamiento de Lolotla", clave: "Lolotla" },
+      { nombre: "Ayuntamiento de Xochicoatlán", clave: "Xochicoatlán" },
+      { nombre: "Visitaduría / Molango", clave: "Molango" },
+      { nombre: "CONAPRED", clave: "CONAPRED" },
+      { nombre: "Compañía Minera Autlán", clave: "Autlán" }
+    ];
+
+    // Parser de la nomenclatura: ex/proj/prop + (clave matriz yolitli) + identificador + extensión
+    function analizarClaveArchivo(nombreArchivo) {
+      const sinExt = nombreArchivo.replace(/\.[^.]+$/, "");
+      const ext = (nombreArchivo.split(".").pop() || "").toUpperCase();
+      // Soporta separadores "-", "_" o "/"
+      const match = sinExt.match(/^(ex|proj|prop)[-_/](.+)[-_/]([^-_/]+)$/i);
+      if (match) {
+        return {
+          prefijo: match[1].toUpperCase(),
+          claveMatriz: match[2],
+          idArchivo: match[3],
+          ext
+        };
+      }
+      const prefSimple = sinExt.match(/^(ex|proj|prop)[-_/](.+)$/i);
+      if (prefSimple) {
+        return {
+          prefijo: prefSimple[1].toUpperCase(),
+          claveMatriz: "AZC-YOL-v2",
+          idArchivo: prefSimple[2],
+          ext
+        };
+      }
+      return {
+        prefijo: "DOC",
+        claveMatriz: "SIN-CLAVE",
+        idArchivo: sinExt,
+        ext
+      };
+    }
+
+    async function cargarTitularesBolsa() {
+      const pista = document.getElementById("pista-titulares-bolsa");
+      const resumenMapa = document.getElementById("resumen-instituciones-mapa");
+      try {
+        const resp = await fetch("rss.xml", { cache: "no-store" });
+        const xmlText = await resp.text();
+        const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+        const items = Array.from(doc.querySelectorAll("item"));
+        if (!items.length) return;
+
+        const titulares = items.map((item, idx) => ({
+          num: String(idx + 1).padStart(2, "0"),
+          titulo: (item.querySelector("title")?.textContent || "").trim(),
+          enlace: (item.querySelector("link")?.textContent || "#").trim()
+        }));
+
+        const textoUnido = titulares.map(t => t.titulo).join(" ");
+        const detectadas = INSTITUCIONES_REFERENCIA.filter(inst =>
+          textoUnido.toLowerCase().includes(inst.clave.toLowerCase())
+        );
+
+        if (resumenMapa) {
+          resumenMapa.innerHTML = `
+            <strong>${detectadas.length} instituciones/municipios detectados en titulares</strong> (radio de referencia: <strong>1.0 km</strong> por punto en <code>maps.html</code>):<br />
+            <span style="color:#39E58C; font-family:'JetBrains Mono', monospace; font-size:0.78rem;">
+              ${detectadas.map(d => "• " + d.nombre).join("<br />")}
+            </span>
+          `;
+        }
+
+        const renderBloque = () => titulares.map(t => `
+          <a class="item-bolsa" href="${t.enlace}">
+            <span class="num-digital">${t.num}</span>
+            <span>${t.titulo}</span>
+            <span class="separador-bolsa">◆</span>
+          </a>
+        `).join("");
+
+        pista.innerHTML = renderBloque() + renderBloque();
+      } catch (err) {
+        console.warn("No se pudo leer rss.xml:", err);
+      }
+    }
+
+    let listaProyectosGlobal = [];
+
+    function renderizarProyectos(filtro = "TODOS") {
+      const cont = document.getElementById("lista-proyectos-exhortos");
+      if (!cont) return;
+
+      const filtrados = listaProyectosGlobal.filter(item =>
+        filtro === "TODOS" ? true : item.meta.prefijo === filtro
+      );
+
+      if (!filtrados.length) {
+        cont.innerHTML = `
+          <div class="tarjeta-doc">
+            <span class="meta-doc">Aún no hay archivos en <code>inventario/proyectos/</code> con este filtro. Sube un archivo con formato <code>ex-AZC-YOL-v2-BH-003-01.pdf</code>, <code>proj-...</code> o <code>prop-...</code> y aparecerá aquí automáticamente.</span>
+          </div>`;
+        return;
+      }
+
+      cont.innerHTML = filtrados.map(item => {
+        const badgeClass =
+          item.meta.prefijo === "EX" ? "badge-ex" :
+          item.meta.prefijo === "PROJ" ? "badge-proj" : "badge-prop";
+        const etiquetaTipo =
+          item.meta.prefijo === "EX" ? "EXHORTO (EX)" :
+          item.meta.prefijo === "PROJ" ? "PROYECTO (PROJ)" :
+          item.meta.prefijo === "PROP" ? "PROPUESTA (PROP)" : "DOCUMENTO";
+
+        return `
+          <div class="tarjeta-doc">
+            <div class="badges-doc">
+              <span class="badge-tipo ${badgeClass}">${etiquetaTipo}</span>
+              <span class="badge-tipo badge-matriz">Matriz: ${item.meta.claveMatriz}</span>
+              <span class="badge-tipo badge-matriz">ID: ${item.meta.idArchivo}</span>
+            </div>
+            <a class="titulo-doc" href="${item.url}" target="_blank" rel="noopener">${item.titulo || item.archivo}</a>
+            <span class="meta-doc">Archivo: ${item.archivo} (${item.meta.ext})</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function cargarCarpetaGitHub(rutaCarpeta) {
+      const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${rutaCarpeta}?ref=${REPO_BRANCH}`;
+      const resp = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } });
+      if (!resp.ok) return [];
+      const data = await resp.json();
+      if (!Array.isArray(data)) return [];
+      return data.filter(f => f.type === "file" && !/^readme\.md$/i.test(f.name));
+    }
+
+    async function inicializarModulo02() {
+      let jsonAcervo = { documentacion_oficial: [], proyectos: [], pdfs: [] };
+      try {
+        const rJson = await fetch("biblioteca-acervo.json", { cache: "no-store" });
+        if (rJson.ok) jsonAcervo = await rJson.json();
+      } catch (_) {}
+
+      // 1. Cargar inventario/proyectos/ automáticamente desde GitHub + JSON opcional
+      const archivosProyectos = await cargarCarpetaGitHub("inventario/proyectos");
+      const desdeGitHub = archivosProyectos.map(f => ({
+        archivo: f.name,
+        titulo: f.name,
+        url: `inventario/proyectos/${encodeURIComponent(f.name)}`,
+        meta: analizarClaveArchivo(f.name)
+      }));
+
+      const desdeJsonProj = (jsonAcervo.proyectos || []).map(p => ({
+        archivo: p.archivo || p.titulo,
+        titulo: p.titulo,
+        url: p.url,
+        meta: analizarClaveArchivo(p.archivo || p.clave || p.titulo)
+      }));
+
+      const mapaUnico = new Map();
+      [...desdeJsonProj, ...desdeGitHub].forEach(it => mapaUnico.set(it.url, it));
+      listaProyectosGlobal = Array.from(mapaUnico.values());
+      renderizarProyectos("TODOS");
+
+      // 2. Cargar Documentación Oficial si existe en biblioteca-acervo.json
+      const contOficial = document.getElementById("lista-documentacion-oficial");
+      if (contOficial && Array.isArray(jsonAcervo.documentacion_oficial) && jsonAcervo.documentacion_oficial.length) {
+        contOficial.innerHTML = jsonAcervo.documentacion_oficial.map(doc => `
+          <div class="tarjeta-doc">
+            <div class="badges-doc">
+              <span class="badge-tipo badge-matriz">${doc.clave || "OFICIAL • AZC-YOL-v2"}</span>
+            </div>
+            <a class="titulo-doc" href="${doc.url}" target="_blank" rel="noopener">${doc.titulo}</a>
+            <span class="meta-doc">${doc.descripcion || doc.url}</span>
+          </div>
+        `).join("");
+      }
+
+      // 3. Cargar Biblioteca de PDFs desde inventario/PDF_consult + JSON opcional
+      const contPdfs = document.getElementById("lista-biblioteca-pdfs");
+      const archivosPdfConsult = await cargarCarpetaGitHub("inventario/PDF_consult");
+      const listaPdfs = [
+        ...(jsonAcervo.pdfs || []).map(p => ({
+          titulo: p.titulo,
+          url: p.url,
+          categoria: p.categoria || "Expediente PDF"
+        })),
+        ...archivosPdfConsult.map(f => ({
+          titulo: f.name,
+          url: `inventario/PDF_consult/${encodeURIComponent(f.name)}`,
+          categoria: "PDF_consult"
+        }))
+      ];
+
+      if (contPdfs) {
+        if (!listaPdfs.length) {
+          contPdfs.innerHTML = `<div class="tarjeta-doc"><span class="meta-doc">No se detectaron PDFs adicionales aún.</span></div>`;
+        } else {
+          contPdfs.innerHTML = listaPdfs.map(pdf => `
+            <div class="tarjeta-doc">
+              <div class="badges-doc">
+                <span class="badge-tipo badge-matriz">${pdf.categoria}</span>
+              </div>
+              <a class="titulo-doc" href="${pdf.url}" target="_blank" rel="noopener">${pdf.titulo}</a>
+              <span class="meta-doc">${pdf.url}</span>
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    document.querySelectorAll(".btn-filtro").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-filtro").forEach(b => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        renderizarProyectos(btn.dataset.filtro);
+      });
+    });
+
+    cargarTitularesBolsa();
+    inicializarModulo02();
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "colectivo": "Colectivo Azcapaltin",
+    "proyecto": "Proyecto YOLITLI",
+    "convencion_proyectos": "[ex|proj|prop]-[CLAVE_MATRIZ_YOLITLI]-[ID_ARCHIVO].[ext]"
+  },
+  "documentacion_oficial": [
+    {
+      "clave": "AZC-YOL-v2 • CARTA MAGNA",
+      "titulo": "Ficha Técnica de Expediente y Carta Magna Institucional",
+      "descripcion": "Marco constitutivo y consulta pública del Colectivo Azcapaltin",
+      "url": "inventario/proyectos/prop-AZC-YOL-v2-BH-001-carta-magna.pdf"
+    },
+    {
+      "clave": "AZC-YOL-v2 • REGLAMENTO 01",
+      "titulo": "Reglamento 01: De Gobernanza, Investiduras y los Cinco Asientos Estratégicos",
+      "descripcion": "Normativa interna de organización y asientos del Colectivo",
+      "url": "inventario/proyectos/prop-AZC-YOL-v2-BH-001-reglamento-01.pdf"
+    }
+  ],
+  "proyectos": [
+    {
+      "archivo": "ex-AZC-YOL-v2-BH-003-EXH-CONGRESO-2026.pdf",
+      "titulo": "Exhorto Ciudadano, Comunitario y Constitucional — Reforma Art. 141 Fracc. XV Hidalgo",
+      "url": "inventario/proyectos/ex-AZC-YOL-v2-BH-003-EXH-CONGRESO-2026.pdf"
+    },
+    {
+      "archivo": "proj-AZC-YOL-v2-BH-005-YOLITLI-TEPEHUACAN.pdf",
+      "titulo": "Proyecto YOLITLI — Propuesta de Viabilidad Técnica e Institucional",
+      "url": "inventario/proyectos/proj-AZC-YOL-v2-BH-005-YOLITLI-TEPEHUACAN.pdf"
+    }
+  ],
+  "pdfs": []
+}
