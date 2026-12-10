@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto YOLITLI — Visor Progresivo de Propuestas y Bitácora de Notas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0A0C0B;
+      --bg-panel: #111513;
+      --bg-card: #161B18;
+      --ink-light: #F4F1EA;
+      --ink-muted: #A7B0AA;
+      --yolitli-bright: #39E58C;
+      --gold: #C69B3A;
+      --blue-info: #60A5FA;
+      --border-dark: rgba(198, 155, 58, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.68;
+    }
+    header.visor-header {
+      background: radial-gradient(circle at top, #182720 0%, #0A0C0B 78%);
+      border-bottom: 2px solid var(--gold);
+      padding: 2rem 1.5rem;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand img {
+      width: 58px; height: 58px; border-radius: 50%;
+      border: 2px solid var(--gold); background: #0D110F; padding: 4px; object-fit: contain;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
+      letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold);
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .nav-pills a {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      text-decoration: none; color: var(--gold); border: 1px solid var(--gold);
+      padding: 0.45rem 0.85rem; border-radius: 4px; transition: all 0.2s ease;
+    }
+    .nav-pills a:hover { background: var(--gold); color: #0A0C0B; font-weight: 700; }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 3vw, 2.2rem); color: var(--ink-light); margin-bottom: 0.4rem;
+    }
+    .subtitulo { font-size: 0.93rem; color: var(--ink-muted); max-width: 920px; }
+
+    main { padding: 2rem 1.5rem 4rem; display: flex; flex-direction: column; gap: 2rem; }
+    section.panel {
+      background: var(--bg-panel); border: 1px solid var(--border-dark);
+      border-radius: 6px; padding: 1.6rem;
+    }
+    section.panel h2 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.32rem;
+      color: var(--ink-light); border-bottom: 1px solid rgba(198, 155, 58, 0.25);
+      padding-bottom: 0.5rem; margin-bottom: 1rem;
+    }
+    .grid-fases {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.8rem;
+    }
+    .fase-card {
+      background: var(--bg-card); border: 1px solid #25302A; border-radius: 5px; padding: 0.85rem;
+    }
+    .fase-card .rango {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--yolitli-bright); font-weight: 700;
+    }
+    .fase-card .anio {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--gold); margin-bottom: 0.35rem;
+    }
+    .fase-card p { font-size: 0.82rem; color: var(--ink-muted); }
+
+    .propuesta-box {
+      background: var(--bg-card); border: 1px solid rgba(198, 155, 58, 0.3);
+      border-left: 4px solid var(--yolitli-bright); border-radius: 6px; padding: 1.35rem;
+    }
+    .propuesta-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.9rem;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.45rem; }
+    .badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.22rem 0.55rem; border-radius: 3px;
+    }
+    .badge-exh { background: rgba(57, 229, 140, 0.14); color: var(--yolitli-bright); border: 1px solid rgba(57, 229, 140, 0.35); }
+    .badge-clave { background: rgba(198, 155, 58, 0.14); color: var(--gold); border: 1px solid rgba(198, 155, 58, 0.35); }
+    .kpi-box { text-align: right; }
+    .kpi-pct { font-family: 'JetBrains Mono', monospace; font-size: 1.85rem; font-weight: 700; color: var(--yolitli-bright); }
+    .kpi-brecha { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--gold); }
+
+    .barra-bg { width: 100%; height: 14px; background: #1E2723; border-radius: 999px; overflow: hidden; margin: 0.75rem 0 1rem; }
+    .barra-fill { height: 100%; background: linear-gradient(90deg, #1B3B2B 0%, #39E58C 75%, #C69B3A 100%); }
+
+    .lista-notas { display: flex; flex-direction: column; gap: 0.85rem; }
+    .nota-card {
+      background: var(--bg-card); border: 1px solid #26302B;
+      border-left: 3px solid var(--gold); border-radius: 5px; padding: 1rem 1.15rem;
+    }
+    .nota-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--gold); margin-bottom: 0.35rem;
+    }
+    .nota-titulo-link {
+      display: inline-block; font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--yolitli-bright);
+      text-decoration: none; margin-bottom: 0.3rem;
+    }
+    .nota-titulo-link:hover { text-decoration: underline; }
+    .nota-resumen { font-size: 0.85rem; color: var(--ink-muted); }
+
+    footer {
+      border-top: 1px solid #1E2522; padding: 1.75rem 1.5rem;
+      text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="visor-header">
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" />
+          <div>
+            <div class="kicker">Proyecto YOLITLI • Matriz Progresiva Inversa 2026–2036</div>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#A7B0AA;">
+              Visor de Propuestas y Bitácora Editorial • Carpeta proyecto-yolitli/
+            </div>
+          </div>
+        </div>
+        <div class="nav-pills">
+          <a href="index.html">Inicio</a>
+          <a href="gallery.html">Galería y Módulos</a>
+          <a href="maps.html">Cartografía</a>
+        </div>
+      </div>
+
+      <h1>Visor de Propuestas y Notas de Desarrollo (2026–2036)</h1>
+      <p class="subtitulo">
+        Seguimiento plausible por etapas de la Matriz Inversa a 10 años y listado editorial de notas por título legible vinculadas a la carpeta <strong>proyecto-yolitli/</strong>.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h2>I. Escala de la Matriz Progresiva Inversa (Horizonte 2026–2036)</h2>
+      <div id="contenedorFases" class="grid-fases"></div>
+    </section>
+
+    <section class="panel">
+      <h2>II. Propuestas en Seguimiento y Brecha Restante</h2>
+      <div id="contenedorPropuestas"></div>
+    </section>
+
+    <section class="panel">
+      <h2>III. Bitácora de Notas en proyecto-yolitli/ (Lectura por Título)</h2>
+      <div id="contenedorNotas" class="lista-notas"></div>
+    </section>
+  </main>
+
+  <footer>
+    Colectivo Azcapaltin • Proyecto YOLITLI • Ciudad Iconnical — Licencia CC BY-NC-SA 4.0
+  </footer>
+
+  <script>
+    const DATOS_RESPALDO = {
+      fases: [
+        { rango: "0% – 20%", etapa: "Año 1 (2026–2027)", descripcion: "Diagnóstico territorial, fundamentación jurídica y radicación del exhorto." },
+        { rango: "21% – 40%", etapa: "Años 2–3 (2027–2029)", descripcion: "Respaldo intermunicipal, acuerdos de Cabildo y seguimiento institucional." },
+        { rango: "41% – 65%", etapa: "Años 4–6 (2029–2032)", descripcion: "Acuerdo de Consejo, etiquetado presupuestal y definición operativa." },
+        { rango: "66% – 85%", etapa: "Años 7–8 (2032–2035)", descripcion: "Instalación física en Molango, atención itinerante y contraloría ciudadana." },
+        { rango: "86% – 100%", etapa: "Años 9–10 (2035–2036)", descripcion: "Consolidación decenal, evaluación de eficacia y cierre de ciclo." }
+      ],
+      propuestas: [
+        {
+          id: "CA-YOL-V2-EXH-002",
+          clave_corta: "EXH-002 / BH-003–BH-005",
+          titulo: "Reapertura y Restitución de la Visitaduría Regional de la CDHEH en Molango de Escamilla",
+          estado_etiqueta: "EXHORTO INTERMUNICIPAL ACTIVO",
+          avance_plausible: 34,
+          tramo_actual: "Años 2–3 (2027–2029) — Respaldo intermunicipal y acuerdos de Cabildo",
+          sintesis: "Avance plausible del 34%: diagnóstico de la reducción de visitadurías y concentración serrana en Zacualtipán (Fase 1 cerrada al 20%), más el exhorto CA-YOL-V2-EXH-002 y los acuerdos de cabildo en Lolotla (11–0 el 10/Nov/2026) y Xochicoatlán (10 a favor, 1 sin voto el 18/Nov/2026). Falta sumar cabildos pendientes (como el turno de Tlanchinol en diciembre de 2026), acuerdo del Consejo Consultivo de la CDHEH, partida presupuestal en el Congreso de Hidalgo, intérpretes en náhuatl y apertura física operativa.",
+          que_falta: [
+            "Dar seguimiento al turno de Tlanchinol en diciembre de 2026 y demás ayuntamientos de la región.",
+            "Obtener determinación y acuerdo del Consejo Consultivo de la CDHEH con presupuesto desagregado por sede.",
+            "Garantizar cobertura de atención en lengua náhuatl y seguimiento ante el Congreso de Hidalgo y la CNDH (expediente VT.H-0158-26).",
+            "Concretar la reapertura física de la sede en Molango de Escamilla con personal y servicio continuo."
+          ]
+        }
+      ],
+      notas: [
+        {
+          archivo: "01-molango-restitucion-visitaduria.html",
+          titulo: "La Sierra también merece Derechos Humanos: expediente y balance de la Visitaduría en Molango",
+          fecha: "2026-11-26",
+          avance_referencia: 34,
+          resumen: "Consolidación probatoria del exhorto CA-YOL-V2-EXH-002, antecedentes ante la CDHEH y seguimiento intermunicipal."
+        },
+        {
+          archivo: "02-molango-respuesta-folio-2826.html",
+          titulo: "Respuesta municipal del folio 130221900002826: alcances, antecedentes y cierre de transparencia",
+          fecha: "2026-11-26",
+          avance_referencia: 34,
+          resumen: "Lectura integral de las constancias municipales, respuesta bilingüe y precisiones del oficio PMLH/UT//027/2026."
+        },
+        {
+          archivo: "03-xochicoatlan-cabildo-folio-2426.html",
+          titulo: "Cabildo de Xochicoatlán (folio 130226300002426): respaldo a Molango, límites locales y oficios",
+          fecha: "2026-11-25",
+          avance_referencia: 34,
+          resumen: "35ª Sesión Ordinaria del 18 de noviembre de 2026, postura sobre infraestructura y turnos de comisiones edilicias."
+        },
+        {
+          archivo: "04-lolotla-votacion-unanime-y-cierre.html",
+          titulo: "Lolotla aprueba 11–0 respaldar la sede en Molango y cierra el folio 130221900002826",
+          fecha: "2026-11-26",
+          avance_referencia: 34,
+          resumen: "53ª Sesión Ordinaria del 10 de noviembre de 2026, votación 4–6–1 sobre oficina local y oficio PMLH/UT//027/2026."
+        },
+        {
+          archivo: "05-brecha-66-que-hace-falta-al-2036.html",
+          titulo: "¿Qué hace falta? La brecha del 66%, la CDHEH, el Congreso, los cabildos y la ruta al 2036",
+          fecha: "2026-12-10",
+          avance_referencia: 34,
+          resumen: "Diagnóstico de los pasos pendientes para convertir acuerdos municipales en reapertura efectiva y arraigo comunitario."
+        }
+      ]
+    };
+
+    function renderVisor(data) {
+      const fases = data.fases || (data.propuestas && data.propuestas[0] && data.propuestas[0].fases) || DATOS_RESPALDO.fases;
+      const propuestas = data.propuestas || DATOS_RESPALDO.propuestas;
+      const notas = data.notas_carpeta_proyecto_yolitli || data.notas || DATOS_RESPALDO.notas;
+
+      document.getElementById("contenedorFases").innerHTML = fases.map(f => `
+        <article class="fase-card">
+          <div class="rango">${f.rango}</div>
+          <div class="anio">${f.etapa}</div>
+          <p>${f.descripcion}</p>
+        </article>
+      `).join("");
+
+      document.getElementById("contenedorPropuestas").innerHTML = propuestas.map(p => {
+        const brecha = 100 - Number(p.avance_plausible || 0);
+        const items = (p.que_falta || []).map(x => `<li style="margin-bottom:0.3rem;">${x}</li>`).join("");
+        return `
+          <article class="propuesta-box">
+            <div class="propuesta-top">
+              <div>
+                <div class="badge-row">
+                  <span class="badge badge-exh">${p.estado_etiqueta || "EN SEGUIMIENTO"}</span>
+                  <span class="badge badge-clave">${p.id} • ${p.clave_corta || ""}</span>
+                </div>
+                <h3 style="font-family:'Playfair Display', Georgia, serif; font-size:1.25rem; color:#F4F1EA;">${p.titulo}</h3>
+                <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:#A7B0AA; margin-top:0.2rem;">${p.tramo_actual || ""}</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-pct">${p.avance_plausible}%</div>
+                <div class="kpi-brecha">Brecha restante: ${brecha}%</div>
+              </div>
+            </div>
+            <div class="barra-bg"><div class="barra-fill" style="width:${p.avance_plausible}%;"></div></div>
+            <p style="font-size:0.88rem; color:#E5ECE8; margin-bottom:0.75rem;">${p.sintesis}</p>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.74rem; color:#C69B3A; text-transform:uppercase; margin-bottom:0.35rem;">¿Qué hace falta?</div>
+            <ul style="padding-left:1.2rem; font-size:0.84rem; color:#A7B0AA;">${items}</ul>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("contenedorNotas").innerHTML = notas.map(n => `
+        <article class="nota-card">
+          <div class="nota-meta">
+            <span>${n.fecha} • Avance de referencia: ${n.avance_referencia}%</span>
+            <span>proyecto-yolitli/${n.archivo}</span>
+          </div>
+          <a class="nota-titulo-link" href="proyecto-yolitli/${n.archivo}">${n.titulo}</a>
+          <p class="nota-resumen">${n.resumen}</p>
+        </article>
+      `).join("");
+    }
+
+    fetch("proyecto-yolitli/propuestas-yolitli.json")
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(json => renderVisor(json))
+      .catch(() => renderVisor(DATOS_RESPALDO));
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "horizonte_anios": 10,
+  "anio_inicio": 2026,
+  "anio_meta": 2036,
+  "metodologia": "Matriz Progresiva Inversa (100% en Año 10; se descuentan candados institucionales, presupuestales y operativos pendientes)",
+  "notas_carpeta_proyecto_yolitli": [
+    {
+      "archivo": "01-molango-restitucion-visitaduria.html",
+      "archivo_anterior": "nota-molango-01-restitucion-visitaduria.html",
+      "titulo": "La Sierra también merece Derechos Humanos: expediente y balance de la Visitaduría en Molango",
+      "fecha": "2026-11-26",
+      "avance_referencia": 34,
+      "resumen": "Consolidación probatoria del exhorto CA-YOL-V2-EXH-002, antecedentes ante la CDHEH y seguimiento intermunicipal."
+    },
+    {
+      "archivo": "02-molango-respuesta-folio-2826.html",
+      "archivo_anterior": "nota-molango-02-detalle-respuesta.html",
+      "titulo": "Respuesta municipal del folio 130221900002826: alcances, antecedentes y cierre de transparencia",
+      "fecha": "2026-11-26",
+      "avance_referencia": 34,
+      "resumen": "Lectura integral de las constancias municipales, respuesta bilingüe y precisiones del oficio PMLH/UT//027/2026."
+    },
+    {
+      "archivo": "03-xochicoatlan-cabildo-folio-2426.html",
+      "archivo_anterior": "nota-xochicoatlan-03-respuesta-cabildo.html",
+      "titulo": "Cabildo de Xochicoatlán (folio 130226300002426): respaldo a Molango, límites locales y oficios",
+      "fecha": "2026-11-25",
+      "avance_referencia": 34,
+      "resumen": "35ª Sesión Ordinaria del 18 de noviembre de 2026, postura sobre infraestructura y turnos de comisiones edilicias."
+    },
+    {
+      "archivo": "04-lolotla-votacion-unanime-y-cierre.html",
+      "archivo_anterior": "nota-lolotla-04-detalle-respuesta.html",
+      "titulo": "Lolotla aprueba 11–0 respaldar la sede en Molango y cierra el folio 130221900002826",
+      "fecha": "2026-11-26",
+      "avance_referencia": 34,
+      "resumen": "53ª Sesión Ordinaria del 10 de noviembre de 2026, votación 4–6–1 sobre oficina local y oficio PMLH/UT//027/2026."
+    },
+    {
+      "archivo": "05-brecha-66-que-hace-falta-al-2036.html",
+      "archivo_anterior": "nota-pendientes-05-que-hace-falta.html",
+      "titulo": "¿Qué hace falta? La brecha del 66%, la CDHEH, el Congreso, los cabildos y la ruta al 2036",
+      "fecha": "2026-12-10",
+      "avance_referencia": 34,
+      "resumen": "Diagnóstico de los pasos pendientes para convertir acuerdos municipales en reapertura efectiva y arraigo comunitario."
+    }
+  ],
+  "propuestas": [
+    {
+      "id": "CA-YOL-V2-EXH-002",
+      "clave_corta": "EXH-002 / BH-003–BH-005",
+      "titulo": "Reapertura y Restitución de la Visitaduría Regional de la CDHEH en Molango de Escamilla",
+      "estado_etiqueta": "EXHORTO INTERMUNICIPAL ACTIVO",
+      "avance_plausible": 34,
+      "tramo_actual": "Años 2–3 (2027–2029) — Respaldo intermunicipal y acuerdos de Cabildo",
+      "sintesis": "Avance plausible del 34%: diagnóstico de la reducción de visitadurías y concentración serrana en Zacualtipán (Fase 1 cerrada al 20%), más el exhorto CA-YOL-V2-EXH-002 y los acuerdos de cabildo en Lolotla (11–0 el 10/Nov/2026) y Xochicoatlán (10 a favor, 1 sin voto el 18/Nov/2026). Falta sumar cabildos pendientes (como el turno de Tlanchinol en diciembre de 2026), acuerdo del Consejo Consultivo de la CDHEH, partida presupuestal en el Congreso de Hidalgo, intérpretes en náhuatl y apertura física operativa.",
+      "fases": [
+        { "rango": "0% – 20%", "etapa": "Año 1 (2026–2027)", "descripcion": "Diagnóstico territorial, fundamentación jurídica y radicación del exhorto." },
+        { "rango": "21% – 40%", "etapa": "Años 2–3 (2027–2029)", "descripcion": "Respaldo intermunicipal, acuerdos de Cabildo y seguimiento institucional." },
+        { "rango": "41% – 65%", "etapa": "Años 4–6 (2029–2032)", "descripcion": "Acuerdo de Consejo, etiquetado presupuestal y definición operativa." },
+        { "rango": "66% – 85%", "etapa": "Años 7–8 (2032–2035)", "descripcion": "Instalación física en Molango, atención itinerante y contraloría ciudadana." },
+        { "rango": "86% – 100%", "etapa": "Años 9–10 (2035–2036)", "descripcion": "Consolidación decenal, evaluación de eficacia y cierre de ciclo." }
+      ],
+      "que_falta": [
+        "Dar seguimiento al turno de Tlanchinol en diciembre de 2026 y demás ayuntamientos de la región.",
+        "Obtener determinación y acuerdo del Consejo Consultivo de la CDHEH con presupuesto desagregado por sede.",
+        "Garantizar cobertura de atención en lengua náhuatl y seguimiento ante el Congreso de Hidalgo y la CNDH (expediente VT.H-0158-26).",
+        "Concretar la reapertura física de la sede en Molango de Escamilla con personal y servicio continuo."
+      ]
+    }
+  ]
+}
