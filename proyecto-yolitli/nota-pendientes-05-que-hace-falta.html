@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nota 05 — Qué Hace Falta / Brecha 66% y Escalonamiento Institucional (Proyecto YOLITLI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #0A0C0B;
+      --bg-panel: #111513;
+      --bg-card: #161B18;
+      --ink-light: #F4F1EA;
+      --ink-muted: #A7B0AA;
+      --yolitli: #1B3B2B;
+      --yolitli-bright: #39E58C;
+      --gold: #C69B3A;
+      --blue-info: #60A5FA;
+      --border-dark: rgba(198, 155, 58, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.72;
+    }
+    header.nota-header {
+      background: radial-gradient(circle at top, #182720 0%, #0A0C0B 78%);
+      border-bottom: 2px solid var(--gold);
+      padding: 2rem 1.5rem;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand img {
+      width: 60px; height: 60px; border-radius: 50%;
+      border: 2px solid var(--gold); background: #0D110F; padding: 4px; object-fit: contain;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
+      letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold);
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .nav-pills a {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      text-decoration: none; color: var(--gold); border: 1px solid var(--gold);
+      padding: 0.45rem 0.85rem; border-radius: 4px; transition: all 0.2s ease;
+    }
+    .nav-pills a:hover { background: var(--gold); color: #0A0C0B; font-weight: 700; }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 3.1vw, 2.25rem); color: var(--ink-light); margin-bottom: 0.4rem;
+    }
+    .subtitulo-nota { font-size: 0.95rem; color: var(--ink-muted); max-width: 920px; }
+
+    .progreso-banner {
+      margin-top: 1.5rem; background: var(--bg-panel);
+      border: 1px solid var(--border-dark); border-left: 4px solid var(--gold);
+      border-radius: 6px; padding: 1.25rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem;
+    }
+    .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 700; color: var(--yolitli-bright); }
+    .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase; }
+    .barra-wrap { grid-column: 1 / -1; }
+    .barra-bg { width: 100%; height: 14px; background: #1B221F; border-radius: 999px; overflow: hidden; margin-top: 0.4rem; }
+    .barra-val { width: 34%; height: 100%; background: linear-gradient(90deg, #1B3B2B 0%, #39E58C 75%, #C69B3A 100%); }
+
+    main { padding: 2rem 1.5rem 4rem; display: flex; flex-direction: column; gap: 2rem; }
+    section.bloque {
+      background: var(--bg-panel); border: 1px solid var(--border-dark);
+      border-radius: 6px; padding: 1.65rem;
+    }
+    section.bloque h2 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem;
+      color: var(--ink-light); border-bottom: 1px solid rgba(198, 155, 58, 0.25);
+      padding-bottom: 0.5rem; margin-bottom: 1rem;
+    }
+    section.bloque p { font-size: 0.92rem; color: #E5ECE8; margin-bottom: 0.85rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+    .card-box {
+      background: var(--bg-card); border: 1px solid rgba(198, 155, 58, 0.22);
+      border-top: 3px solid var(--gold); border-radius: 5px; padding: 1rem;
+    }
+    .card-box .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--gold); display: block; margin-bottom: 0.3rem; }
+    .card-box p { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0; }
+
+    .caja-grafica { background: var(--bg-card); border: 1px solid #26302B; border-radius: 6px; padding: 1rem; }
+    .caja-grafica h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; color: var(--ink-light); margin-bottom: 0.65rem; }
+
+    .tabla-scroll { overflow-x: auto; margin-top: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { border: 1px solid #26302B; padding: 0.7rem 0.8rem; text-align: left; vertical-align: top; }
+    th { background: #18211C; color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; text-transform: uppercase; }
+    tr:nth-child(even) td { background: #141916; }
+
+    .lista-vinculos { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
+    .vinculo-item {
+      background: var(--bg-card); border: 1px solid rgba(198, 155, 58, 0.25);
+      border-left: 3px solid var(--blue-info); border-radius: 5px; padding: 0.9rem 1rem;
+    }
+    .vinculo-item .folio { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--gold); display: block; margin-bottom: 0.25rem; }
+    .vinculo-item a { color: var(--yolitli-bright); font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+    .vinculo-item a:hover { text-decoration: underline; }
+    .vinculo-item p { font-size: 0.82rem; color: var(--ink-muted); margin: 0.35rem 0 0; }
+
+    footer {
+      border-top: 1px solid #1E2522; padding: 1.75rem 1.5rem;
+      text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nota-header">
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" />
+          <div>
+            <div class="kicker">Nota Subsecuente 05 • Carpeta proyecto-yolitli/ • Matriz Inversa 2026–2036</div>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#A7B0AA;">
+              Expediente CA-YOL-V2-EXH-002 • Queja CDHEH VT.H-0158-26 • Corte Diciembre 2026
+            </div>
+          </div>
+        </div>
+        <div class="nav-pills">
+          <a href="../modulo-siguiente.html">← Visor 10 Años</a>
+          <a href="nota-lolotla-04-detalle-respuesta.html">← Nota 04 Lolotla</a>
+          <a href="nota-molango-01-restitucion-visitaduria.html">Nota 01 Consolidada</a>
+        </div>
+      </div>
+
+      <h1>¿Qué Hace Falta? La Brecha del 66% y los Escalonamientos Pendientes al 2036</h1>
+      <p class="subtitulo-nota">
+        Diagnóstico de lo que aún falta por lograr tras los acuerdos municipales de noviembre de 2026: decisiones presupuestales y operativas de la CDHEH, seguimiento legislativo y federal, cabildos pendientes y apropiación comunitaria de los proyectos.
+      </p>
+
+      <div class="progreso-banner">
+        <div>
+          <div class="kpi-label">Avance Plausible Actual</div>
+          <div class="kpi-num">34%</div>
+        </div>
+        <div>
+          <div class="kpi-label">Brecha Restante (66% del 100%)</div>
+          <div class="kpi-num" style="color:#C69B3A;">66%</div>
+        </div>
+        <div>
+          <div class="kpi-label">Horizonte Matriz Inversa</div>
+          <div class="kpi-num" style="color:#60A5FA;">2026–2036</div>
+        </div>
+        <div class="barra-wrap">
+          <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:#A7B0AA;">
+            <span>34% acumulado (Fase 1 cerrada 20% + 14% en Fase 2)</span>
+            <span>66% pendiente: CDHEH, Congreso, cabildos faltantes y maduración comunitaria</span>
+          </div>
+          <div class="barra-bg"><div class="barra-val"></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="bloque">
+      <h2>I. Por Qué Persiste una Brecha del 66% Pese al Respaldo en Cabildos</h2>
+      <p>
+        Contar con pronunciamientos favorables en los cabildos de Lolotla (10/Nov/2026) y Xochicoatlán (18/Nov/2026) para el regreso de la Visitaduría de Derechos Humanos en Molango de Escamilla abre puerta política, pero **no equivale por sí solo a la reapertura operativa de la sede** ni a la aprobación de los proyectos territoriales del Colectivo:
+      </p>
+      <div class="grid-2">
+        <article class="card-box">
+          <span class="tag">01 • DECISIÓN Y PRESUPUESTO DE LA CDHEH</span>
+          <p>
+            La habilitación efectiva de la sede en Molango de Escamilla depende de las gestiones y determinaciones posteriores de la CDHEH y las instancias estatales competentes, superando la falta de presupuesto desagregado por sede y la inexistencia de intérpretes certificados en náhuatl documentadas en los folios 130226900005326 y 130226900005426.
+          </p>
+        </article>
+        <article class="card-box">
+          <span class="tag">02 • ESCALONAMIENTO ESTATAL, FEDERAL Y CABILDOS</span>
+          <p>
+            Hace falta consolidar el seguimiento ante el Congreso del Estado de Hidalgo, organismos autónomos y vías federales (como la queja ante la CNDH por la omisión de medidas cautelares y dilación procesal en el expediente VT.H-0158-26), además de dar seguimiento a los cabildos de la región (incluyendo el turno de Tlanchinol en diciembre de 2026 y municipios sin resolución definitiva).
+          </p>
+        </article>
+        <article class="card-box">
+          <span class="tag">03 • LÍMITE FISCAL MUNICIPAL Y PROYECTOS</span>
+          <p>
+            Los cabildos de Lolotla y Xochicoatlán rechazaron comprometer recursos o infraestructura física municipal propia para el rubro planteado, y en el cierre de Lolotla (oficio PMLH/UT//027/2026) se asentó que <strong>Proyecto Yolitli</strong> y <strong>Ciudad Iconnical / Icohnical</strong> no cuentan con aprobación como proyectos institucionales municipales.
+          </p>
+        </article>
+        <article class="card-box">
+          <span class="tag">04 • APROPIACIÓN SOCIAL Y CONTINUIDAD AL 2036</span>
+          <p>
+            En la lectura sociológica y de portafolio de la Matriz Inversa a 10 años (2026–2036), falta traducir los expedientes y oficios en comprensión comunitaria cotidiana, validación participativa y sostenimiento institucional sostenido en el tiempo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>II. Gráficas: Avance vs. Brecha Restante y Peso de Frentes Pendientes</h2>
+      <div class="grid-2">
+        <div class="caja-grafica">
+          <h3>Avance Plausible (34%) vs. Brecha Restante al 2036 (66%)</h3>
+          <canvas id="graficaBrechaGlobal"></canvas>
+        </div>
+        <div class="caja-grafica">
+          <h3>Prioridad de Frentes Pendientes en la Ruta de Incidencia</h3>
+          <canvas id="graficaFrentesPendientes"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>III. Tablero de Tareas Pendientes por Frente de Acción</h2>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Frente de Acción</th>
+              <th>Estatus Actual</th>
+              <th>Qué Hace Falta para Avanzar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CDHEH (Sede Molango, presupuesto y náhuatl)</td>
+              <td>Diagnóstico y folios PNT obtenidos; sin reapertura ni partida etiquetada confirmada</td>
+              <td>Determinación y asignación presupuestal/operativa de la CDHEH y cobertura lingüística pertinente, integrando constancias como prueba superveniente en VT.H-0158-26.</td>
+            </tr>
+            <tr>
+              <td>Cabildos de la Sierra Alta</td>
+              <td>Lolotla (11–0) y Xochicoatlán (10–0, 1 s/v) respaldan Molango; Tlanchinol turnado a agenda de diciembre</td>
+              <td>Conocer el desahogo de Tlanchinol en diciembre de 2026 y dar seguimiento a los demás ayuntamientos interpelados sin esperar gasto municipal propio en sedes estatales.</td>
+            </tr>
+            <tr>
+              <td>Instancias Estatales y CNDH</td>
+              <td>Queja federal remitida a CNDH (24/Nov/2026) e interlocución estatal en marcha</td>
+              <td>Seguimiento a la respuesta de la CNDH sobre medidas cautelares/dilación en VT.H-0158-26 y acompañamiento del Congreso y autoridades estatales competentes.</td>
+            </tr>
+            <tr>
+              <td>Proyecto Yolitli y Ciudad Iconnical</td>
+              <td>Sin aprobación como proyectos institucionales municipales en cierre de Lolotla; temas en revisión en Xochicoatlán</td>
+              <td>Fortalecer socialización comunitaria, resguardo de propiedad intelectual y rutas técnicas/comunitarias de validación sin forzar etiquetado municipal prematuro.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>IV. Vínculos a Documentos y Notas Relacionadas</h2>
+      <div class="lista-vinculos">
+        <div class="vinculo-item">
+          <span class="folio">NOTA CONSOLIDADA 01 • EXPEDIENTE BASE</span>
+          <a href="nota-molango-01-restitucion-visitaduria.html">Nota 01: “La Sierra también merece Derechos Humanos” (CA-YOL-V2-EXH-002)</a>
+          <p>Fundamento probatorio estatal y federal sobre el cierre y la restitución de la sede en Molango.</p>
+        </div>
+        <div class="vinculo-item">
+          <span class="folio">NOTA 04 • RESPUESTA DE LOLOTLA</span>
+          <a href="nota-lolotla-04-detalle-respuesta.html">Nota 04: Respuesta de Lolotla (Folio 130221900002826)</a>
+          <p>Detalle de la votación 11–0, respuesta bilingüe, sede local 4–6–1 y oficio PMLH/UT//027/2026.</p>
+        </div>
+        <div class="vinculo-item">
+          <span class="folio">NOTA 03 • RESPUESTA DE XOCHICOATLÁN</span>
+          <a href="nota-xochicoatlan-03-respuesta-cabildo.html">Nota 03: Respuesta de Xochicoatlán (Folio 130226300002426)</a>
+          <p>Detalle de la 35ª Sesión Ordinaria del 18/Nov/2026 y oficios de comisiones.</p>
+        </div>
+        <div class="vinculo-item">
+          <span class="folio">CUADERNO MAESTRO • NOTEBOOKLM</span>
+          <a href="https://notebook.google.com/notebook/2b156fb0-5ca1-4d65-9eb6-6803b0d859a6" target="_blank" rel="noopener">
+            Portafolio Colectivo Azcapaltin
+          </a>
+          <p>Archivo central de relatorías, matrices y seguimiento de actuaciones.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Colectivo Azcapaltin • Proyecto YOLITLI • Ciudad Iconnical — Licencia CC BY-NC-SA 4.0
+  </footer>
+
+  <script>
+    const ctxBrecha = document.getElementById("graficaBrechaGlobal");
+    if (ctxBrecha) {
+      new Chart(ctxBrecha, {
+        type: "doughnut",
+        data: {
+          labels: ["Avance plausible acumulado (34%)", "Brecha restante al 2036 (66%)"],
+          datasets: [{
+            data: [34, 66],
+            backgroundColor: ["#39E58C", "#C69B3A"],
+            borderColor: "#111513",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: "#F4F1EA" } } }
+        }
+      });
+    }
+
+    const ctxFrentes = document.getElementById("graficaFrentesPendientes");
+    if (ctxFrentes) {
+      new Chart(ctxFrentes, {
+        type: "bar",
+        data: {
+          labels: ["CDHEH (sede/presupuesto/náhuatl)", "Cabildos (Tlanchinol/otros)", "CNDH / Congreso / Estado", "Apropiación y proyectos"],
+          datasets: [{
+            label: "Nivel de gestión pendiente (escala cualitativa 1–10)",
+            data: [9, 7, 8, 7],
+            backgroundColor: ["#39E58C", "#60A5FA", "#C69B3A", "#A78BFA"]
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: "#F4F1EA" } } },
+          scales: {
+            x: { ticks: { color: "#A7B0AA" }, grid: { color: "#222B27" } },
+            y: { beginAtZero: true, max: 10, ticks: { stepSize: 2, color: "#A7B0AA" }, grid: { color: "#222B27" } }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

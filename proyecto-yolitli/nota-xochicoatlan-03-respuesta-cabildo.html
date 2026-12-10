@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nota 03 — Respuesta de Xochicoatlán / Folio 130226300002426 (Proyecto YOLITLI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #0A0C0B;
+      --bg-panel: #111513;
+      --bg-card: #161B18;
+      --ink-light: #F4F1EA;
+      --ink-muted: #A7B0AA;
+      --yolitli: #1B3B2B;
+      --yolitli-bright: #39E58C;
+      --gold: #C69B3A;
+      --blue-info: #60A5FA;
+      --border-dark: rgba(198, 155, 58, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.72;
+    }
+    header.nota-header {
+      background: radial-gradient(circle at top, #182720 0%, #0A0C0B 78%);
+      border-bottom: 2px solid var(--gold);
+      padding: 2rem 1.5rem;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand img {
+      width: 60px; height: 60px; border-radius: 50%;
+      border: 2px solid var(--gold); background: #0D110F; padding: 4px; object-fit: contain;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
+      letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold);
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .nav-pills a {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      text-decoration: none; color: var(--gold); border: 1px solid var(--gold);
+      padding: 0.45rem 0.85rem; border-radius: 4px; transition: all 0.2s ease;
+    }
+    .nav-pills a:hover { background: var(--gold); color: #0A0C0B; font-weight: 700; }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 3.1vw, 2.25rem); color: var(--ink-light); margin-bottom: 0.4rem;
+    }
+    .subtitulo-nota { font-size: 0.95rem; color: var(--ink-muted); max-width: 920px; }
+
+    .progreso-banner {
+      margin-top: 1.5rem; background: var(--bg-panel);
+      border: 1px solid var(--border-dark); border-left: 4px solid var(--yolitli-bright);
+      border-radius: 6px; padding: 1.25rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem;
+    }
+    .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 700; color: var(--yolitli-bright); }
+    .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase; }
+    .barra-wrap { grid-column: 1 / -1; }
+    .barra-bg { width: 100%; height: 14px; background: #1B221F; border-radius: 999px; overflow: hidden; margin-top: 0.4rem; }
+    .barra-val { width: 34%; height: 100%; background: linear-gradient(90deg, #1B3B2B 0%, #39E58C 75%, #C69B3A 100%); }
+
+    main { padding: 2rem 1.5rem 4rem; display: flex; flex-direction: column; gap: 2rem; }
+    section.bloque {
+      background: var(--bg-panel); border: 1px solid var(--border-dark);
+      border-radius: 6px; padding: 1.65rem;
+    }
+    section.bloque h2 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem;
+      color: var(--ink-light); border-bottom: 1px solid rgba(198, 155, 58, 0.25);
+      padding-bottom: 0.5rem; margin-bottom: 1rem;
+    }
+    section.bloque p { font-size: 0.92rem; color: #E5ECE8; margin-bottom: 0.85rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+    .card-box {
+      background: var(--bg-card); border: 1px solid rgba(198, 155, 58, 0.22);
+      border-top: 3px solid var(--gold); border-radius: 5px; padding: 1rem;
+    }
+    .card-box .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--yolitli-bright); display: block; margin-bottom: 0.3rem; }
+    .card-box p { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0; }
+
+    .caja-grafica { background: var(--bg-card); border: 1px solid #26302B; border-radius: 6px; padding: 1rem; }
+    .caja-grafica h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; color: var(--ink-light); margin-bottom: 0.65rem; }
+
+    .tabla-scroll { overflow-x: auto; margin-top: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { border: 1px solid #26302B; padding: 0.7rem 0.8rem; text-align: left; vertical-align: top; }
+    th { background: #18211C; color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; text-transform: uppercase; }
+    tr:nth-child(even) td { background: #141916; }
+
+    .lista-vinculos { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
+    .vinculo-item {
+      background: var(--bg-card); border: 1px solid rgba(198, 155, 58, 0.25);
+      border-left: 3px solid var(--blue-info); border-radius: 5px; padding: 0.9rem 1rem;
+    }
+    .vinculo-item .folio { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--gold); display: block; margin-bottom: 0.25rem; }
+    .vinculo-item a { color: var(--yolitli-bright); font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+    .vinculo-item a:hover { text-decoration: underline; }
+    .vinculo-item p { font-size: 0.82rem; color: var(--ink-muted); margin: 0.35rem 0 0; }
+
+    footer {
+      border-top: 1px solid #1E2522; padding: 1.75rem 1.5rem;
+      text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nota-header">
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" />
+          <div>
+            <div class="kicker">Nota Subsecuente 03 • Carpeta proyecto-yolitli/ • Clave CA-YOL-V2-EXH-002</div>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#A7B0AA;">
+              Folio PNT 130226300002426 • Oficio PM/MXTAI/62/11/2026 • 35ª Sesión Cabildo (18/Nov/2026)
+            </div>
+          </div>
+        </div>
+        <div class="nav-pills">
+          <a href="../modulo-siguiente.html">← Visor 10 Años</a>
+          <a href="nota-molango-02-detalle-respuesta.html">← Nota 02 Molango</a>
+          <a href="../gallery.html">Gallery</a>
+        </div>
+      </div>
+
+      <h1>Respuesta de Xochicoatlán: Respaldo en Cabildo al Regreso a Molango y Trámite en Comisiones</h1>
+      <p class="subtitulo-nota">
+        Detalle documental de la actuación del H. Ayuntamiento de Xochicoatlán (2024–2027) en el folio PNT 130226300002426: votación mayoritaria en la 35ª Sesión Ordinaria del 18 de noviembre de 2026, postura sobre infraestructura física local, certificaciones de Secretaría General y oficios de comisiones edilicias.
+      </p>
+
+      <div class="progreso-banner">
+        <div>
+          <div class="kpi-label">Avance Plausible (Matriz Inversa 10 Años)</div>
+          <div class="kpi-num">34%</div>
+        </div>
+        <div>
+          <div class="kpi-label">Respaldo Regreso a Molango</div>
+          <div class="kpi-num" style="color:#39E58C;">10–0 (1 s/v)</div>
+        </div>
+        <div>
+          <div class="kpi-label">Infraestructura Física Local</div>
+          <div class="kpi-num" style="color:#C69B3A;">Frenada</div>
+        </div>
+        <div class="barra-wrap">
+          <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:#A7B0AA;">
+            <span>Fase 2 Activa: Segundo cabildo con pronunciamiento favorable al regreso a Molango</span>
+            <span>66% restante hacia la conclusión del horizonte 2036</span>
+          </div>
+          <div class="barra-bg"><div class="barra-val"></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="bloque">
+      <h2>I. Apertura Institucional, Votación en Cabildo y Seguimiento de Comisiones</h2>
+      <p>
+        El expediente integrado en el marco del folio PNT <strong>130226300002426</strong> (a partir del oficio <strong>PM/MXTAI/62/11/2026</strong> del 6 de noviembre de 2026 y la clave <strong>CA-YOL-V2-EXH-002</strong>) documenta cómo el Ayuntamiento de Xochicoatlán llevó el exhorto promovido por el Colectivo Azcapaltin, Proyecto Yolitli y Ciudad Iconnical a su agenda edilicia y desahogó informes de comisiones:
+      </p>
+      <div class="grid-2">
+        <article class="card-box">
+          <span class="tag">35ª SESIÓN ORDINARIA DE CABILDO (18/NOV/2026)</span>
+          <p>
+            En el punto octavo se votó mayoritariamente a favor de coincidir en que regrese la Visitaduría de Derechos Humanos a Molango de Escamilla (con votos a favor, entre ellos el del presidente municipal Erik José Ramírez Montaño y la síndica Rosa María Hernández Sosa, y "sin voto" registrado para la regidora Briseida Arellanos Pérez). En cambio, sobre habilitar infraestructura física municipal necesaria en Molango y Xochicoatlán, la votación no prosperó (con mayoría en contra, una abstención y voto a favor del alcalde).
+          </p>
+        </article>
+        <article class="card-box">
+          <span class="tag">OFICIOS DE COMISIONES Y CERTIFICACIÓN (20–25/NOV/2026)</span>
+          <p>
+            Tras acordarse en Cabildo que las comisiones de Derechos Humanos y de Ecología entregarían información en tres días hábiles a la titular de Transparencia (Lic. Claudia Méndez Hernández), se emitieron el <strong>Oficio No. 01</strong> de la Comisión de Derechos Humanos (20/Nov/2026), certificaciones de archivo por el secretario general municipal Prof. Nicolás López Soto (24/Nov/2026, art. 98 frac. IV de la Ley Orgánica Municipal) y el <strong>Oficio No. 001</strong> de la Comisión Edilicia de Asentamientos Humanos, Desarrollo Urbano y Ordenamiento Territorial (25/Nov/2026).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>II. Gráficas: Votación Edilicia Registrada en Xochicoatlán (18/Nov/2026)</h2>
+      <div class="grid-2">
+        <div class="caja-grafica">
+          <h3>Votación en Cabildo: Regreso de la Visitaduría a Molango</h3>
+          <canvas id="graficaVotoRegresoXochi"></canvas>
+        </div>
+        <div class="caja-grafica">
+          <h3>Votación en Cabildo: Habilitar Infraestructura Física Municipal</h3>
+          <canvas id="graficaVotoInfraXochi"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>III. Bitácora Documental del Folio 130226300002426</h2>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Documento / Actuación</th>
+              <th>Alcance Registrado en el Expediente</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>6/Nov/2026</td>
+              <td>Oficio PM/MXTAI/62/11/2026</td>
+              <td>Requerimiento interno de transparencia vinculado al folio 130226300002426 para recabar información ante comisiones edilicias.</td>
+            </tr>
+            <tr>
+              <td>18/Nov/2026</td>
+              <td>35ª Sesión Ordinaria de Cabildo (Punto 8º)</td>
+              <td>Respaldo mayoritario al regreso de la Visitaduría en Molango; no se aprueba habilitar infraestructura física municipal en el rubro planteado; plazo de 3 días hábiles a comisiones de Derechos Humanos y Ecología.</td>
+            </tr>
+            <tr>
+              <td>20 y 25/Nov/2026</td>
+              <td>Oficio No. 01 (DH) y Oficio No. 001 (Ordenamiento Territorial)</td>
+              <td>Turnos y respuestas de comisiones edilicias a la Unidad de Transparencia; quedan en revisión o definición ordenamiento territorial, consulta previa y proyectos comunitarios bajo salvaguarda del Colectivo.</td>
+            </tr>
+            <tr>
+              <td>24/Nov/2026</td>
+              <td>Certificaciones de Secretaría General</td>
+              <td>Expedidas por el Prof. Nicolás López Soto con fundamento en el artículo 98, fracción IV, de la Ley Orgánica Municipal del Estado de Hidalgo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>IV. Vínculos a Documentos y Notas Relacionadas</h2>
+      <div class="lista-vinculos">
+        <div class="vinculo-item">
+          <span class="folio">NOTA CONSOLIDADA 01 • EXPEDIENTE BASE</span>
+          <a href="nota-molango-01-restitucion-visitaduria.html">Nota 01: “La Sierra también merece Derechos Humanos” (CA-YOL-V2-EXH-002)</a>
+          <p>Panorama general de justificación probatoria estatal/federal y balance regional.</p>
+        </div>
+        <div class="vinculo-item">
+          <span class="folio">NOTA ANTERIOR • MOLANGO / FOLIO 2826</span>
+          <a href="nota-molango-02-detalle-respuesta.html">Nota 02: Detalle del Expediente Molango / Respuesta 2826</a>
+          <p>Acuerdo del 10/Nov/2026, votación 11–0 y cierre PMLH/UT//027/2026.</p>
+        </div>
+        <div class="vinculo-item">
+          <span class="folio">REPOSITORIO GITHUB • EXPEDIENTE</span>
+          <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta/tree/main/inventario/CA-YOL-v2-EXH-002" target="_blank" rel="noopener">
+            expediente-sierra-alta / inventario / CA-YOL-v2-EXH-002
+          </a>
+          <p>Expedientes y respuestas PNT vinculados al caso en GitHub.</p>
+        </div>
+        <div class="vinculo-item">
+          <span class="folio">CUADERNO MAESTRO • NOTEBOOKLM</span>
+          <a href="https://notebook.google.com/notebook/2b156fb0-5ca1-4d65-9eb6-6803b0d859a6" target="_blank" rel="noopener">
+            Portafolio Colectivo Azcapaltin
+          </a>
+          <p>Cuaderno central con relatorías y trazabilidad de actuaciones en la Sierra Alta.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Colectivo Azcapaltin • Proyecto YOLITLI • Ciudad Iconnical — Licencia CC BY-NC-SA 4.0
+  </footer>
+
+  <script>
+    const ctxReg = document.getElementById("graficaVotoRegresoXochi");
+    if (ctxReg) {
+      new Chart(ctxReg, {
+        type: "bar",
+        data: {
+          labels: ["A favor", "En contra", "Abstención", "Sin voto"],
+          datasets: [{
+            label: "Votos registrados (Regreso a Molango)",
+            data: [10, 0, 0, 1],
+            backgroundColor: ["#39E58C", "#EF4444", "#60A5FA", "#C69B3A"]
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: "#F4F1EA" } } },
+          scales: {
+            x: { ticks: { color: "#A7B0AA" }, grid: { color: "#222B27" } },
+            y: { beginAtZero: true, ticks: { stepSize: 2, color: "#A7B0AA" }, grid: { color: "#222B27" } }
+          }
+        }
+      });
+    }
+
+    const ctxInf = document.getElementById("graficaVotoInfraXochi");
+    if (ctxInf) {
+      new Chart(ctxInf, {
+        type: "bar",
+        data: {
+          labels: ["A favor (alcalde)", "Mayoría en contra", "Abstención"],
+          datasets: [{
+            label: "Sentido de votación (Infraestructura física local)",
+            data: [1, 8, 1],
+            backgroundColor: ["#39E58C", "#C69B3A", "#60A5FA"]
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: "#F4F1EA" } } },
+          scales: {
+            x: { ticks: { color: "#A7B0AA" }, grid: { color: "#222B27" } },
+            y: { beginAtZero: true, ticks: { stepSize: 2, color: "#A7B0AA" }, grid: { color: "#222B27" } }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

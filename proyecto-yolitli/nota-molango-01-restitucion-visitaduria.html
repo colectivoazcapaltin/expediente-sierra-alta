@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nota Consolidada CA-YOL-V2-EXH-002 — Restitución Visitaduría Molango (Proyecto YOLITLI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #0A0C0B;
+      --bg-panel: #111513;
+      --bg-card: #161B18;
+      --ink-light: #F4F1EA;
+      --ink-muted: #A7B0AA;
+      --yolitli: #1B3B2B;
+      --yolitli-bright: #39E58C;
+      --gold: #C69B3A;
+      --amber-warn: #F59E0B;
+      --blue-info: #60A5FA;
+      --border-dark: rgba(198, 155, 58, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.72;
+    }
+
+    header.nota-header {
+      background: radial-gradient(circle at top, #182720 0%, #0A0C0B 78%);
+      border-bottom: 2px solid var(--gold);
+      padding: 2rem 1.5rem;
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: #0D110F;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .nav-pills a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-decoration: none;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .nav-pills a:hover {
+      background: var(--gold);
+      color: #0A0C0B;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      color: var(--ink-light);
+      margin-bottom: 0.4rem;
+    }
+    .subtitulo-nota {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      max-width: 920px;
+    }
+
+    /* Bloque de Progreso de la Propuesta */
+    .progreso-banner {
+      margin-top: 1.5rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-left: 4px solid var(--yolitli-bright);
+      border-radius: 6px;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      align-items: center;
+    }
+    .kpi-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--yolitli-bright);
+    }
+    .kpi-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .barra-wrap {
+      grid-column: 1 / -1;
+    }
+    .barra-bg {
+      width: 100%;
+      height: 14px;
+      background: #1B221F;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.4rem;
+    }
+    .barra-val {
+      width: 34%;
+      height: 100%;
+      background: linear-gradient(90deg, #1B3B2B 0%, #39E58C 75%, #C69B3A 100%);
+    }
+
+    main {
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    section.bloque {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      padding: 1.65rem;
+    }
+    section.bloque h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.38rem;
+      color: var(--ink-light);
+      border-bottom: 1px solid rgba(198, 155, 58, 0.25);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    section.bloque h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--gold);
+      margin: 1.1rem 0 0.45rem;
+    }
+    section.bloque p {
+      font-size: 0.92rem;
+      color: #E5ECE8;
+      margin-bottom: 0.85rem;
+    }
+
+    .grid-hallazgos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+    .card-hallazgo {
+      background: var(--bg-card);
+      border: 1px solid rgba(198, 155, 58, 0.22);
+      border-top: 3px solid var(--gold);
+      border-radius: 5px;
+      padding: 1rem;
+    }
+    .card-hallazgo .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--yolitli-bright);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .card-hallazgo p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-bottom: 0;
+    }
+
+    /* Gráficas */
+    .grid-graficas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+      margin-top: 0.75rem;
+    }
+    .caja-grafica {
+      background: var(--bg-card);
+      border: 1px solid #26302B;
+      border-radius: 6px;
+      padding: 1rem;
+    }
+    .caja-grafica h3 {
+      margin-top: 0;
+      font-size: 0.98rem;
+      color: var(--ink-light);
+    }
+    .nota-pie-grafica {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 0.6rem;
+    }
+
+    /* Tabla de evidencia y vínculos */
+    .tabla-scroll {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      border: 1px solid #26302B;
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #18211C;
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+    tr:nth-child(even) td { background: #141916; }
+
+    /* Lista de vínculos documentales en repositorio y cuaderno */
+    .lista-vinculos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .vinculo-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(198, 155, 58, 0.25);
+      border-left: 3px solid var(--blue-info);
+      border-radius: 5px;
+      padding: 0.9rem 1rem;
+    }
+    .vinculo-item .folio {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .vinculo-item a {
+      color: var(--yolitli-bright);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .vinculo-item a:hover { text-decoration: underline; }
+    .vinculo-item p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0.35rem 0 0;
+    }
+
+    footer {
+      border-top: 1px solid #1E2522;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nota-header">
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" />
+          <div>
+            <div class="kicker">Nota Consolidada 01 • Carpeta proyecto-yolitli/ • Clave CA-YOL-V2-EXH-002</div>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#A7B0AA;">
+              Queja base: CDHEH VT.H-0158-26 • Corte documental: Diciembre 2026
+            </div>
+          </div>
+        </div>
+        <div class="nav-pills">
+          <a href="../modulo-siguiente.html">← Visor 10 Años</a>
+          <a href="../gallery.html">Gallery</a>
+          <a href="../maps.html">Maps (1 km)</a>
+        </div>
+      </div>
+
+      <h1>“La Sierra también merece Derechos Humanos”: Restitución de la Visitaduría en Molango de Escamilla</h1>
+      <p class="subtitulo-nota">
+        Nota técnica consolidada sobre la justificación probatoria de reapertura de la Visitaduría Territorial de la CDHEH en Molango de Escamilla, Hidalgo, y el balance de incidencia intermunicipal en el Distrito Manganesífero (exhorto emitido el 5 de noviembre de 2026).
+      </p>
+
+      <div class="progreso-banner">
+        <div>
+          <div class="kpi-label">Avance Plausible (Matriz Inversa 10 Años)</div>
+          <div class="kpi-num">34%</div>
+        </div>
+        <div>
+          <div class="kpi-label">Brecha Restante al 2036</div>
+          <div class="kpi-num" style="color:#C69B3A;">66%</div>
+        </div>
+        <div>
+          <div class="kpi-label">Cabildos con Voto Favorable</div>
+          <div class="kpi-num" style="color:#60A5FA;">2 / 5</div>
+        </div>
+        <div class="barra-wrap">
+          <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:#A7B0AA;">
+            <span>Fase 1 Completada (20%) • Fase 2 Activa (14% acumulado)</span>
+            <span>Siguiente hito: Acuerdo Consejo CDHEH y Presupuesto</span>
+          </div>
+          <div class="barra-bg"><div class="barra-val"></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- I. HALLAZGOS CENTRALES -->
+    <section class="bloque">
+      <h2>I. Justificación Probatoria: Cuatro Brechas Estructurales Documentadas</h2>
+      <p>
+        Tras el cierre de la oficina de la CDHEH en Molango de Escamilla a finales de 2023 y su homologación normativa como Visitaduría Territorial a partir del 1 de enero de 2025 (art. 49 de la Ley de Derechos Humanos del Estado de Hidalgo), las respuestas oficiales de transparencia acreditan cuatro carencias verificables:
+      </p>
+      <div class="grid-hallazgos">
+        <article class="card-hallazgo">
+          <span class="tag">01 • CENTRALIZACIÓN ESPACIAL</span>
+          <p>
+            Concentración hacia Zacualtipán y Huejutla. En el folio PNT <strong>130226900005326</strong> (26/Oct/2026), la CDHEH reporta 615 quejas estatales (2024–2026), solo 6 en Tepehuacán de Guerrero, y 58 expedientes concluidos por falta de interés (más 55 por desistimiento y 48 por no ratificación).
+          </p>
+        </article>
+        <article class="card-hallazgo">
+          <span class="tag">02 • OPACIDAD PRESUPUESTAL</span>
+          <p>
+            En el folio PNT <strong>130226900005426</strong> (28/Oct/2026), la CDHEH reconoce que no administra presupuesto desagregado por sede territorial; la unidad 05 registró en 2025 un gasto de $123,144.28 en viáticos nacionales y solo $400.00 en pasajes terrestres.
+          </p>
+        </article>
+        <article class="card-hallazgo">
+          <span class="tag">03 • BARRERA LINGÜÍSTICA NÁHUATL</span>
+          <p>
+            El mismo folio <strong>130226900005426</strong> confirma que no existen plazas de traductores o intérpretes certificados en lengua náhuatl en la plantilla autorizada de la CDHEH, vulnerando los arts. 1º y 2º constitucionales y el Convenio 169 de la OIT.
+          </p>
+        </article>
+        <article class="card-hallazgo">
+          <span class="tag">04 • DÉFICIT INDÍGENA Y SUBSIDIARIEDAD</span>
+          <p>
+            Cero recomendaciones indígenas de la CDHEH en Sierra Alta/Huasteca y 1 auditoría interna sin sanciones (2024–2026). La CNDH (oficio CNDH/P/UT/1678/2026, folio <strong>360030900089026</strong>) confirma 0 atracciones y 0 medidas cautelares en la región.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- II. GRÁFICAS ANALÍTICAS -->
+    <section class="bloque">
+      <h2>II. Visualización Cuantitativa: Conclusiones de Expedientes y Votación Edilicia</h2>
+      <p>
+        Las gráficas contrastan el desgaste de expedientes reportado por la CDHEH (folio 130226900005326) y el respaldo registrado en cabildos de la Sierra Alta tras el exhorto del 5 de noviembre de 2026.
+      </p>
+      <div class="grid-graficas">
+        <div class="caja-grafica">
+          <h3>Expedientes Concluidos por Desistimiento / Falta de Seguimiento (CDHEH)</h3>
+          <canvas id="graficaDesgaste"></canvas>
+          <div class="nota-pie-grafica">Fuente: Respuesta oficial CDHEH folio PNT 130226900005326 (26/Oct/2026).</div>
+        </div>
+        <div class="caja-grafica">
+          <h3>Respaldo en Cabildo a la Restitución en Molango (Noviembre 2026)</h3>
+          <canvas id="graficaCabildos"></canvas>
+          <div class="nota-pie-grafica">Lolotla (10/Nov/2026: 11 a favor unánime) y Xochicoatlán (18/Nov/2026: 10 a favor).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- III. MATRIZ DE EVIDENCIA Y VOTACIONES -->
+    <section class="bloque">
+      <h2>III. Evidencia Institucional y Balance Intermunicipal (Corte Diciembre 2026)</h2>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Instancia / Folio PNT</th>
+              <th>Fecha</th>
+              <th>Hecho Documentado</th>
+              <th>Alcance para la Restitución</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CDHEH • 130226900005326</td>
+              <td>26/Oct/2026</td>
+              <td>615 quejas estatales (solo 6 en Tepehuacán); 58 por falta de interés, 55 desistimientos, 48 sin ratificar; 0 recomendaciones indígenas en Sierra Alta/Huasteca.</td>
+              <td>Evidencia brecha de cercanía y ausencia de tutela indígena efectiva.</td>
+            </tr>
+            <tr>
+              <td>CDHEH • 130226900005426</td>
+              <td>28/Oct/2026</td>
+              <td>Sin presupuesto desagregado por sede; sin intérpretes certificados en náhuatl; 1 auditoría interna sin sanciones (viáticos 2025: $123,144.28; pasajes terrestres: $400.00).</td>
+              <td>Acredita insuficiencia operativa desde sedes externas y barrera lingüística.</td>
+            </tr>
+            <tr>
+              <td>CNDH • 360030900089026 (Of. CNDH/P/UT/1678/2026)</td>
+              <td>27/Oct/2026</td>
+              <td>0 atracciones de CDHEH, 0 medidas cautelares en Sierra Alta/Huasteca y 35 recursos de inconformidad contra CDHEH (28 concluidos, 7 en trámite).</td>
+              <td>Confirma necesidad de fortalecer la primera línea territorial en Molango.</td>
+            </tr>
+            <tr>
+              <td>H. Ayto. Lolotla • 130221900002826 (Of. PMLH/UT//027/2026)</td>
+              <td>10/Nov/2026 (Acuerdo) / 26/Nov/2026</td>
+              <td>Cabildo aprueba por unanimidad (11/11 votos) allanarse a la reinstalación en Molango; rechaza financiar oficina local propia (4 a favor, 6 en contra, 1 abstención); responde en náhuatl y castellano.</td>
+              <td>Primer consenso edilicio unánime; marca límite presupuestal municipal.</td>
+            </tr>
+            <tr>
+              <td>H. Ayto. Xochicoatlán • 130226300002426</td>
+              <td>18/Nov/2026 (Acuerdo) / 24/Nov/2026</td>
+              <td>Cabildo aprueba por mayoría (10/10 presentes) regreso a Molango e instruye a la Síndico coadyuvar ante CDHEH; rechaza infraestructura física propia (1 a favor, 8 en contra, 1 abstención).</td>
+              <td>Consolida coadyuvancia intermunicipal sin transferir carga de sede a municipios.</td>
+            </tr>
+            <tr>
+              <td>H. Ayto. Tlanchinol • 130225600003226 (Ofs. 00131, 0021 y 129/2026)</td>
+              <td>23/Nov/2026</td>
+              <td>Oficialía Mayor turna el exhorto a la agenda de diciembre; Jurídico reporta 3 quejas comunitarias (Acahuasco, Acatipa y Apantlazol).</td>
+              <td>Refuerza urgencia de mediación intercultural próxima a la región.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- IV. VÍNCULOS A DOCUMENTOS Y EXPEDIENTES RELACIONADOS -->
+    <section class="bloque">
+      <h2>IV. Vínculos a Documentos y Expedientes Relacionados</h2>
+      <p>
+        Enlaces directos a los expedientes subidos en el repositorio <code>expediente-sierra-alta</code> (conforme al registro de sincronización en <code>inventario/proyectos/</code> e <code>inventario/CA-YOL-v2-EXH-002/</code>) y al cuaderno maestro:
+      </p>
+      <div class="lista-vinculos">
+        <div class="vinculo-item">
+          <span class="folio">EXPEDIENTE TÉCNICO BASE • PDF</span>
+          <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta/blob/main/inventario/proyectos/prop-CA-YOL-V2-EXH-002-expedientetec.pdf" target="_blank" rel="noopener">
+            prop-CA-YOL-V2-EXH-002-expedientetec.pdf
+          </a>
+          <p>Documento técnico original (5 páginas): “La Sierra también merece Derechos Humanos”.</p>
+        </div>
+
+        <div class="vinculo-item">
+          <span class="folio">EXHORTO INTERMUNICIPAL • PDF</span>
+          <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta/blob/main/inventario/proyectos/ex-CA-YOL-V2-EXH-002-exhorto-municipal.pdf" target="_blank" rel="noopener">
+            ex-CA-YOL-V2-EXH-002-exhorto-municipal.pdf
+          </a>
+          <p>Texto formal del Exhorto Constitucional e Interpelación Intermunicipal emitido el 5 de noviembre de 2026.</p>
+        </div>
+
+        <div class="vinculo-item">
+          <span class="folio">RESPUESTA CDHEH • FOLIO PNT 130226900005326</span>
+          <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta/blob/main/inventario/CA-YOL-v2-EXH-002/Info-CA-YOL-v2-EXH-002-RS-130226900005326.pdf" target="_blank" rel="noopener">
+            Info-CA-YOL-v2-EXH-002-RS-130226900005326.pdf
+          </a>
+          <p>Estadística de quejas, conclusiones por falta de interés/desistimiento y seguimiento de recomendaciones.</p>
+        </div>
+
+        <div class="vinculo-item">
+          <span class="folio">RESPUESTA CDHEH • FOLIO PNT 130226900005426</span>
+          <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta/blob/main/inventario/CA-YOL-v2-EXH-002/Info-CA-YOL-v2-EXH-002-RS-130226900005426.pdf" target="_blank" rel="noopener">
+            Info-CA-YOL-v2-EXH-002-RS-130226900005426.pdf
+          </a>
+          <p>Informe sobre estructura presupuestal, ausencia de intérpretes en náhuatl y auditoría interna.</p>
+        </div>
+
+        <div class="vinculo-item">
+          <span class="folio">RESPUESTA CNDH • FOLIO PNT 360030900089026</span>
+          <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta/blob/main/inventario/CA-YOL-v2-EXH-002/Info-CA-YOL-v2-EXH-002-RS-360030900089026.pdf" target="_blank" rel="noopener">
+            Info-CA-YOL-v2-EXH-002-RS-360030900089026.pdf
+          </a>
+          <p>Oficio CNDH/P/UT/1678/2026 sobre facultades de atracción, medidas cautelares e inconformidades.</p>
+        </div>
+
+        <div class="vinculo-item">
+          <span class="folio">CABILDOS Y TRANSPARENCIA • FOLIOS 130221900002826, 130226300002426 Y 130225600003226</span>
+          <a href="https://github.com/colectivoazcapaltin/expediente-sierra-alta/tree/main/inventario/CA-YOL-v2-EXH-002" target="_blank" rel="noopener">
+            Directorio inventario/CA-YOL-v2-EXH-002 en GitHub
+          </a>
+          <p>Actas y respuestas de Lolotla, Xochicoatlán y Tlanchinol, además de expedientes técnicos y presupuestos vinculados.</p>
+        </div>
+
+        <div class="vinculo-item">
+          <span class="folio">CUADERNO MAESTRO • NOTEBOOKLM</span>
+          <a href="https://notebook.google.com/notebook/2b156fb0-5ca1-4d65-9eb6-6803b0d859a6" target="_blank" rel="noopener">
+            Portafolio Colectivo Azcapaltin
+          </a>
+          <p>Repositorio analítico conectado con Matriz_Yolitli, relatorías acumulativas y expediente CDHEH VT.H-0158-26.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Colectivo Azcapaltin • Proyecto YOLITLI • Ciudad Iconnical — Licencia CC BY-NC-SA 4.0 (Reserva LFDA / INDAUTOR)
+  </footer>
+
+  <script>
+    const ctxDesgaste = document.getElementById("graficaDesgaste");
+    if (ctxDesgaste) {
+      new Chart(ctxDesgaste, {
+        type: "bar",
+        data: {
+          labels: ["Falta de interés", "Desistimiento", "No ratificación"],
+          datasets: [{
+            label: "Expedientes concluidos (CDHEH, 2024–Oct 2026)",
+            data: [58, 55, 48],
+            backgroundColor: ["#C69B3A", "#39E58C", "#60A5FA"],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: "#F4F1EA" } } },
+          scales: {
+            x: { ticks: { color: "#A7B0AA" }, grid: { color: "#222B27" } },
+            y: { beginAtZero: true, ticks: { color: "#A7B0AA" }, grid: { color: "#222B2B" } }
+          }
+        }
+      });
+    }
+
+    const ctxCabildos = document.getElementById("graficaCabildos");
+    if (ctxCabildos) {
+      new Chart(ctxCabildos, {
+        type: "bar",
+        data: {
+          labels: ["Lolotla (10/Nov/2026)", "Xochicoatlán (18/Nov/2026)"],
+          datasets: [
+            {
+              label: "Votos a favor (restitución en Molango)",
+              data: [11, 10],
+              backgroundColor: "#39E58C"
+            },
+            {
+              label: "Votos en contra / sin voto",
+              data: [0, 1],
+              backgroundColor: "#C69B3A"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: "#F4F1EA" } } },
+          scales: {
+            x: { ticks: { color: "#A7B0AA" }, grid: { color: "#222B27" } },
+            y: { beginAtZero: true, ticks: { stepSize: 2, color: "#A7B0AA" }, grid: { color: "#222B27" } }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
