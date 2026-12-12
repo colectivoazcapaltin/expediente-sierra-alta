@@ -1,0 +1,30 @@
+[
+  {
+    "id": "pza-260927-nwa",
+    "clave_matriz": "AZC-YOL-v2 / BH-003 / OBJ-XXX / PZA-XXX",
+    "titulo": "Pieza gráfica en náhuatl sobre consulta indígena auténtica y respeto territorial (Queja del 27 de septiembre)",
+    "categoria": "Fotografía / Evidencia Visual",
+    "soporte": "PNG",
+    "ruta_github": "./inventario/curaduria/img-260927-nwa-queja.png",
+    "ruta_ficha_pdf": "./inventario/fichas/ftm-azc-yol-v2-bh003-objxxx-pzaxxx.pdf",
+    "miniatura": "./inventario/curaduria/img-260927-nwa-queja.png",
+    "logo_institucional": "./inventario/logos/logo_colazc.png",
+    "fecha_emision": "27 / 09 / 2026",
+    "fecha_incorporacion": "12 / 12 / 2026",
+    "expediente_folio": "Por verificar",
+    "jurisdiccion": "Huejutla de Reyes / Sierra Alta y Huasteca, Hidalgo",
+    "instancia_emisora": "Colectivo Azcapaltin",
+    "autoria_doctrinal": "Colectivo Azcapaltin / Lugar de Hormigas · Línea conceptual y autoría de Mauro Brian Ulisses Corona Márquez",
+    "resumen_vitrina": "Lámina comunicacional en náhuatl del Colectivo Azcapaltin que exige consulta indígena auténtica, palabra clara y respeto al territorio en el marco de la queja presentada el 27 de septiembre.",
+    "contexto": "Esta pieza gráfica fue difundida por el Colectivo Azcapaltin como parte de los materiales de respaldo y comunicación pública vinculados con la queja presentada el 27 de septiembre de 2026. Redactada íntegramente en lengua náhuatl, la lámina acompaña un posicionamiento público en defensa de la palabra y el territorio comunitario.\n\nSu contenido cobra relevancia para los pueblos de la región de Huejutla y la Sierra Alta de Hidalgo al exigir procesos de consulta previa, libre, informada y culturalmente adecuada en lengua propia, conforme al Convenio 169 de la OIT, el Acuerdo de Escazú y la Constitución Política de los Estados Unidos Mexicanos.",
+    "etiquetas": [
+      "Derechos Indígenas",
+      "Náhuatl",
+      "Convenio 169 OIT",
+      "Acuerdo de Escazú",
+      "Huejutla"
+    ],
+    "estatus": "Aprobada para exhibición",
+    "licencia": "CC BY-NC-SA 4.0 (LFDA / INDAUTOR)"
+  }
+]
