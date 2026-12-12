@@ -1,4 +1,4 @@
-name: Actualizar Indice, RSS, Sitemap y Menu desde notas/
+name: Actualizar Indice, RSS, Sitemap, Menu y Byblos
 
 on:
   push:
@@ -6,10 +6,18 @@ on:
       - main
     paths:
       - 'notas/**'
+      - 'inventario/**'
+      - 'byblos-acervo.json'
+      - 'scripts/**'
+      - '.github/workflows/actualizar-portal.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: portal-azcapaltin-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -17,11 +25,14 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Regenerar notas en index.html, rss.xml y sitemap.xml
         run: python3 scripts/generar_portal.py
@@ -29,13 +40,24 @@ jobs:
       - name: Actualizar menu-rutas.json desde carpetas del repositorio
         run: python3 scripts/generar-rutas.py
 
-      - name: Precalcular menciones y geometría del mapa de Hidalgo
+      - name: Precalcular menciones y geometria del mapa de Hidalgo
         run: python3 scripts/preparar_mapa.py
 
-      - name: Guardar cambios automáticos en main
+      - name: Actualizar byblos-acervo.json desde inventario
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action Portal"
-          git add index.html rss.xml sitemap.xml menu-rutas.json mapa-hidalgo-listo.json
-          git diff --staged --quiet || git commit -m "chore: actualizar portal, menu-rutas y mapa de Hidalgo"
-          git push
+          if [ -f "scripts/actualizar_byblos_json.py" ]; then
+            python3 scripts/actualizar_byblos_json.py
+          fi
+
+      - name: Guardar cambios automaticos en main de forma segura
+        run: |
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "Sin cambios generados para publicar."
+          else
+            git commit -m "chore(portal): actualizar indice, rss, sitemap, menu, mapa y byblos"
+            git pull --rebase --autostash origin main
+            git push
+          fi
