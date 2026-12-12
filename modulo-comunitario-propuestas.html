@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto YOLITLI — Ventanilla de Propuestas Comunitarias (Reglamento 04)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0A0C0B;
+      --bg-panel: #111513;
+      --bg-card: #161B18;
+      --ink-light: #F4F1EA;
+      --ink-muted: #A7B0AA;
+      --yolitli-bright: #39E58C;
+      --gold: #C69B3A;
+      --amber: #F59E0B;
+      --red-alert: #F87171;
+      --blue-info: #60A5FA;
+      --border-dark: rgba(198, 155, 58, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.68;
+    }
+    header.visor-header {
+      background: radial-gradient(circle at top, #182720 0%, #0A0C0B 78%);
+      border-bottom: 2px solid var(--gold);
+      padding: 2rem 1.5rem;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand img {
+      width: 58px; height: 58px; border-radius: 50%;
+      border: 2px solid var(--gold); background: #0D110F; padding: 4px; object-fit: contain;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
+      letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold);
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .nav-pills a, .btn-accion {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      text-decoration: none; color: var(--gold); border: 1px solid var(--gold);
+      background: transparent; padding: 0.48rem 0.88rem; border-radius: 4px;
+      transition: all 0.2s ease; cursor: pointer;
+    }
+    .nav-pills a:hover, .btn-accion:hover {
+      background: var(--gold); color: #0A0C0B; font-weight: 700;
+    }
+    .btn-primario {
+      background: rgba(57, 229, 140, 0.14);
+      color: var(--yolitli-bright);
+      border-color: rgba(57, 229, 140, 0.45);
+    }
+    .btn-primario:hover {
+      background: var(--yolitli-bright);
+      color: #0A0C0B;
+    }
+    .btn-peligro {
+      color: var(--red-alert);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+    .btn-peligro:hover {
+      background: var(--red-alert);
+      color: #0A0C0B;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 3vw, 2.2rem); color: var(--ink-light); margin-bottom: 0.45rem;
+    }
+    .subtitulo { font-size: 0.93rem; color: var(--ink-muted); max-width: 940px; }
+    .meta-corte {
+      margin-top: 0.95rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-muted);
+    }
+
+    main { padding: 2rem 1.5rem 4rem; display: flex; flex-direction: column; gap: 1.85rem; }
+    section.panel {
+      background: var(--bg-panel); border: 1px solid var(--border-dark);
+      border-radius: 6px; padding: 1.6rem;
+    }
+    .panel-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 0.75rem; border-bottom: 1px solid rgba(198, 155, 58, 0.25);
+      padding-bottom: 0.55rem; margin-bottom: 1.15rem;
+    }
+    section.panel h2 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.32rem;
+      color: var(--ink-light);
+    }
+    .panel-nota {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-muted);
+    }
+
+    .aviso-blindaje {
+      background: rgba(198, 155, 58, 0.08);
+      border: 1px solid rgba(198, 155, 58, 0.35);
+      border-left: 4px solid var(--gold);
+      border-radius: 5px; padding: 1rem 1.15rem; margin-bottom: 1.25rem;
+    }
+    .aviso-blindaje strong {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--gold);
+      text-transform: uppercase; display: block; margin-bottom: 0.3rem;
+    }
+    .aviso-blindaje p { font-size: 0.84rem; color: var(--ink-muted); }
+
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.95rem;
+    }
+    .campo { display: flex; flex-direction: column; gap: 0.35rem; }
+    .campo.full { grid-column: 1 / -1; }
+    .campo label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .campo input, .campo select, .campo textarea {
+      background: var(--bg-card); color: var(--ink-light);
+      border: 1px solid #2D3933; border-radius: 4px; padding: 0.6rem 0.78rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.79rem;
+    }
+    .campo textarea {
+      font-family: 'Merriweather', Georgia, serif; font-size: 0.86rem; min-height: 90px; resize: vertical;
+    }
+    .campo input:focus, .campo select:focus, .campo textarea:focus {
+      outline: none; border-color: var(--yolitli-bright);
+    }
+
+    .zona-archivos {
+      background: var(--bg-card);
+      border: 1px dashed rgba(57, 229, 140, 0.45);
+      border-radius: 6px; padding: 1rem 1.15rem;
+    }
+    .zona-archivos-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.6rem; margin-bottom: 0.5rem;
+    }
+    .zona-archivos-titulo {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--yolitli-bright); font-weight: 700;
+    }
+    .lista-adjuntos {
+      margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .adjunto-item {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.6rem; background: #111513; border: 1px solid #26302B;
+      border-radius: 4px; padding: 0.55rem 0.8rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
+    }
+    .adjunto-tipo {
+      padding: 0.15rem 0.45rem; border-radius: 3px; font-weight: 700;
+      background: rgba(96, 165, 250, 0.14); color: var(--blue-info); border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+
+    .check-reglamento {
+      display: flex; align-items: flex-start; gap: 0.65rem;
+      background: var(--bg-card); border: 1px solid #26302B; border-radius: 5px; padding: 0.85rem 1rem;
+    }
+    .check-reglamento input[type="checkbox"] {
+      margin-top: 0.22rem; width: 16px; height: 16px; accent-color: var(--yolitli-bright); cursor: pointer;
+    }
+    .check-reglamento span { font-size: 0.83rem; color: var(--ink-light); }
+
+    .form-footer {
+      margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.65rem;
+      align-items: center; justify-content: space-between;
+    }
+
+    .mensaje-estado {
+      display: none; margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    }
+    .mensaje-estado.ok {
+      display: block; background: rgba(57, 229, 140, 0.12);
+      border: 1px solid rgba(57, 229, 140, 0.45); color: var(--yolitli-bright);
+    }
+    .mensaje-estado.error {
+      display: block; background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.45); color: var(--red-alert);
+    }
+
+    .lista-registros { display: flex; flex-direction: column; gap: 0.85rem; }
+    .registro-card {
+      background: var(--bg-card); border: 1px solid #26302B;
+      border-left: 3px solid var(--yolitli-bright); border-radius: 5px; padding: 1rem 1.15rem;
+    }
+    .registro-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--gold); margin-bottom: 0.35rem;
+    }
+    .registro-titulo {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.08rem;
+      font-weight: 700; color: var(--ink-light); margin-bottom: 0.35rem;
+    }
+    .registro-desc { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0.55rem; }
+    .registro-archivos {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--blue-info); margin-bottom: 0.65rem;
+    }
+    .registro-acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    footer {
+      border-top: 1px solid #1E2522; padding: 1.75rem 1.5rem;
+      text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="visor-header">
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" />
+          <div>
+            <div class="kicker">Proyecto YOLITLI • Colectivo Azcapaltin • Lugar de Hormigas</div>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#A7B0AA;">
+              Ventanilla de Propuestas Comunitarias • Sierra Alta, Hidalgo
+            </div>
+          </div>
+        </div>
+        <div class="nav-pills">
+          <a href="index.html">Inicio</a>
+          <a href="modulo-siguiente.html">Tablero</a>
+          <a href="gallery.html">Galería</a>
+        </div>
+      </div>
+
+      <h1>Propuestas de las Comunidades y Evidencia Ciudadana</h1>
+      <p class="subtitulo">
+        Espacio abierto para que las comunidades, comités, vecinos y representantes locales registren propuestas territoriales, necesidades o aportes alineados con el <strong>Proyecto YOLITLI</strong> (2026–2036) y adjunten <strong>imágenes o archivos PDF</strong> para integrar el paquete ciudadano de revisión.
+      </p>
+      <div class="meta-corte">
+        <span>Carpeta sugerida: datos-ciudadania/</span>
+        <span>•</span>
+        <span>Formatos admitidos: PDF, JPG, PNG, WEBP</span>
+        <span>•</span>
+        <span>Blindaje: Reglamento 04</span>
+        <span>•</span>
+        <span>Licencia: CC BY-NC-SA 4.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Formulario de Propuesta Comunitaria</h2>
+        <span class="panel-nota">Captura ciudadana con soporte PDF o imagen</span>
+      </div>
+
+      <div class="aviso-blindaje">
+        <strong>Resguardo de Datos Personales y Cuidado Comunitario (Reglamento 04)</strong>
+        <p>
+          Por seguridad de las personas y las comunidades, evita incluir nombres completos de terceros sin autorización, teléfonos, domicilios particulares, correos personales, firmas autógrafas sin testar o fotografías donde se exponga a personas sin consentimiento. El envío registra la propuesta en borrador local y genera el archivo <code>propuestas-ciudadania.json</code> (además de permitir descargar el paquete de anexos) para revisión curatorial antes de incorporarlo a la carpeta <code>datos-ciudadania/</code> del repositorio.
+        </p>
+      </div>
+
+      <form id="formComunidad" onsubmit="registrarPropuestaComunitaria(event)">
+        <div class="form-grid">
+          <div class="campo">
+            <label for="comMunicipio">Municipio *</label>
+            <select id="comMunicipio" required>
+              <option value="" selected disabled>Selecciona un municipio</option>
+              <option value="Molango de Escamilla">Molango de Escamilla</option>
+              <option value="Lolotla">Lolotla</option>
+              <option value="Xochicoatlán">Xochicoatlán</option>
+              <option value="Tlanchinol">Tlanchinol</option>
+              <option value="Tepehuacán de Guerrero">Tepehuacán de Guerrero</option>
+              <option value="Otro municipio de la Sierra Alta">Otro municipio de la Sierra Alta</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="comLocalidad">Comunidad, Barrio o Localidad *</label>
+            <input id="comLocalidad" type="text" required placeholder="Ej. Barrio Centro / Localidad de referencia" />
+          </div>
+
+          <div class="campo">
+            <label for="comLinea">Línea Estratégica de Interés (AI-01 a AI-08) *</label>
+            <select id="comLinea" required>
+              <option value="AI-01">AI-01 · Justicia y Derechos Humanos</option>
+              <option value="AI-02">AI-02 · Gobernanza y Veeduría Cívica</option>
+              <option value="AI-03">AI-03 · Biodiversidad, UMA y Bosque</option>
+              <option value="AI-04">AI-04 · Agua, Saneamiento y Ecotecnologías</option>
+              <option value="AI-05">AI-05 · Economía Circular y Residuos</option>
+              <option value="AI-06">AI-06 · Coinserción Extractiva y Agraria</option>
+              <option value="AI-07">AI-07 · Espacio Público, Cultura e Inclusión</option>
+              <option value="AI-08">AI-08 · Sostenibilidad Financiera y Resguardo</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="comTipoAporte">Tipo de Aporte Comunitario *</label>
+            <select id="comTipoAporte" required>
+              <option value="Propuesta comunitaria">Propuesta comunitaria</option>
+              <option value="Reporte territorial / necesidad">Reporte territorial o necesidad</option>
+              <option value="Iniciativa de agua, bosque o entorno">Iniciativa de agua, bosque o entorno</option>
+              <option value="Aporte cultural o educativo">Aporte cultural o educativo</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="comPromovente">Quien envía o representa (seudónimo, comité o inicial)</label>
+            <input id="comPromovente" type="text" placeholder="Ej. Comité Comunitario / Vecino/a (opcional)" />
+          </div>
+
+          <div class="campo">
+            <label for="comFolioRef">Folio, Oficio o Referencia (si existe)</label>
+            <input id="comFolioRef" type="text" placeholder="Opcional" />
+          </div>
+
+          <div class="campo full">
+            <label for="comTitulo">Título Breve de la Propuesta *</label>
+            <input id="comTitulo" type="text" required placeholder="Ej. Protección de manantial o mejora de sendero comunitario" />
+          </div>
+
+          <div class="campo full">
+            <label for="comDescripcion">Descripción de la Propuesta o Situación en la Comunidad *</label>
+            <textarea id="comDescripcion" required placeholder="Explica qué propone la comunidad, por qué es importante y qué beneficio o atención busca..."></textarea>
+          </div>
+
+          <div class="campo full">
+            <label for="comApoyoNecesario">¿Qué apoyo o gestión se solicita?</label>
+            <textarea id="comApoyoNecesario" placeholder="Indica si se requiere acompañamiento técnico, difusión, gestión ante instancias o seguimiento..."></textarea>
+          </div>
+
+          <div class="campo full">
+            <div class="zona-archivos">
+              <div class="zona-archivos-head">
+                <span class="zona-archivos-titulo">Anexos de la Comunidad: Imágenes o Archivos PDF (Máx. 6 archivos · 10 MB c/u)</span>
+                <label class="btn-accion btn-primario" style="display:inline-block;">
+                  Seleccionar PDF o Imágenes
+                  <input id="inputArchivosComunidad" type="file" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp" multiple onchange="manejarArchivosComunidad(event)" style="display:none;" />
+                </label>
+              </div>
+              <p style="font-size:0.8rem; color:var(--ink-muted);">
+                Puedes anexar fotografías del territorio, croquis, constancias o documentos en formato <strong>PDF</strong> o <strong>imagen (JPG, PNG, WEBP)</strong>.
+              </p>
+              <div id="listaAdjuntosActuales" class="lista-adjuntos"></div>
+            </div>
+          </div>
+
+          <div class="campo full">
+            <label class="check-reglamento">
+              <input id="checkBlindaje" type="checkbox" required />
+              <span>
+                Confirmo que esta propuesta cumple con el <strong>Reglamento 04</strong> (no expone datos personales sensibles de terceros sin consentimiento) y se comparte con fines comunitarios bajo trazabilidad del Colectivo Azcapaltin, Lugar de Hormigas y Proyecto YOLITLI (Licencia CC BY-NC-SA 4.0).
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <span class="panel-nota" id="contadorEnvios">0 propuesta(s) ciudadana(s) en borrador</span>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <button type="button" class="btn-accion" onclick="limpiarFormularioComunidad()">Limpiar formulario</button>
+            <button type="submit" class="btn-accion btn-primario">Registrar propuesta ciudadana</button>
+          </div>
+        </div>
+
+        <div id="mensajeEstado" class="mensaje-estado" role="status"></div>
+      </form>
+    </section>
+
+    <section class="panel" id="panelPaqueteCiudadano">
+      <div class="panel-header">
+        <h2>Propuestas Ciudadanas Registradas y Paquete para Carpeta</h2>
+        <span class="panel-nota">Exportación JSON y descarga de anexos PDF / imágenes</span>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:space-between; align-items:center; margin-bottom:1.1rem;">
+        <span class="panel-nota" id="resumenPaquete">Sube el JSON y los archivos anexos a la carpeta <code>datos-ciudadania/</code> de tu repositorio.</span>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <button type="button" class="btn-accion btn-primario" onclick="descargarJSONCiudadano()">Descargar propuestas-ciudadania.json</button>
+          <button type="button" class="btn-accion btn-peligro" onclick="borrarBorradorCiudadano()">Borrar registros locales</button>
+        </div>
+      </div>
+
+      <div id="contenedorRegistrosCiudadanos" class="lista-registros"></div>
+    </section>
+  </main>
+
+  <footer>
+    Colectivo Azcapaltin • Lugar de Hormigas • Proyecto YOLITLI — Autoría: Mauro Brian Ulisses Corona Márquez • Licencia CC BY-NC-SA 4.0 (Reglamento 04)
+  </footer>
+
+  <script>
+    const CLAVE_CIUDADANA = "yolitli_propuestas_ciudadania_v1";
+    const MAX_ARCHIVOS = 6;
+    const MAX_BYTES_POR_ARCHIVO = 10 * 1024 * 1024;
+    const TIPOS_PERMITIDOS = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
+
+    let ADJUNTOS_PENDIENTES = [];
+    let REGISTROS_CIUDADANOS = [];
+
+    function mostrarMensaje(texto, tipo = "ok") {
+      const box = document.getElementById("mensajeEstado");
+      box.className = `mensaje-estado ${tipo}`;
+      box.textContent = texto;
+    }
+
+    function ocultarMensaje() {
+      const box = document.getElementById("mensajeEstado");
+      box.className = "mensaje-estado";
+      box.textContent = "";
+    }
+
+    function esTipoValido(file) {
+      if (TIPOS_PERMITIDOS.includes(file.type)) return true;
+      return /\.(pdf|jpe?g|png|webp)$/i.test(file.name);
+    }
+
+    function leerArchivoComoDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function manejarArchivosComunidad(ev) {
+      ocultarMensaje();
+      const files = Array.from(ev.target.files || []);
+      if (!files.length) return;
+
+      for (const file of files) {
+        if (ADJUNTOS_PENDIENTES.length >= MAX_ARCHIVOS) {
+          mostrarMensaje(`Solo se admiten hasta ${MAX_ARCHIVOS} archivos anexos por propuesta.`, "error");
+          break;
+        }
+        if (!esTipoValido(file)) {
+          mostrarMensaje(`El archivo "${file.name}" no es válido. Solo se permiten imágenes (JPG, PNG, WEBP) o PDF.`, "error");
+          continue;
+        }
+        if (file.size > MAX_BYTES_POR_ARCHIVO) {
+          mostrarMensaje(`El archivo "${file.name}" supera el límite de 10 MB por archivo.`, "error");
+          continue;
+        }
+        try {
+          const dataUrl = await leerArchivoComoDataURL(file);
+          const esPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+          ADJUNTOS_PENDIENTES.push({
+            nombre: file.name,
+            tipo: esPdf ? "PDF" : "IMAGEN",
+            mime: file.type || (esPdf ? "application/pdf" : "image/jpeg"),
+            tamano_kb: Math.max(1, Math.round(file.size / 1024)),
+            data_url: dataUrl
+          });
+        } catch (err) {
+          mostrarMensaje(`Error al procesar "${file.name}".`, "error");
+        }
+      }
+
+      ev.target.value = "";
+      renderAdjuntosPendientes();
+    }
+
+    function quitarAdjuntoPendiente(idx) {
+      ADJUNTOS_PENDIENTES.splice(idx, 1);
+      renderAdjuntosPendientes();
+    }
+
+    function renderAdjuntosPendientes() {
+      const cont = document.getElementById("listaAdjuntosActuales");
+      if (!ADJUNTOS_PENDIENTES.length) {
+        cont.innerHTML = `<div style="font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:#A7B0AA;">Sin archivos anexados todavía (opcional).</div>`;
+        return;
+      }
+      cont.innerHTML = ADJUNTOS_PENDIENTES.map((a, i) => `
+        <div class="adjunto-item">
+          <div>
+            <span class="adjunto-tipo">${a.tipo}</span>
+            <strong style="color:#F4F1EA; margin-left:0.4rem;">${a.nombre}</strong>
+            <span style="color:#A7B0AA; margin-left:0.4rem;">(${a.tamano_kb} KB)</span>
+          </div>
+          <button type="button" class="btn-accion btn-peligro" onclick="quitarAdjuntoPendiente(${i})">Quitar</button>
+        </div>
+      `).join("");
+    }
+
+    function sanitizarNombreArchivo(texto) {
+      return (texto || "anexo")
+        .normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .replace(/[^a-zA-Z0-9._-]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function registrarPropuestaComunitaria(ev) {
+      ev.preventDefault();
+      ocultarMensaje();
+
+      if (!document.getElementById("checkBlindaje").checked) {
+        mostrarMensaje("Debes confirmar el cumplimiento del Reglamento 04 antes de registrar la propuesta.", "error");
+        return;
+      }
+
+      const municipio = document.getElementById("comMunicipio").value;
+      const localidad = document.getElementById("comLocalidad").value.trim();
+      const linea = document.getElementById("comLinea").value;
+      const tipoAporte = document.getElementById("comTipoAporte").value;
+      const promovente = document.getElementById("comPromovente").value.trim() || "Comunidad / Participante anónimo";
+      const folioRef = document.getElementById("comFolioRef").value.trim();
+      const titulo = document.getElementById("comTitulo").value.trim();
+      const descripcion = document.getElementById("comDescripcion").value.trim();
+      const apoyo = document.getElementById("comApoyoNecesario").value.trim();
+
+      const consecutivo = String(REGISTROS_CIUDADANOS.length + 1).padStart(3, "0");
+      const folioCiudadano = `CIU-YOL-${consecutivo}`;
+
+      const adjuntosGuardados = ADJUNTOS_PENDIENTES.map((a, idx) => {
+        const limp = sanitizarNombreArchivo(a.nombre);
+        return {
+          archivo_sugerido: `datos-ciudadania/${folioCiudadano}-${String(idx + 1).padStart(2, "0")}-${limp}`,
+          nombre_original: a.nombre,
+          tipo: a.tipo,
+          mime: a.mime,
+          tamano_kb: a.tamano_kb,
+          data_url: a.data_url
+        };
+      });
+
+      const registro = {
+        folio_ciudadano: folioCiudadano,
+        fecha_registro: new Date().toISOString(),
+        estado_revision: "PENDIENTE_REVISION_CURATORIAL",
+        reglamento_04_verificado: true,
+        municipio,
+        localidad,
+        linea_estrategica: linea,
+        tipo_aporte: tipoAporte,
+        promovente,
+        folio_referencia: folioRef,
+        titulo,
+        descripcion,
+        apoyo_solicitado: apoyo,
+        adjuntos: adjuntosGuardados
+      };
+
+      REGISTROS_CIUDADANOS.unshift(registro);
+      guardarRegistrosLocales();
+      limpiarFormularioComunidad();
+      renderRegistrosCiudadanos();
+      mostrarMensaje(`Propuesta registrada con folio ${folioCiudadano}. Ya puedes descargar el JSON y los archivos anexos para la carpeta datos-ciudadania/.`, "ok");
+    }
+
+    function limpiarFormularioComunidad() {
+      document.getElementById("formComunidad").reset();
+      ADJUNTOS_PENDIENTES = [];
+      renderAdjuntosPendientes();
+    }
+
+    function guardarRegistrosLocales() {
+      try {
+        localStorage.setItem(CLAVE_CIUDADANA, JSON.stringify(REGISTROS_CIUDADANOS));
+      } catch (e) {
+        mostrarMensaje("Nota: el almacenamiento local del navegador está lleno por el peso de los archivos adjuntos; descarga el JSON de inmediato para no perder tus datos.", "error");
+      }
+    }
+
+    function eliminarRegistroCiudadano(idx) {
+      REGISTROS_CIUDADANOS.splice(idx, 1);
+      guardarRegistrosLocales();
+      renderRegistrosCiudadanos();
+    }
+
+    function borrarBorradorCiudadano() {
+      REGISTROS_CIUDADANOS = [];
+      localStorage.removeItem(CLAVE_CIUDADANA);
+      renderRegistrosCiudadanos();
+      ocultarMensaje();
+    }
+
+    function descargarAdjuntoIndividual(regIdx, adjIdx) {
+      const reg = REGISTROS_CIUDADANOS[regIdx];
+      const adj = reg && reg.adjuntos && reg.adjuntos[adjIdx];
+      if (!adj || !adj.data_url) return;
+
+      const nombreDescarga = adj.archivo_sugerido.replace(/^datos-ciudadania\//, "");
+      const a = document.createElement("a");
+      a.href = adj.data_url;
+      a.download = nombreDescarga;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function descargarJSONCiudadano() {
+      if (!REGISTROS_CIUDADANOS.length) {
+        mostrarMensaje("Primero registra al menos una propuesta comunitaria para descargar el JSON.", "error");
+        return;
+      }
+      const payload = {
+        meta: {
+          proyecto: "Proyecto YOLITLI — Ventanilla Comunitaria",
+          entidad_promotora: "Colectivo Azcapaltin / Plataforma Lugar de Hormigas",
+          autoria_doctrinal: "Mauro Brian Ulisses Corona Márquez",
+          carpeta_destino: "datos-ciudadania/",
+          blindaje: "Reglamento 04",
+          licencia: "CC BY-NC-SA 4.0 (LFDA / INDAUTOR)",
+          actualizado_en: new Date().toISOString()
+        },
+        propuestas_ciudadanas: REGISTROS_CIUDADANOS
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "propuestas-ciudadania.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderRegistrosCiudadanos() {
+      document.getElementById("contadorEnvios").textContent = `${REGISTROS_CIUDADANOS.length} propuesta(s) ciudadana(s) en borrador`;
+      const cont = document.getElementById("contenedorRegistrosCiudadanos");
+
+      if (!REGISTROS_CIUDADANOS.length) {
+        cont.innerHTML = `<p style="font-size:0.85rem; color:#A7B0AA;">Aún no hay propuestas ciudadanas capturadas en esta sesión.</p>`;
+        return;
+      }
+
+      cont.innerHTML = REGISTROS_CIUDADANOS.map((r, rIdx) => {
+        const botonesAdj = (r.adjuntos || []).map((a, aIdx) => `
+          <button type="button" class="btn-accion" onclick="descargarAdjuntoIndividual(${rIdx}, ${aIdx})">Descargar ${a.tipo}: ${a.nombre_original}</button>
+        `).join("");
+
+        const listadoRutas = (r.adjuntos || []).map(a => a.archivo_sugerido).join(" · ");
+
+        return `
+          <article class="registro-card">
+            <div class="registro-meta">
+              <span>${r.folio_ciudadano} • ${r.linea_estrategica} • ${r.municipio} (${r.localidad})</span>
+              <span>${r.tipo_aporte}</span>
+            </div>
+            <div class="registro-titulo">${r.titulo}</div>
+            <p class="registro-desc">${r.descripcion}</p>
+            ${r.apoyo_solicitado ? `<p class="registro-desc"><strong style="color:#C69B3A;">Apoyo solicitado:</strong> ${r.apoyo_solicitado}</p>` : ""}
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:#A7B0AA; margin-bottom:0.4rem;">
+              Promovente: ${r.promovente}${r.folio_referencia ? " · Ref: " + r.folio_referencia : ""}
+            </div>
+            ${listadoRutas ? `<div class="registro-archivos">Anexos: ${listadoRutas}</div>` : `<div class="registro-archivos" style="color:#A7B0AA;">Sin archivos PDF o imágenes anexos</div>`}
+            <div class="registro-acciones">
+              ${botonesAdj}
+              <button type="button" class="btn-accion btn-peligro" onclick="eliminarRegistroCiudadano(${rIdx})">Quitar registro</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function inicializar() {
+      try {
+        const guardado = localStorage.getItem(CLAVE_CIUDADANA);
+        if (guardado) {
+          const parsed = JSON.parse(guardado);
+          if (Array.isArray(parsed)) REGISTROS_CIUDADANOS = parsed;
+        }
+      } catch (e) {}
+      renderAdjuntosPendientes();
+      renderRegistrosCiudadanos();
+    }
+
+    inicializar();
+  </script>
+</body>
+</html>

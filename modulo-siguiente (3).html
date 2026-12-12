@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto YOLITLI — Tablero Viviente, Visor y Gestor de Propuestas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0A0C0B;
+      --bg-panel: #111513;
+      --bg-card: #161B18;
+      --ink-light: #F4F1EA;
+      --ink-muted: #A7B0AA;
+      --yolitli-bright: #39E58C;
+      --gold: #C69B3A;
+      --amber: #F59E0B;
+      --red-alert: #F87171;
+      --blue-info: #60A5FA;
+      --border-dark: rgba(198, 155, 58, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.68;
+    }
+    header.visor-header {
+      background: radial-gradient(circle at top, #182720 0%, #0A0C0B 78%);
+      border-bottom: 2px solid var(--gold);
+      padding: 2rem 1.5rem;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand img {
+      width: 58px; height: 58px; border-radius: 50%;
+      border: 2px solid var(--gold); background: #0D110F; padding: 4px; object-fit: contain;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
+      letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold);
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .nav-pills a, .btn-accion {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      text-decoration: none; color: var(--gold); border: 1px solid var(--gold);
+      background: transparent; padding: 0.45rem 0.85rem; border-radius: 4px;
+      transition: all 0.2s ease; cursor: pointer;
+    }
+    .nav-pills a:hover, .btn-accion:hover {
+      background: var(--gold); color: #0A0C0B; font-weight: 700;
+    }
+    .btn-primario {
+      background: rgba(57, 229, 140, 0.14);
+      color: var(--yolitli-bright);
+      border-color: rgba(57, 229, 140, 0.45);
+    }
+    .btn-primario:hover {
+      background: var(--yolitli-bright);
+      color: #0A0C0B;
+    }
+    .btn-comunidad {
+      background: rgba(198, 155, 58, 0.16);
+      color: #F4F1EA;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    .btn-peligro {
+      color: var(--red-alert);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+    .btn-peligro:hover {
+      background: var(--red-alert);
+      color: #0A0C0B;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 3vw, 2.2rem); color: var(--ink-light); margin-bottom: 0.4rem;
+    }
+    .subtitulo { font-size: 0.93rem; color: var(--ink-muted); max-width: 960px; }
+    .meta-corte {
+      margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--ink-muted);
+    }
+
+    main { padding: 2rem 1.5rem 4rem; display: flex; flex-direction: column; gap: 2rem; }
+    section.panel {
+      background: var(--bg-panel); border: 1px solid var(--border-dark);
+      border-radius: 6px; padding: 1.6rem;
+    }
+    .panel-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 0.75rem; border-bottom: 1px solid rgba(198, 155, 58, 0.25);
+      padding-bottom: 0.55rem; margin-bottom: 1.1rem;
+    }
+    section.panel h2 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.32rem;
+      color: var(--ink-light);
+    }
+    .panel-nota {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-muted);
+    }
+
+    .grid-fases {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.8rem;
+    }
+    .fase-card {
+      background: var(--bg-card); border: 1px solid #25302A; border-radius: 5px;
+      padding: 0.85rem; transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .fase-card.activa {
+      border-color: var(--yolitli-bright);
+      box-shadow: 0 0 0 1px rgba(57, 229, 140, 0.25);
+    }
+    .fase-card .rango {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--yolitli-bright); font-weight: 700;
+    }
+    .fase-card .anio {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--gold); margin-bottom: 0.35rem;
+    }
+    .fase-card p { font-size: 0.82rem; color: var(--ink-muted); }
+
+    .grid-lineas {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.9rem;
+    }
+    .linea-card {
+      background: var(--bg-card); border: 1px solid #26302B; border-radius: 5px;
+      padding: 0.95rem 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem;
+      cursor: pointer; transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .linea-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .linea-card.filtrada { border-color: var(--yolitli-bright); background: #14201A; }
+    .linea-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .linea-clave {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--gold);
+    }
+    .semaforo-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700;
+      padding: 0.15rem 0.5rem; border-radius: 999px; text-transform: uppercase;
+    }
+    .sem-VERDE { background: rgba(57, 229, 140, 0.15); color: var(--yolitli-bright); border: 1px solid rgba(57, 229, 140, 0.4); }
+    .sem-AMBAR { background: rgba(245, 158, 11, 0.15); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .sem-ROJO { background: rgba(248, 113, 113, 0.15); color: var(--red-alert); border: 1px solid rgba(248, 113, 113, 0.4); }
+    .linea-titulo { font-size: 0.9rem; font-weight: 700; color: var(--ink-light); line-height: 1.4; }
+    .linea-ods { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--blue-info); }
+    .linea-base { font-size: 0.78rem; color: var(--ink-muted); }
+
+    .lista-propuestas { display: flex; flex-direction: column; gap: 1.15rem; }
+    .propuesta-box {
+      background: var(--bg-card); border: 1px solid rgba(198, 155, 58, 0.3);
+      border-left: 4px solid var(--yolitli-bright); border-radius: 6px; padding: 1.35rem;
+    }
+    .propuesta-box.sem-border-AMBAR { border-left-color: var(--amber); }
+    .propuesta-box.sem-border-ROJO { border-left-color: var(--red-alert); }
+    .propuesta-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.9rem;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.45rem; }
+    .badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.22rem 0.55rem; border-radius: 3px;
+    }
+    .badge-exh { background: rgba(57, 229, 140, 0.14); color: var(--yolitli-bright); border: 1px solid rgba(57, 229, 140, 0.35); }
+    .badge-clave { background: rgba(198, 155, 58, 0.14); color: var(--gold); border: 1px solid rgba(198, 155, 58, 0.35); }
+    .badge-ods { background: rgba(96, 165, 250, 0.12); color: var(--blue-info); border: 1px solid rgba(96, 165, 250, 0.35); }
+    .kpi-box { text-align: right; }
+    .kpi-pct { font-family: 'JetBrains Mono', monospace; font-size: 1.85rem; font-weight: 700; color: var(--yolitli-bright); }
+    .kpi-brecha { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--gold); }
+
+    .barra-bg { width: 100%; height: 14px; background: #1E2723; border-radius: 999px; overflow: hidden; margin: 0.75rem 0 1rem; }
+    .barra-fill { height: 100%; background: linear-gradient(90deg, #1B3B2B 0%, #39E58C 75%, #C69B3A 100%); }
+
+    .propuesta-acciones {
+      margin-top: 1rem; padding-top: 0.85rem; border-top: 1px dashed rgba(198, 155, 58, 0.22);
+      display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: space-between;
+    }
+
+    .puente-comunitario {
+      background: var(--bg-card);
+      border: 1px solid rgba(57, 229, 140, 0.32);
+      border-left: 4px solid var(--yolitli-bright);
+      border-radius: 5px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .puente-comunitario p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      max-width: 720px;
+      margin-top: 0.25rem;
+    }
+
+    .gestor-toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between;
+      margin-bottom: 1.2rem; padding: 0.9rem 1rem; background: var(--bg-card);
+      border: 1px solid rgba(198, 155, 58, 0.28); border-radius: 5px;
+    }
+    .gestor-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tab-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+      padding: 0.45rem 0.85rem; border-radius: 4px; cursor: pointer;
+      border: 1px solid #2C3832; background: #111513; color: var(--ink-muted);
+    }
+    .tab-btn.activo {
+      border-color: var(--yolitli-bright); color: var(--yolitli-bright); background: rgba(57, 229, 140, 0.1);
+      font-weight: 700;
+    }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem;
+    }
+    .campo { display: flex; flex-direction: column; gap: 0.35rem; }
+    .campo.full { grid-column: 1 / -1; }
+    .campo label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .campo input, .campo select, .campo textarea {
+      background: var(--bg-card); color: var(--ink-light);
+      border: 1px solid #2D3933; border-radius: 4px; padding: 0.55rem 0.75rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    }
+    .campo textarea {
+      font-family: 'Merriweather', Georgia, serif; font-size: 0.85rem; min-height: 82px; resize: vertical;
+    }
+    .campo input:focus, .campo select:focus, .campo textarea:focus {
+      outline: none; border-color: var(--gold);
+    }
+    .form-footer {
+      margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.65rem;
+      align-items: center; justify-content: space-between;
+    }
+    .banner-borrador {
+      display: none; padding: 0.7rem 1rem; border-radius: 4px; margin-bottom: 1rem;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--amber);
+      justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .banner-borrador.visible { display: flex; }
+
+    .controles-notas {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-bottom: 1rem;
+    }
+    .input-buscar {
+      flex: 1 1 260px; background: var(--bg-card); color: var(--ink-light);
+      border: 1px solid #2D3933; border-radius: 4px; padding: 0.5rem 0.8rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    }
+    .input-buscar:focus { outline: none; border-color: var(--gold); }
+
+    .lista-notas { display: flex; flex-direction: column; gap: 0.85rem; }
+    .nota-card {
+      background: var(--bg-card); border: 1px solid #26302B;
+      border-left: 3px solid var(--gold); border-radius: 5px; padding: 1rem 1.15rem;
+    }
+    .nota-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--gold); margin-bottom: 0.35rem;
+    }
+    .nota-titulo {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem;
+      font-weight: 700; color: var(--yolitli-bright); margin-bottom: 0.35rem;
+    }
+    .nota-resumen { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0.65rem; }
+    .nota-acciones { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+
+    .visor-overlay {
+      position: fixed; inset: 0; background: rgba(5, 8, 7, 0.84);
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem; z-index: 999;
+    }
+    .visor-overlay.abierto { display: flex; }
+    .visor-modal {
+      width: 100%; max-width: 960px; max-height: 90vh;
+      background: var(--bg-panel); border: 1px solid var(--gold);
+      border-radius: 6px; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .visor-modal-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.75rem; padding: 0.9rem 1.2rem; background: #141A17;
+      border-bottom: 1px solid rgba(198, 155, 58, 0.3);
+    }
+    .visor-modal-titulo {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem;
+      color: var(--ink-light); font-weight: 700;
+    }
+    .visor-modal-body {
+      flex: 1; min-height: 420px; background: #0D110F; position: relative;
+    }
+    .visor-modal-body iframe {
+      width: 100%; height: 68vh; border: 0; background: #0A0C0B;
+    }
+    .visor-aviso {
+      padding: 0.55rem 1.2rem; background: #141A17; border-top: 1px solid rgba(198, 155, 58, 0.2);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--ink-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+    }
+
+    footer {
+      border-top: 1px solid #1E2522; padding: 1.75rem 1.5rem;
+      text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="visor-header">
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" />
+          <div>
+            <div class="kicker">Proyecto YOLITLI • Matriz Progresiva Inversa 2026–2036</div>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#A7B0AA;">
+              Tablero Viviente, Visor de Notas y Gestor de Propuestas • Colectivo Azcapaltin
+            </div>
+          </div>
+        </div>
+        <div class="nav-pills">
+          <a href="index.html">Inicio</a>
+          <a href="gallery.html">Galería y Módulos</a>
+          <a href="maps.html">Cartografía</a>
+          <a href="modulo-comunitario-propuestas.html" class="btn-comunidad">Propuestas Comunitarias</a>
+          <button type="button" class="btn-accion btn-primario" onclick="cargarDatos(true)">Actualizar Datos</button>
+        </div>
+      </div>
+
+      <h1>Tablero de Seguimiento, Visor y Gestor de Propuestas (2026–2036)</h1>
+      <p class="subtitulo">
+        Seguimiento plausible por etapas de la Matriz Inversa a 10 años, semáforo de líneas estratégicas <strong>AI-01 a AI-08</strong> (Agenda Iconnical 2030), lectura integrada de notas de <strong>proyecto-yolitli/</strong>, enlace directo a la ventanilla comunitaria (<code>datos-ciudadania/</code>) y consola de captura para exportar <code>propuestas-yolitli.json</code>.
+      </p>
+      <div class="meta-corte" id="barraEstado">
+        <span>Corte: Diciembre 2026</span>
+        <span>•</span>
+        <span>Fuente: proyecto-yolitli/propuestas-yolitli.json</span>
+        <span>•</span>
+        <span>Recepción: datos-ciudadania/</span>
+        <span>•</span>
+        <span>Blindaje: Reglamento 04</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="bannerBorrador" class="banner-borrador">
+      <span>Hay cambios guardados en memoria local del navegador. Descarga el JSON y súbelo a <strong>proyecto-yolitli/propuestas-yolitli.json</strong> para publicarlos.</span>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn-accion btn-primario" onclick="descargarJSON()">Descargar propuestas-yolitli.json</button>
+        <button type="button" class="btn-accion btn-peligro" onclick="restaurarDesdeServidor()">Descartar cambios locales</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>I. Escala de la Matriz Progresiva Inversa (Horizonte 2026–2036)</h2>
+        <span class="panel-nota" id="etiquetaFaseRef">Tramo activo según propuesta seleccionada</span>
+      </div>
+      <div id="contenedorFases" class="grid-fases"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>II. Semáforo de Líneas Estratégicas (Agenda Iconnical 2030 · AI-01 a AI-08)</h2>
+        <span class="panel-nota">Haz clic en una línea para filtrar propuestas y notas</span>
+      </div>
+      <div id="contenedorLineas" class="grid-lineas"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>III. Propuestas en Seguimiento y Brecha Restante</h2>
+        <span class="panel-nota" id="contadorPropuestas">1 propuesta activa</span>
+      </div>
+      <div id="contenedorPropuestas" class="lista-propuestas"></div>
+
+      <div class="puente-comunitario" style="margin-top:1.15rem;">
+        <div>
+          <div class="kicker">Participación Territorial · Carpeta datos-ciudadania/</div>
+          <h3 style="font-family:'Playfair Display', Georgia, serif; font-size:1.12rem; color:#F4F1EA; margin-top:0.15rem;">
+            Ventanilla de Propuestas Comunitarias y Anexos (PDF e Imágenes)
+          </h3>
+          <p>
+            Las comunidades y comités de la Sierra Alta pueden registrar propuestas y adjuntar PDF o fotografías bajo el <strong>Reglamento 04</strong> para integrar el paquete de revisión en <code>datos-ciudadania/</code>.
+          </p>
+        </div>
+        <a href="modulo-comunitario-propuestas.html" class="btn-accion btn-primario">Abrir Módulo Comunitario</a>
+      </div>
+    </section>
+
+    <section class="panel" id="panelGestor">
+      <div class="panel-header">
+        <h2>IV. Consola de Captura y Actualización de Expedientes</h2>
+        <span class="panel-nota">Registra nuevas propuestas o notas y descarga el JSON listo para GitHub</span>
+      </div>
+
+      <div class="gestor-toolbar">
+        <div class="gestor-tabs">
+          <button type="button" class="tab-btn activo" id="tabPropuesta" onclick="cambiarTabGestor('propuesta')">+ Nueva / Editar Propuesta</button>
+          <button type="button" class="tab-btn" id="tabNota" onclick="cambiarTabGestor('nota')">+ Vincular Nota HTML</button>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <label class="btn-accion" style="display:inline-block;">
+            Importar JSON
+            <input type="file" accept=".json,application/json" onchange="importarJSON(event)" style="display:none;" />
+          </label>
+          <button type="button" class="btn-accion btn-primario" onclick="descargarJSON()">Descargar propuestas-yolitli.json</button>
+        </div>
+      </div>
+
+      <form id="formPropuesta" onsubmit="guardarPropuesta(event)">
+        <input type="hidden" id="propIndiceEdit" value="-1" />
+        <div class="form-grid">
+          <div class="campo">
+            <label for="propId">ID / Expediente Principal *</label>
+            <input id="propId" type="text" required placeholder="Ej. CA-YOL-V2-EXH-003" />
+          </div>
+          <div class="campo">
+            <label for="propClaveCorta">Clave Corta / Bitácora</label>
+            <input id="propClaveCorta" type="text" placeholder="Ej. EXH-003 / BH-006" />
+          </div>
+          <div class="campo">
+            <label for="propLinea">Línea Estratégica (AI-01 a AI-08) *</label>
+            <select id="propLinea" required>
+              <option value="AI-01">AI-01 · Justicia y Derechos Humanos</option>
+              <option value="AI-02">AI-02 · Gobernanza y Veeduría Cívica</option>
+              <option value="AI-03">AI-03 · Biodiversidad, UMA y Bosque</option>
+              <option value="AI-04">AI-04 · Agua, Saneamiento y Ecotecnologías</option>
+              <option value="AI-05">AI-05 · Economía Circular y Residuos</option>
+              <option value="AI-06">AI-06 · Coinserción Extractiva y Agraria</option>
+              <option value="AI-07">AI-07 · Espacio Público, Cultura e Inclusión</option>
+              <option value="AI-08">AI-08 · Sostenibilidad Financiera e IMPI/INDAUTOR</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="propAvance">Avance Plausible (0–100%) *</label>
+            <input id="propAvance" type="number" min="0" max="100" value="10" required />
+          </div>
+          <div class="campo">
+            <label for="propEstado">Etiqueta de Estado *</label>
+            <input id="propEstado" type="text" required value="EN FORMULACIÓN" placeholder="Ej. EXHORTO INTERMUNICIPAL ACTIVO" />
+          </div>
+          <div class="campo">
+            <label for="propSemaforo">Semáforo de Propuesta</label>
+            <select id="propSemaforo">
+              <option value="VERDE">VERDE (En curso / favorable)</option>
+              <option value="AMBAR" selected>ÁMBAR (En gestión / diseño)</option>
+              <option value="ROJO">ROJO (Crítico / bloqueo)</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="propOds">ODS Vinculados (separados por coma)</label>
+            <input id="propOds" type="text" placeholder="Ej. ODS 16, ODS 10" />
+          </div>
+          <div class="campo">
+            <label for="propTerritorios">Municipios / Territorios (separados por coma)</label>
+            <input id="propTerritorios" type="text" placeholder="Ej. Molango, Lolotla, Tlanchinol" />
+          </div>
+          <div class="campo full">
+            <label for="propTitulo">Título Oficial de la Propuesta *</label>
+            <input id="propTitulo" type="text" required placeholder="Nombre claro de la iniciativa o exhorto" />
+          </div>
+          <div class="campo full">
+            <label for="propTramo">Tramo Actual (Matriz 2026–2036)</label>
+            <input id="propTramo" type="text" placeholder="Ej. Año 1 (2026–2027) — Diagnóstico territorial y fundamentación jurídica" />
+          </div>
+          <div class="campo full">
+            <label for="propSintesis">Síntesis del Avance Actual *</label>
+            <textarea id="propSintesis" required placeholder="Describe lo ya acreditado y el estado actual sin exagerar porcentajes..."></textarea>
+          </div>
+          <div class="campo full">
+            <label for="propQueFalta">¿Qué hace falta? (Una acción pendiente por línea) *</label>
+            <textarea id="propQueFalta" required placeholder="Acción pendiente 1&#10;Acción pendiente 2&#10;Acción pendiente 3"></textarea>
+          </div>
+        </div>
+        <div class="form-footer">
+          <span class="panel-nota" id="estadoFormPropuesta">Modo: Alta de nueva propuesta</span>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <button type="button" class="btn-accion" onclick="limpiarFormPropuesta()">Limpiar formulario</button>
+            <button type="submit" class="btn-accion btn-primario">Guardar propuesta en tablero</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="formNota" onsubmit="guardarNota(event)" style="display:none;">
+        <div class="form-grid">
+          <div class="campo">
+            <label for="notaArchivo">Nombre del archivo en proyecto-yolitli/ *</label>
+            <input id="notaArchivo" type="text" required placeholder="Ej. 06-tlanchinol-seguimiento-cabildo.html" />
+          </div>
+          <div class="campo">
+            <label for="notaFecha">Fecha (AAAA-MM-DD) *</label>
+            <input id="notaFecha" type="date" required value="2026-12-12" />
+          </div>
+          <div class="campo">
+            <label for="notaLinea">Línea Estratégica *</label>
+            <select id="notaLinea" required>
+              <option value="AI-01">AI-01 · Justicia y Derechos Humanos</option>
+              <option value="AI-02">AI-02 · Gobernanza y Veeduría Cívica</option>
+              <option value="AI-03">AI-03 · Biodiversidad, UMA y Bosque</option>
+              <option value="AI-04">AI-04 · Agua, Saneamiento y Ecotecnologías</option>
+              <option value="AI-05">AI-05 · Economía Circular y Residuos</option>
+              <option value="AI-06">AI-06 · Coinserción Extractiva y Agraria</option>
+              <option value="AI-07">AI-07 · Espacio Público, Cultura e Inclusión</option>
+              <option value="AI-08">AI-08 · Sostenibilidad Financiera e IMPI/INDAUTOR</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="notaTerritorio">Territorio / Municipio</label>
+            <input id="notaTerritorio" type="text" placeholder="Ej. Tlanchinol / Sierra Alta" />
+          </div>
+          <div class="campo">
+            <label for="notaFolio">Folio PNT / Expediente</label>
+            <input id="notaFolio" type="text" placeholder="Ej. PNT 130225600003226" />
+          </div>
+          <div class="campo">
+            <label for="notaAvance">Avance de referencia (%)</label>
+            <input id="notaAvance" type="number" min="0" max="100" value="34" />
+          </div>
+          <div class="campo full">
+            <label for="notaTitulo">Título de la Nota *</label>
+            <input id="notaTitulo" type="text" required placeholder="Título editorial de la nota en proyecto-yolitli/" />
+          </div>
+          <div class="campo full">
+            <label for="notaResumen">Resumen ejecutivo de la nota *</label>
+            <textarea id="notaResumen" required placeholder="Síntesis probatoria de los documentos, actas o folios tratados en la nota..."></textarea>
+          </div>
+        </div>
+        <div class="form-footer">
+          <span class="panel-nota">Se agregará al índice de notas y al archivo JSON descargable</span>
+          <button type="submit" class="btn-accion btn-primario">Agregar nota al visor</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>V. Bitácora y Visor de Notas en proyecto-yolitli/</h2>
+        <span class="panel-nota" id="contadorNotas">5 notas disponibles</span>
+      </div>
+      <div class="controles-notas">
+        <input id="inputBuscarNota" class="input-buscar" type="search" placeholder="Buscar por título, municipio, folio PNT o archivo..." oninput="aplicarFiltros()" />
+        <button type="button" class="btn-accion" id="btnFiltroLinea" onclick="limpiarFiltroLinea()" style="display:none;">Limpiar filtro de línea</button>
+      </div>
+      <div id="contenedorNotas" class="lista-notas"></div>
+    </section>
+  </main>
+
+  <div class="visor-overlay" id="visorOverlay" role="dialog" aria-modal="true" aria-labelledby="visorModalTitulo">
+    <div class="visor-modal">
+      <div class="visor-modal-head">
+        <div>
+          <div class="kicker" id="visorModalMeta">proyecto-yolitli/</div>
+          <div class="visor-modal-titulo" id="visorModalTitulo">Visor de Nota</div>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <a id="visorEnlaceExterno" class="btn-accion" href="#" target="_blank" rel="noopener noreferrer">Abrir en pestaña</a>
+          <button type="button" class="btn-accion" onclick="cerrarVisorNota()">Cerrar</button>
+        </div>
+      </div>
+      <div class="visor-modal-body">
+        <iframe id="visorIframe" title="Visor integrado de nota"></iframe>
+      </div>
+      <div class="visor-aviso">
+        <span>Colectivo Azcapaltin · Lugar de Hormigas · Proyecto YOLITLI</span>
+        <span>Licencia CC BY-NC-SA 4.0 · Reglamento 04</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Colectivo Azcapaltin • Lugar de Hormigas • Proyecto YOLITLI — Autoría: Mauro Brian Ulisses Corona Márquez • Licencia CC BY-NC-SA 4.0 (Reglamento 04)
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "yolitli_tablero_borrador_v2";
+
+    const DATOS_RESPALDO = {
+      meta: {
+        proyecto: "Proyecto YOLITLI — Ecosistema Yolitli y Ciudad Iconnical",
+        entidad_promotora: "Colectivo Azcapaltin / Plataforma Cívica Lugar de Hormigas",
+        autoria_doctrinal: "Colectivo Azcapaltin / Lugar de Hormigas · Línea conceptual y autoría de Mauro Brian Ulisses Corona Márquez",
+        corte_situacion: "Diciembre 2026",
+        horizonte: "2026–2036 (Agenda Iconnical 2030)",
+        licencia: "CC BY-NC-SA 4.0 (LFDA / INDAUTOR)",
+        blindaje: "Reglamento 04"
+      },
+      fases: [
+        { rango: "0% – 20%", etapa: "Año 1 (2026–2027)", descripcion: "Diagnóstico territorial, fundamentación jurídica y radicación del exhorto." },
+        { rango: "21% – 40%", etapa: "Años 2–3 (2027–2029)", descripcion: "Respaldo intermunicipal, acuerdos de Cabildo y seguimiento institucional." },
+        { rango: "41% – 65%", etapa: "Años 4–6 (2029–2032)", descripcion: "Acuerdo de Consejo, etiquetado presupuestal y definición operativa." },
+        { rango: "66% – 85%", etapa: "Años 7–8 (2032–2035)", descripcion: "Instalación física en Molango, atención itinerante y contraloría ciudadana." },
+        { rango: "86% – 100%", etapa: "Años 9–10 (2035–2036)", descripcion: "Consolidación decenal, evaluación de eficacia y cierre de ciclo." }
+      ],
+      lineas_estrategicas: [
+        { clave: "AI-01", nombre: "Acceso Territorial e Intercultural a la Justicia y Derechos Humanos", ods: "ODS 16 · ODS 10", avance_plausible: 40, semaforo: "VERDE", estado_texto: "En curso (40%)", linea_base_2026: "2 de 5 municipios con acuerdo (40%); 0 intérpretes certificados en sede Molango." },
+        { clave: "AI-02", nombre: "Gobernanza Participativa, Transparencia y Veeduría Cívica", ods: "ODS 16 · ODS 17", avance_plausible: 20, semaforo: "AMBAR", estado_texto: "Inicial (20%)", linea_base_2026: "1 de 5 asientos protocolizados (20%); 1 plataforma cívica activa." },
+        { clave: "AI-03", nombre: "Conservación de Biodiversidad, UMA y Manejo Forestal Sostenible", ods: "ODS 15 · ODS 13", avance_plausible: 15, semaforo: "AMBAR", estado_texto: "Diseño (15%)", linea_base_2026: "0 UMA registradas; diseño técnico formulado; 0 ha en programa F004." },
+        { clave: "AI-04", nombre: "Gestión Integral del Agua, Saneamiento y Ecotecnologías", ods: "ODS 6 · ODS 7 · ODS 3", avance_plausible: 10, semaforo: "AMBAR", estado_texto: "Diseño (10%)", linea_base_2026: "0 plantas A001; 0 SCALLS instalados en cartera Ciudad Iconnical." },
+        { clave: "AI-05", nombre: "Economía Circular, Gestión de Residuos y Consumo Responsable", ods: "ODS 12 · ODS 11", avance_plausible: 5, semaforo: "AMBAR", estado_texto: "Sin iniciar (5%)", linea_base_2026: "0% valorización sistematizada bajo esquema comunitario Yolitli." },
+        { clave: "AI-06", nombre: "Coinserción Extractiva, Economía Local y Desarrollo Agrario", ods: "ODS 8 · ODS 2 · ODS 10", avance_plausible: 5, semaforo: "AMBAR", estado_texto: "Pendiente (5%)", linea_base_2026: "0 convenios formales de coinserción; mesas exploratorias pendientes." },
+        { clave: "AI-07", nombre: "Espacio Público Sostenible, Cultura, Educación e Inclusión", ods: "ODS 11 · ODS 4 · ODS 5", avance_plausible: 10, semaforo: "AMBAR", estado_texto: "Diseño (10%)", linea_base_2026: "0% obra física en Jardín T002; 0 ediciones realizadas del Festival V003." },
+        { clave: "AI-08", nombre: "Sostenibilidad Financiera, Propiedad Intelectual y Evaluación 2030", ods: "ODS 17", avance_plausible: 10, semaforo: "ROJO", estado_texto: "Crítico (10%)", linea_base_2026: "0 fondos constituidos; 1 acta cívica registros IMPI/INDAUTOR." }
+      ],
+      propuestas: [
+        {
+          id: "CA-YOL-V2-EXH-002",
+          clave_corta: "EXH-002 / BH-003–BH-005",
+          linea_estrategica: "AI-01",
+          ods: ["ODS 16", "ODS 10"],
+          territorios: ["Molango de Escamilla", "Lolotla", "Xochicoatlán", "Tlanchinol", "Tepehuacán de Guerrero"],
+          expedientes_folios: ["CDHEH VT.H-0158-26", "PNT 130221900002826", "PNT 130226300002426", "PNT 130225600003226"],
+          titulo: "Reapertura y Restitución de la Visitaduría Regional de la CDHEH en Molango de Escamilla",
+          estado_etiqueta: "EXHORTO INTERMUNICIPAL ACTIVO",
+          semaforo: "VERDE",
+          avance_plausible: 34,
+          tramo_actual: "Años 2–3 (2027–2029) — Respaldo intermunicipal y acuerdos de Cabildo",
+          sintesis: "Avance plausible del 34%: diagnóstico de la reducción de visitadurías y concentración serrana en Zacualtipán (Fase 1 cerrada al 20%), más el exhorto CA-YOL-V2-EXH-002 y los acuerdos de cabildo en Lolotla (11–0 el 10/Nov/2026) y Xochicoatlán (10 a favor, 1 sin voto el 18/Nov/2026). Falta sumar cabildos pendientes (como el turno de Tlanchinol en diciembre de 2026), acuerdo del Consejo Consultivo de la CDHEH, partida presupuestal en el Congreso de Hidalgo, intérpretes en náhuatl y apertura física operativa.",
+          que_falta: [
+            "Dar seguimiento al turno de Tlanchinol en diciembre de 2026 y demás ayuntamientos de la región.",
+            "Obtener determinación y acuerdo del Consejo Consultivo de la CDHEH con presupuesto desagregado por sede.",
+            "Garantizar cobertura de atención en lengua náhuatl y seguimiento ante el Congreso de Hidalgo y la CNDH (expediente VT.H-0158-26).",
+            "Concretar la reapertura física de la sede en Molango de Escamilla con personal y servicio continuo."
+          ]
+        }
+      ],
+      notas: [
+        { archivo: "01-molango-restitucion-visitaduria.html", titulo: "La Sierra también merece Derechos Humanos: expediente y balance de la Visitaduría en Molango", fecha: "2026-11-26", linea_estrategica: "AI-01", territorio: "Molango de Escamilla / Sierra Alta", folio: "CDHEH VT.H-0158-26 · CA-YOL-V2-EXH-002", avance_referencia: 34, resumen: "Consolidación probatoria del exhorto CA-YOL-V2-EXH-002, antecedentes ante la CDHEH y seguimiento intermunicipal." },
+        { archivo: "02-molango-respuesta-folio-2826.html", titulo: "Respuesta municipal del folio 130221900002826: alcances, antecedentes y cierre de transparencia", fecha: "2026-11-26", linea_estrategica: "AI-01", territorio: "Molango de Escamilla", folio: "PNT 130221900002826 · PMLH/UT//027/2026", avance_referencia: 34, resumen: "Lectura integral de las constancias municipales, respuesta bilingüe y precisiones del oficio PMLH/UT//027/2026." },
+        { archivo: "03-xochicoatlan-cabildo-folio-2426.html", titulo: "Cabildo de Xochicoatlán (folio 130226300002426): respaldo a Molango, límites locales y oficios", fecha: "2026-11-25", linea_estrategica: "AI-01", territorio: "Xochicoatlán", folio: "PNT 130226300002426 · 35ª Sesión Ordinaria", avance_referencia: 34, resumen: "35ª Sesión Ordinaria del 18 de noviembre de 2026, postura sobre infraestructura y turnos de comisiones edilicias." },
+        { archivo: "04-lolotla-votacion-unanime-y-cierre.html", titulo: "Lolotla aprueba 11–0 respaldar la sede en Molango y cierra el folio 130221900002826", fecha: "2026-11-26", linea_estrategica: "AI-01", territorio: "Lolotla", folio: "PNT 130221900002826 · 53ª Sesión Ordinaria", avance_referencia: 34, resumen: "53ª Sesión Ordinaria del 10 de noviembre de 2026, votación 4–6–1 sobre oficina local y oficio PMLH/UT//027/2026." },
+        { archivo: "05-brecha-66-que-hace-falta-al-2036.html", titulo: "¿Qué hace falta? La brecha del 66%, la CDHEH, el Congreso, los cabildos y la ruta al 2036", fecha: "2026-12-10", linea_estrategica: "AI-01", territorio: "Sierra Alta / Hidalgo", folio: "CDHEH VT.H-0158-26 · Horizonte 2026–2036", avance_referencia: 34, resumen: "Diagnóstico de los pasos pendientes para convertir acuerdos municipales en reapertura efectiva y arraigo comunitario." }
+      ]
+    };
+
+    let ESTADO_DATOS = JSON.parse(JSON.stringify(DATOS_RESPALDO));
+    let LINEA_ACTIVA = "";
+    let PROPUESTA_EN_FOCO = 0;
+
+    function pctEnFase(pct, rangoStr) {
+      const nums = (rangoStr.match(/\d+/g) || []).map(Number);
+      if (nums.length < 2) return false;
+      return pct >= nums[0] && pct <= nums[1];
+    }
+
+    function tramoAutomatico(pct) {
+      if (pct <= 20) return "Año 1 (2026–2027) — Diagnóstico territorial y fundamentación jurídica";
+      if (pct <= 40) return "Años 2–3 (2027–2029) — Respaldo intermunicipal y acuerdos de Cabildo";
+      if (pct <= 65) return "Años 4–6 (2029–2032) — Acuerdo de Consejo y etiquetado presupuestal";
+      if (pct <= 85) return "Años 7–8 (2032–2035) — Instalación física, operación y contraloría ciudadana";
+      return "Años 9–10 (2035–2036) — Consolidación decenal y evaluación de eficacia";
+    }
+
+    function renderFases(fases, pctRef, tituloRef) {
+      document.getElementById("etiquetaFaseRef").textContent = tituloRef
+        ? `Tramo activo (${pctRef}%): ${tituloRef}`
+        : "Tramo activo según avance de propuesta";
+
+      document.getElementById("contenedorFases").innerHTML = fases.map(f => {
+        const activa = pctEnFase(pctRef, f.rango) ? "activa" : "";
+        return `
+          <article class="fase-card ${activa}">
+            <div class="rango">${f.rango}${activa ? " · TRAMO ACTIVO" : ""}</div>
+            <div class="anio">${f.etapa}</div>
+            <p>${f.descripcion}</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderLineas(lineas) {
+      document.getElementById("contenedorLineas").innerHTML = lineas.map(l => {
+        const sem = (l.semaforo || "AMBAR").toUpperCase();
+        const filtrada = LINEA_ACTIVA === l.clave ? "filtrada" : "";
+        return `
+          <article class="linea-card ${filtrada}" onclick="seleccionarLinea('${l.clave}')">
+            <div>
+              <div class="linea-top">
+                <span class="linea-clave">${l.clave} · ${l.estado_texto || ""}</span>
+                <span class="semaforo-pill sem-${sem}">${sem}</span>
+              </div>
+              <div class="linea-titulo" style="margin-top:0.35rem;">${l.nombre}</div>
+              <div class="linea-ods" style="margin-top:0.25rem;">${l.ods || ""}</div>
+            </div>
+            <div class="linea-base">${l.linea_base_2026 || ""}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPropuestas(propuestas) {
+      const filtradas = propuestas
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => !LINEA_ACTIVA || (p.linea_estrategica || "AI-01") === LINEA_ACTIVA);
+
+      document.getElementById("contadorPropuestas").textContent = `${filtradas.length} de ${propuestas.length} propuesta(s) visible(s)`;
+
+      document.getElementById("contenedorPropuestas").innerHTML = filtradas.map(({ p, idx }) => {
+        const avance = Number(p.avance_plausible || 0);
+        const brecha = 100 - avance;
+        const sem = (p.semaforo || "VERDE").toUpperCase();
+        const items = (p.que_falta || []).map(x => `<li style="margin-bottom:0.3rem;">${x}</li>`).join("");
+        const odsBadges = (p.ods || []).map(o => `<span class="badge badge-ods">${o}</span>`).join("");
+        const terrBadges = (p.territorios || []).length
+          ? `<span class="badge badge-clave">${p.territorios.join(" · ")}</span>`
+          : "";
+
+        return `
+          <article class="propuesta-box sem-border-${sem}">
+            <div class="propuesta-top">
+              <div>
+                <div class="badge-row">
+                  <span class="badge badge-exh">${p.estado_etiqueta || "EN SEGUIMIENTO"}</span>
+                  <span class="badge badge-clave">${p.id}${p.clave_corta ? " • " + p.clave_corta : ""}</span>
+                  ${p.linea_estrategica ? `<span class="badge badge-clave">${p.linea_estrategica}</span>` : ""}
+                  ${odsBadges}
+                  ${terrBadges}
+                </div>
+                <h3 style="font-family:'Playfair Display', Georgia, serif; font-size:1.25rem; color:#F4F1EA;">${p.titulo}</h3>
+                <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:#A7B0AA; margin-top:0.2rem;">${p.tramo_actual || tramoAutomatico(avance)}</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-pct">${avance}%</div>
+                <div class="kpi-brecha">Brecha restante: ${brecha}%</div>
+              </div>
+            </div>
+            <div class="barra-bg"><div class="barra-fill" style="width:${avance}%;"></div></div>
+            <p style="font-size:0.88rem; color:#E5ECE8; margin-bottom:0.75rem;">${p.sintesis}</p>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.74rem; color:#C69B3A; text-transform:uppercase; margin-bottom:0.35rem;">¿Qué hace falta?</div>
+            <ul style="padding-left:1.2rem; font-size:0.84rem; color:#A7B0AA;">${items}</ul>
+            <div class="propuesta-acciones">
+              <button type="button" class="btn-accion" onclick="enfocarPropuesta(${idx})">Ver tramo en escala 2026–2036</button>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn-accion btn-primario" onclick="editarPropuesta(${idx})">Editar avance / datos</button>
+                ${idx > 0 ? `<button type="button" class="btn-accion btn-peligro" onclick="eliminarPropuesta(${idx})">Eliminar</button>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("") || `<p style="font-size:0.86rem; color:#A7B0AA;">No hay propuestas registradas en esta línea todavía. Puedes dar de alta una en la sección IV.</p>`;
+    }
+
+    function aplicarFiltros() {
+      const q = (document.getElementById("inputBuscarNota").value || "").trim().toLowerCase();
+      const notas = ESTADO_DATOS.notas || DATOS_RESPALDO.notas;
+      const filtradas = notas.filter(n => {
+        const matchLinea = !LINEA_ACTIVA || (n.linea_estrategica || "AI-01") === LINEA_ACTIVA;
+        const texto = `${n.titulo} ${n.resumen} ${n.archivo} ${n.territorio || ""} ${n.folio || ""} ${n.linea_estrategica || ""}`.toLowerCase();
+        return matchLinea && (!q || texto.includes(q));
+      });
+
+      document.getElementById("contadorNotas").textContent = `${filtradas.length} de ${notas.length} nota(s) visibles`;
+      document.getElementById("btnFiltroLinea").style.display = LINEA_ACTIVA ? "inline-block" : "none";
+      if (LINEA_ACTIVA) {
+        document.getElementById("btnFiltroLinea").textContent = `Filtro: ${LINEA_ACTIVA} (Quitar)`;
+      }
+
+      document.getElementById("contenedorNotas").innerHTML = filtradas.map(n => {
+        const ruta = `proyecto-yolitli/${n.archivo}`;
+        return `
+          <article class="nota-card">
+            <div class="nota-meta">
+              <span>${n.fecha} • ${n.linea_estrategica || "AI-01"} • Avance ref: ${n.avance_referencia}%</span>
+              <span>${ruta}</span>
+            </div>
+            <div class="nota-titulo">${n.titulo}</div>
+            <p class="nota-resumen">${n.resumen}</p>
+            <div class="nota-acciones">
+              <button type="button" class="btn-accion btn-primario" onclick="abrirVisorNota('${ruta}', '${encodeURIComponent(n.titulo)}', '${encodeURIComponent(n.fecha + ' · ' + (n.folio || ''))}')">Leer aquí en el visor</button>
+              <a class="btn-accion" href="${ruta}" target="_blank" rel="noopener noreferrer">Abrir archivo completo</a>
+            </div>
+          </article>
+        `;
+      }).join("") || `<p style="font-size:0.86rem; color:#A7B0AA;">No hay notas que coincidan con el criterio actual.</p>`;
+    }
+
+    function seleccionarLinea(clave) {
+      LINEA_ACTIVA = LINEA_ACTIVA === clave ? "" : clave;
+      renderLineas(ESTADO_DATOS.lineas_estrategicas || DATOS_RESPALDO.lineas_estrategicas);
+      renderPropuestas(ESTADO_DATOS.propuestas || DATOS_RESPALDO.propuestas);
+      aplicarFiltros();
+    }
+
+    function limpiarFiltroLinea() {
+      LINEA_ACTIVA = "";
+      renderLineas(ESTADO_DATOS.lineas_estrategicas || DATOS_RESPALDO.lineas_estrategicas);
+      renderPropuestas(ESTADO_DATOS.propuestas || DATOS_RESPALDO.propuestas);
+      aplicarFiltros();
+    }
+
+    function enfocarPropuesta(idx) {
+      PROPUESTA_EN_FOCO = idx;
+      const p = ESTADO_DATOS.propuestas[idx] || ESTADO_DATOS.propuestas[0];
+      if (p) {
+        renderFases(ESTADO_DATOS.fases, Number(p.avance_plausible || 0), p.id);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function cambiarTabGestor(tab) {
+      const esProp = tab === "propuesta";
+      document.getElementById("tabPropuesta").classList.toggle("activo", esProp);
+      document.getElementById("tabNota").classList.toggle("activo", !esProp);
+      document.getElementById("formPropuesta").style.display = esProp ? "block" : "none";
+      document.getElementById("formNota").style.display = esProp ? "none" : "block";
+    }
+
+    function guardarBorradorLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ESTADO_DATOS));
+        document.getElementById("bannerBorrador").classList.add("visible");
+      } catch (e) {}
+    }
+
+    function guardarPropuesta(ev) {
+      ev.preventDefault();
+      const idx = Number(document.getElementById("propIndiceEdit").value);
+      const avance = Math.max(0, Math.min(100, Number(document.getElementById("propAvance").value || 0)));
+      const odsRaw = document.getElementById("propOds").value.trim();
+      const terrRaw = document.getElementById("propTerritorios").value.trim();
+      const tramoInput = document.getElementById("propTramo").value.trim();
+
+      const nuevaProp = {
+        id: document.getElementById("propId").value.trim(),
+        clave_corta: document.getElementById("propClaveCorta").value.trim(),
+        linea_estrategica: document.getElementById("propLinea").value,
+        ods: odsRaw ? odsRaw.split(",").map(s => s.trim()).filter(Boolean) : [],
+        territorios: terrRaw ? terrRaw.split(",").map(s => s.trim()).filter(Boolean) : [],
+        titulo: document.getElementById("propTitulo").value.trim(),
+        estado_etiqueta: document.getElementById("propEstado").value.trim().toUpperCase(),
+        semaforo: document.getElementById("propSemaforo").value,
+        avance_plausible: avance,
+        tramo_actual: tramoInput || tramoAutomatico(avance),
+        sintesis: document.getElementById("propSintesis").value.trim(),
+        que_falta: document.getElementById("propQueFalta").value
+          .split(/?
+/)
+          .map(s => s.trim())
+          .filter(Boolean)
+      };
+
+      if (idx >= 0 && ESTADO_DATOS.propuestas[idx]) {
+        nuevaProp.expedientes_folios = ESTADO_DATOS.propuestas[idx].expedientes_folios || [];
+        ESTADO_DATOS.propuestas[idx] = nuevaProp;
+        PROPUESTA_EN_FOCO = idx;
+      } else {
+        ESTADO_DATOS.propuestas.push(nuevaProp);
+        PROPUESTA_EN_FOCO = ESTADO_DATOS.propuestas.length - 1;
+      }
+
+      guardarBorradorLocal();
+      limpiarFormPropuesta();
+      renderTablero(ESTADO_DATOS, "Borrador local activo (listo para descargar JSON)");
+    }
+
+    function editarPropuesta(idx) {
+      const p = ESTADO_DATOS.propuestas[idx];
+      if (!p) return;
+      cambiarTabGestor("propuesta");
+      document.getElementById("propIndiceEdit").value = idx;
+      document.getElementById("propId").value = p.id || "";
+      document.getElementById("propClaveCorta").value = p.clave_corta || "";
+      document.getElementById("propLinea").value = p.linea_estrategica || "AI-01";
+      document.getElementById("propAvance").value = p.avance_plausible ?? 0;
+      document.getElementById("propEstado").value = p.estado_etiqueta || "";
+      document.getElementById("propSemaforo").value = (p.semaforo || "AMBAR").toUpperCase();
+      document.getElementById("propOds").value = (p.ods || []).join(", ");
+      document.getElementById("propTerritorios").value = (p.territorios || []).join(", ");
+      document.getElementById("propTitulo").value = p.titulo || "";
+      document.getElementById("propTramo").value = p.tramo_actual || "";
+      document.getElementById("propSintesis").value = p.sintesis || "";
+      document.getElementById("propQueFalta").value = (p.que_falta || []).join("\n");
+      document.getElementById("estadoFormPropuesta").textContent = `Modo: Editando propuesta ${p.id}`;
+      document.getElementById("panelGestor").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function eliminarPropuesta(idx) {
+      if (idx <= 0) return;
+      ESTADO_DATOS.propuestas.splice(idx, 1);
+      PROPUESTA_EN_FOCO = 0;
+      guardarBorradorLocal();
+      renderTablero(ESTADO_DATOS, "Borrador local activo (listo para descargar JSON)");
+    }
+
+    function limpiarFormPropuesta() {
+      document.getElementById("formPropuesta").reset();
+      document.getElementById("propIndiceEdit").value = "-1";
+      document.getElementById("estadoFormPropuesta").textContent = "Modo: Alta de nueva propuesta";
+    }
+
+    function guardarNota(ev) {
+      ev.preventDefault();
+      let archivo = document.getElementById("notaArchivo").value.trim();
+      archivo = archivo.replace(/^proyecto-yolitli\//i, "");
+
+      const nuevaNota = {
+        archivo: archivo,
+        titulo: document.getElementById("notaTitulo").value.trim(),
+        fecha: document.getElementById("notaFecha").value,
+        linea_estrategica: document.getElementById("notaLinea").value,
+        territorio: document.getElementById("notaTerritorio").value.trim() || "Sierra Alta",
+        folio: document.getElementById("notaFolio").value.trim(),
+        avance_referencia: Number(document.getElementById("notaAvance").value || 0),
+        resumen: document.getElementById("notaResumen").value.trim()
+      };
+
+      ESTADO_DATOS.notas.push(nuevaNota);
+      guardarBorradorLocal();
+      document.getElementById("formNota").reset();
+      renderTablero(ESTADO_DATOS, "Borrador local activo (listo para descargar JSON)");
+    }
+
+    function descargarJSON() {
+      const contenido = JSON.stringify(ESTADO_DATOS, null, 2);
+      const blob = new Blob([contenido], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "propuestas-yolitli.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importarJSON(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.propuestas || !parsed.notas) {
+            alert("El JSON importado no contiene las secciones propuestas y notas.");
+            return;
+          }
+          ESTADO_DATOS = parsed;
+          guardarBorradorLocal();
+          renderTablero(ESTADO_DATOS, `Archivo importado: ${file.name}`);
+        } catch (err) {
+          alert("No se pudo leer el archivo JSON. Verifica su sintaxis.");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function restaurarDesdeServidor() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("bannerBorrador").classList.remove("visible");
+      cargarDatos(true);
+    }
+
+    function abrirVisorNota(ruta, tituloEnc, metaEnc) {
+      document.getElementById("visorModalTitulo").textContent = decodeURIComponent(tituloEnc);
+      document.getElementById("visorModalMeta").textContent = `${ruta} · ${decodeURIComponent(metaEnc)}`;
+      document.getElementById("visorEnlaceExterno").href = ruta;
+      document.getElementById("visorIframe").src = ruta;
+      document.getElementById("visorOverlay").classList.add("abierto");
+    }
+
+    function cerrarVisorNota() {
+      document.getElementById("visorOverlay").classList.remove("abierto");
+      document.getElementById("visorIframe").src = "";
+    }
+
+    function renderTablero(data, origenTexto) {
+      ESTADO_DATOS = data;
+      const propuestas = data.propuestas || DATOS_RESPALDO.propuestas;
+      const fases = data.fases || DATOS_RESPALDO.fases;
+      const lineas = data.lineas_estrategicas || DATOS_RESPALDO.lineas_estrategicas;
+      const propRef = propuestas[PROPUESTA_EN_FOCO] || propuestas[0];
+      const pctRef = propRef ? Number(propRef.avance_plausible || 34) : 34;
+
+      document.getElementById("barraEstado").innerHTML = `
+        <span>Corte: ${(data.meta && data.meta.corte_situacion) || "Diciembre 2026"}</span>
+        <span>•</span>
+        <span>Origen: ${origenTexto}</span>
+        <span>•</span>
+        <span>Recepción: datos-ciudadania/</span>
+        <span>•</span>
+        <span>Blindaje: Reglamento 04</span>
+      `;
+
+      renderFases(fases, pctRef, propRef ? propRef.id : "");
+      renderLineas(lineas);
+      renderPropuestas(propuestas);
+      aplicarFiltros();
+    }
+
+    function cargarDatos(forzarSinCache = false) {
+      if (!forzarSinCache) {
+        try {
+          const borrador = localStorage.getItem(STORAGE_KEY);
+          if (borrador) {
+            const parsed = JSON.parse(borrador);
+            document.getElementById("bannerBorrador").classList.add("visible");
+            renderTablero(parsed, "Borrador guardado en navegador");
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const url = forzarSinCache
+        ? `proyecto-yolitli/propuestas-yolitli.json?v=${Date.now()}`
+        : "proyecto-yolitli/propuestas-yolitli.json";
+
+      fetch(url)
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(json => renderTablero(json, "proyecto-yolitli/propuestas-yolitli.json"))
+        .catch(() => renderTablero(DATOS_RESPALDO, "Respaldo embebido (sin conexión a JSON)"));
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") cerrarVisorNota();
+    });
+
+    cargarDatos(false);
+  </script>
+</body>
+</html>
