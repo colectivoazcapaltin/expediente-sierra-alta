@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "proyecto": "Proyecto YOLITLI — Ecosistema Yolitli y Ciudad Iconnical",
+    "entidad_promotora": "Colectivo Azcapaltin / Plataforma Cívica Lugar de Hormigas",
+    "autoria_doctrinal": "Colectivo Azcapaltin / Lugar de Hormigas · Línea conceptual y autoría de Mauro Brian Ulisses Corona Márquez",
+    "corte_situacion": "Diciembre 2026",
+    "horizonte": "2026–2036 (Agenda Iconnical 2030)",
+    "licencia": "CC BY-NC-SA 4.0 (LFDA / INDAUTOR)",
+    "blindaje": "Reglamento 04"
+  },
+  "fases": [
+    {
+      "rango": "0% – 20%",
+      "etapa": "Año 1 (2026–2027)",
+      "descripcion": "Diagnóstico territorial, fundamentación jurídica y radicación del exhorto."
+    },
+    {
+      "rango": "21% – 40%",
+      "etapa": "Años 2–3 (2027–2029)",
+      "descripcion": "Respaldo intermunicipal, acuerdos de Cabildo y seguimiento institucional."
+    },
+    {
+      "rango": "41% – 65%",
+      "etapa": "Años 4–6 (2029–2032)",
+      "descripcion": "Acuerdo de Consejo, etiquetado presupuestal y definición operativa."
+    },
+    {
+      "rango": "66% – 85%",
+      "etapa": "Años 7–8 (2032–2035)",
+      "descripcion": "Instalación física en Molango, atención itinerante y contraloría ciudadana."
+    },
+    {
+      "rango": "86% – 100%",
+      "etapa": "Años 9–10 (2035–2036)",
+      "descripcion": "Consolidación decenal, evaluación de eficacia y cierre de ciclo."
+    }
+  ],
+  "lineas_estrategicas": [
+    {
+      "clave": "AI-01",
+      "nombre": "Acceso Territorial e Intercultural a la Justicia y Derechos Humanos",
+      "ods": "ODS 16 (16.3, 16.6) · ODS 10 (10.2, 10.3)",
+      "avance_plausible": 40,
+      "semaforo": "VERDE",
+      "estado_texto": "En curso (40%)",
+      "linea_base_2026": "2 de 5 municipios con acuerdo (40%); 0 intérpretes certificados en sede Molango.",
+      "meta_2030": "100% de cobertura regional bilingüe y atención oportuna de quejas socioambientales.",
+      "ajuste": "Turnar exhorto legislativo EXH-003 al Congreso local y sumar cabildos pendientes."
+    },
+    {
+      "clave": "AI-02",
+      "nombre": "Gobernanza Participativa, Transparencia y Veeduría Cívica",
+      "ods": "ODS 16 (16.7, 16.10) · ODS 17 (17.17)",
+      "avance_plausible": 20,
+      "semaforo": "AMBAR",
+      "estado_texto": "Inicial (20%)",
+      "linea_base_2026": "1 de 5 asientos protocolizados (20%); 1 plataforma cívica activa.",
+      "meta_2030": "Sistema permanente de contraloría social y gobierno abierto operando en la Sierra Alta.",
+      "ajuste": "Abrir convocatoria Asientos 2–5 en Q1 y estandarizar resguardo de datos (LGPDP / Reglamento 04)."
+    },
+    {
+      "clave": "AI-03",
+      "nombre": "Conservación de Biodiversidad, UMA y Manejo Forestal Sostenible",
+      "ods": "ODS 15 (15.1, 15.2, 15.5) · ODS 13 (13.1)",
+      "avance_plausible": 15,
+      "semaforo": "AMBAR",
+      "estado_texto": "Diseño (15%)",
+      "linea_base_2026": "0 UMA registradas; diseño técnico formulado; 0 ha en programa F004.",
+      "meta_2030": "Corredor comunitario de Bosque Mesófilo conservado (≥ 100 ha) y catálogo de Farmacias Vivas.",
+      "ajuste": "Acreditación técnica ante SEMARNAT, inventario taxonómico en cumbres y brigadas Guardianes del Bosque."
+    },
+    {
+      "clave": "AI-04",
+      "nombre": "Gestión Integral del Agua, Saneamiento y Ecotecnologías",
+      "ods": "ODS 6 (6.1, 6.3, 6.4, 6.b) · ODS 7 (7.1, 7.2) · ODS 3 (3.9)",
+      "avance_plausible": 10,
+      "semaforo": "AMBAR",
+      "estado_texto": "Diseño (10%)",
+      "linea_base_2026": "0 plantas A001; 0 SCALLS instalados en cartera Ciudad Iconnical.",
+      "meta_2030": "≥ 3 delegaciones de Tepehuacán con saneamiento ecológico de aguas grises y cosecha pluvial.",
+      "ajuste": "Censo de techumbres, diagnóstico de calidad del agua e ingeniería ejecutiva A001."
+    },
+    {
+      "clave": "AI-05",
+      "nombre": "Economía Circular, Gestión de Residuos y Consumo Responsable",
+      "ods": "ODS 12 (12.3, 12.5) · ODS 11 (11.6)",
+      "avance_plausible": 5,
+      "semaforo": "AMBAR",
+      "estado_texto": "Sin iniciar (5%)",
+      "linea_base_2026": "0% valorización sistematizada bajo esquema comunitario Yolitli.",
+      "meta_2030": "Red intermunicipal de gestión circular de RSU operando en al menos 3 municipios serranos.",
+      "ajuste": "Vincular compostaje a vivero F004 y formalizar convenios intermunicipales de RSU."
+    },
+    {
+      "clave": "AI-06",
+      "nombre": "Coinserción Extractiva, Economía Local y Desarrollo Agrario",
+      "ods": "ODS 8 (8.3, 8.9) · ODS 2 (2.3, 2.4) · ODS 10 (10.1)",
+      "avance_plausible": 5,
+      "semaforo": "AMBAR",
+      "estado_texto": "Pendiente (5%)",
+      "linea_base_2026": "0 convenios formales de coinserción; mesas exploratorias pendientes.",
+      "meta_2030": "Esquema permanente de monitoreo ambiental participativo y diversificación productiva local.",
+      "ajuste": "Presentar protocolo de coinserción industrial y mitigación en mesa tripartita."
+    },
+    {
+      "clave": "AI-07",
+      "nombre": "Espacio Público Sostenible, Cultura, Educación e Inclusión",
+      "ods": "ODS 11 (11.4, 11.7) · ODS 4 (4.4, 4.7) · ODS 5 (5.1, 5.5)",
+      "avance_plausible": 10,
+      "semaforo": "AMBAR",
+      "estado_texto": "Diseño (10%)",
+      "linea_base_2026": "0% obra física en Jardín T002; 0 ediciones realizadas del Festival V003.",
+      "meta_2030": "Red de espacios públicos seguros y agenda biocultural intergeneracional consolidada.",
+      "ajuste": "Topografía, planos participativos T002 y calendarios salvaguardados en Otongo."
+    },
+    {
+      "clave": "AI-08",
+      "nombre": "Sostenibilidad Financiera, Propiedad Intelectual y Evaluación 2030",
+      "ods": "ODS 17 (17.16, 17.18, 17.19)",
+      "avance_plausible": 10,
+      "semaforo": "ROJO",
+      "estado_texto": "Crítico (10%)",
+      "linea_base_2026": "0 fondos constituidos; 1 acta cívica registros IMPI/INDAUTOR.",
+      "meta_2030": "Autonomía operativa multianual auditada con tablero público de transparencia 100% activo.",
+      "ajuste": "Emitir Reglas de Operación fiduciaria, activar vehículo contable y concluir registros INDAUTOR/IMPI."
+    }
+  ],
+  "propuestas": [
+    {
+      "id": "CA-YOL-V2-EXH-002",
+      "clave_corta": "EXH-002 / BH-003–BH-005",
+      "linea_estrategica": "AI-01",
+      "ods": [
+        "ODS 16",
+        "ODS 10"
+      ],
+      "territorios": [
+        "Molango de Escamilla",
+        "Lolotla",
+        "Xochicoatlán",
+        "Tlanchinol",
+        "Tepehuacán de Guerrero"
+      ],
+      "expedientes_folios": [
+        "CDHEH VT.H-0158-26",
+        "PNT 130221900002826",
+        "PNT 130226300002426",
+        "PNT 130225600003226"
+      ],
+      "titulo": "Reapertura y Restitución de la Visitaduría Regional de la CDHEH en Molango de Escamilla",
+      "estado_etiqueta": "EXHORTO INTERMUNICIPAL ACTIVO",
+      "semaforo": "VERDE",
+      "avance_plausible": 34,
+      "tramo_actual": "Años 2–3 (2027–2029) — Respaldo intermunicipal y acuerdos de Cabildo",
+      "sintesis": "Avance plausible del 34%: diagnóstico de la reducción de visitadurías y concentración serrana en Zacualtipán (Fase 1 cerrada al 20%), más el exhorto CA-YOL-V2-EXH-002 y los acuerdos de cabildo en Lolotla (11–0 el 10/Nov/2026) y Xochicoatlán (10 a favor, 1 sin voto el 18/Nov/2026). Falta sumar cabildos pendientes (como el turno de Tlanchinol en diciembre de 2026), acuerdo del Consejo Consultivo de la CDHEH, partida presupuestal en el Congreso de Hidalgo, intérpretes en náhuatl y apertura física operativa.",
+      "que_falta": [
+        "Dar seguimiento al turno de Tlanchinol en diciembre de 2026 y demás ayuntamientos de la región.",
+        "Obtener determinación y acuerdo del Consejo Consultivo de la CDHEH con presupuesto desagregado por sede.",
+        "Garantizar cobertura de atención en lengua náhuatl y seguimiento ante el Congreso de Hidalgo y la CNDH (expediente VT.H-0158-26).",
+        "Concretar la reapertura física de la sede en Molango de Escamilla con personal y servicio continuo."
+      ]
+    }
+  ],
+  "notas": [
+    {
+      "archivo": "01-molango-restitucion-visitaduria.html",
+      "titulo": "La Sierra también merece Derechos Humanos: expediente y balance de la Visitaduría en Molango",
+      "fecha": "2026-11-26",
+      "linea_estrategica": "AI-01",
+      "territorio": "Molango de Escamilla / Sierra Alta",
+      "folio": "CDHEH VT.H-0158-26 · CA-YOL-V2-EXH-002",
+      "avance_referencia": 34,
+      "resumen": "Consolidación probatoria del exhorto CA-YOL-V2-EXH-002, antecedentes ante la CDHEH y seguimiento intermunicipal."
+    },
+    {
+      "archivo": "02-molango-respuesta-folio-2826.html",
+      "titulo": "Respuesta municipal del folio 130221900002826: alcances, antecedentes y cierre de transparencia",
+      "fecha": "2026-11-26",
+      "linea_estrategica": "AI-01",
+      "territorio": "Molango de Escamilla",
+      "folio": "PNT 130221900002826 · PMLH/UT//027/2026",
+      "avance_referencia": 34,
+      "resumen": "Lectura integral de las constancias municipales, respuesta bilingüe y precisiones del oficio PMLH/UT//027/2026."
+    },
+    {
+      "archivo": "03-xochicoatlan-cabildo-folio-2426.html",
+      "titulo": "Cabildo de Xochicoatlán (folio 130226300002426): respaldo a Molango, límites locales y oficios",
+      "fecha": "2026-11-25",
+      "linea_estrategica": "AI-01",
+      "territorio": "Xochicoatlán",
+      "folio": "PNT 130226300002426 · 35ª Sesión Ordinaria",
+      "avance_referencia": 34,
+      "resumen": "35ª Sesión Ordinaria del 18 de noviembre de 2026, postura sobre infraestructura y turnos de comisiones edilicias."
+    },
+    {
+      "archivo": "04-lolotla-votacion-unanime-y-cierre.html",
+      "titulo": "Lolotla aprueba 11–0 respaldar la sede en Molango y cierra el folio 130221900002826",
+      "fecha": "2026-11-26",
+      "linea_estrategica": "AI-01",
+      "territorio": "Lolotla",
+      "folio": "PNT 130221900002826 · 53ª Sesión Ordinaria",
+      "avance_referencia": 34,
+      "resumen": "53ª Sesión Ordinaria del 10 de noviembre de 2026, votación 4–6–1 sobre oficina local y oficio PMLH/UT//027/2026."
+    },
+    {
+      "archivo": "05-brecha-66-que-hace-falta-al-2036.html",
+      "titulo": "¿Qué hace falta? La brecha del 66%, la CDHEH, el Congreso, los cabildos y la ruta al 2036",
+      "fecha": "2026-12-10",
+      "linea_estrategica": "AI-01",
+      "territorio": "Sierra Alta / Hidalgo",
+      "folio": "CDHEH VT.H-0158-26 · Horizonte 2026–2036",
+      "avance_referencia": 34,
+      "resumen": "Diagnóstico de los pasos pendientes para convertir acuerdos municipales en reapertura efectiva y arraigo comunitario."
+    }
+  ]
+}
