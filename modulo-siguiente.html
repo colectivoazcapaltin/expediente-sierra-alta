@@ -803,7 +803,8 @@
         tramo_actual: tramoInput || tramoAutomatico(avance),
         sintesis: document.getElementById("propSintesis").value.trim(),
         que_falta: document.getElementById("propQueFalta").value
-          .split(/?
+          .split(/
+?
 /)
           .map(s => s.trim())
           .filter(Boolean)
