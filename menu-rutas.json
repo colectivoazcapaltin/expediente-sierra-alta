@@ -12,6 +12,10 @@
       "href": "./backup/"
     },
     {
+      "label": "Data",
+      "href": "./data/"
+    },
+    {
       "label": "Historial",
       "href": "./history/"
     },
