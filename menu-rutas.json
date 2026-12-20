@@ -16,6 +16,10 @@
       "href": "./data/"
     },
     {
+      "label": "Datos Ciudadania",
+      "href": "./datos-ciudadania/"
+    },
+    {
       "label": "Legal y Quejas",
       "href": "./legal-y-quejas/"
     },

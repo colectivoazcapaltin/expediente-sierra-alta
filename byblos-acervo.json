@@ -796,5 +796,31 @@
     ],
     "estatus": "Aprobada para exhibición",
     "licencia": "CC BY-NC-SA 4.0 (LFDA / INDAUTOR)"
+  },
+  {
+    "id": "per-01-gudelia-tep",
+    "clave_matriz": "AZC-YOL-v2 / BH-XXX / OBJ-XXX / PZA-XXX",
+    "titulo": "Per 01 Gudelia Tep",
+    "categoria": "Fotografía / Evidencia Visual",
+    "soporte": "PNG",
+    "ruta_github": "./inventario/otros/per-01-gudelia-tep.png",
+    "ruta_ficha_pdf": "",
+    "miniatura": "./inventario/otros/per-01-gudelia-tep.png",
+    "logo_institucional": "./inventario/logos/logo_colazc.png",
+    "fecha_emision": "Por verificar",
+    "fecha_incorporacion": "12 / 12 / 2026",
+    "expediente_folio": "Por verificar",
+    "jurisdiccion": "Sierra Alta de Hidalgo",
+    "instancia_emisora": "Colectivo Azcapaltin",
+    "autoria_doctrinal": "Colectivo Azcapaltin / Lugar de Hormigas · Línea conceptual y autoría de Mauro Brian Ulisses Corona Márquez",
+    "resumen_vitrina": "Pieza incorporada al acervo de Byblos (per-01-gudelia-tep.png) pendiente de curaduría detallada.",
+    "contexto": "Registro generado automáticamente para el archivo inventario/otros/per-01-gudelia-tep.png dentro del repositorio colectivoazcapaltin/expediente-sierra-alta. Completar cédula curatorial y verificar blindaje de datos personales conforme al Reglamento 04 antes de su difusión pública.",
+    "etiquetas": [
+      "Colectivo Azcapaltin",
+      "Proyecto Yolitli",
+      "Sierra Alta Hidalgo"
+    ],
+    "estatus": "Pendiente de revisión curatorial",
+    "licencia": "CC BY-NC-SA 4.0 (LFDA / INDAUTOR)"
   }
 ]
