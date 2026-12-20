@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
   <title>Expediente Sierra Alta — Comisión de Adultos Mayores | Tepehuacán de Guerrero, Hgo.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
@@ -13,6 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -33,15 +35,27 @@
   <style>
     :root {
       color-scheme: light only;
+      supported-color-schemes: light;
       --bg-papel: #F7F5F0;
       --ink-tinta: #141413;
       --accent-yolitli: #1B3B2B;
       --accent-oro: #9E7B2F;
     }
-    body {
-      background-color: #F7F5F0;
-      color: #141413;
+    html, body {
+      background-color: #F7F5F0 !important;
+      color: #141413 !important;
       font-family: 'Merriweather', Georgia, serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body, main, section, header, footer, div, table, thead, tbody, tr, th, td, blockquote, ul, ol {
+        background-color: #F7F5F0 !important;
+        color: #141413 !important;
+      }
+      thead tr, th.bg-yolitli {
+        background-color: #1B3B2B !important;
+        color: #F7F5F0 !important;
+      }
     }
     h1, h2, h3, .font-editorial {
       font-family: 'Playfair Display', Georgia, serif;
@@ -51,6 +65,10 @@
     }
     .double-rule-bottom {
       border-bottom: 3px double #141413;
+    }
+    .ruta-link {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
   </style>
 </head>
@@ -63,9 +81,9 @@
         <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" class="w-7 h-7 object-contain bg-white border border-tinta p-0.5 shrink-0" onerror="this.style.display='none'" />
         <span>&larr; VOLVER A PORTADA</span>
       </a>
-      <div class="flex items-center gap-3 font-mono-code text-[10px] uppercase">
+      <div class="flex flex-wrap items-center gap-2 font-mono-code text-[10px] uppercase">
         <span class="bg-yolitli text-papel px-2 py-0.5 font-bold">EXPEDIENTE SIERRA ALTA &bull; SEMANA DE INFORMES</span>
-        <span class="border border-oro text-oro px-2 py-0.5 font-bold">2026-12-20-nota-27.html</span>
+        <span class="border border-oro text-oro px-2 py-0.5 font-bold">NOTA 28 &bull; 20 de diciembre de 2026</span>
       </div>
     </div>
   </div>
@@ -76,7 +94,7 @@
     <!-- CINTILLO DE METADATOS -->
     <div class="flex flex-wrap justify-between items-center text-[11px] font-mono-code uppercase tracking-wider text-zinc-700 border-b border-tinta pb-2 mb-5 gap-2">
       <span>EXPEDIENTE SIERRA ALTA &bull; TEPEHUACÁN DE GUERRERO, HGO. (COLECTIVO AZCAPALTIN / PROYECTO YOLITLI)</span>
-      <span>CORTE: 2026-12-20T16:27:54.769Z</span>
+      <span>CORTE DOCUMENTAL: 20 DE DICIEMBRE DE 2026</span>
     </div>
 
     <!-- ENCABEZADO DE LA NOTA -->
@@ -85,88 +103,88 @@
         <span class="bg-yolitli text-papel px-2.5 py-1">Municipio: Tepehuacán de Guerrero, Hgo.</span>
         <span class="bg-oro text-papel px-2.5 py-1">Periodo: 2024–2027 (1er y 2do Informe)</span>
         <span class="border border-yolitli text-yolitli px-2.5 py-1">Comisión: Adultos Mayores</span>
-        <span class="border border-tinta text-tinta px-2.5 py-1">Nota: 2026-12-20-nota-27.html</span>
+        <span class="border border-tinta text-tinta px-2.5 py-1">Nota 28</span>
       </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold text-tinta leading-tight mb-3">
         Semana de Informes: Comisión de Adultos Mayores frente al PMD 2024–2027
       </h1>
       <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
-        Cruce documental de los informes edilicios disponibles en el repositorio (<code>1er_Inf-alicia.pdf</code>, <code>2do_Inf-gudelia.pdf</code> y <code>1er-inf-abel.pdf</code>) y el registro de sincronización en Apps Script (<code>Screenshot_20261220-103004_Brave.jpg</code>) frente a las metas del Plan Municipal de Desarrollo 2024–2027.
+        Revisión documental de los informes edilicios incorporados al repositorio para los integrantes vinculados a la materia de Adultos Mayores, contrastada con la planeación municipal 2024–2027 y los registros públicos disponibles.
       </p>
     </header>
 
     <!-- SECCIÓN 1 -->
     <section id="seccion-1" class="mb-10">
-      <div class="flex items-baseline justify-between border-b-2 border-yolitli pb-2 mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
         <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
           1. Integración de la Comisión y Acervo Documental Verificado
         </h2>
-        <span class="font-mono-code text-xs text-oro font-bold">SECCIÓN 01</span>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 01</span>
       </div>
 
       <p class="text-sm leading-relaxed mb-4">
-        Al corte de sincronización <code>2026-12-20T16:27:54.769Z</code> (Subidos/actualizados &le;12 MB: 4; Conservados en Drive &gt;12 MB: 0; Errores: 0), se registran tres integrantes vinculados a la materia de Adultos Mayores. Ninguno de los PDFs reporta sesiones, acuerdos ni dictámenes propios de esta comisión. El peso exacto en MB de cada archivo y la confirmación de no exceder 12 MB no constan desglosados por archivo en el texto del reporte (solo el resumen de sincronización).
+        Al corte del 20 de diciembre de 2026 se cuenta con tres informes edilicios en el acervo para los integrantes vinculados a esta comisión (cuatro archivos incorporados en el último lote sin incidencias de carga; el peso individual en MB no se desglosa por documento, por lo que no puede confirmarse de manera aislada si alguno rebasa 12 MB). En ninguno de los documentos obran sesiones, acuerdos ni dictámenes propios de la Comisión de Adultos Mayores.
       </p>
 
       <div class="overflow-x-auto border border-tinta bg-white">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <table class="w-full min-w-[680px] text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="bg-yolitli text-papel font-mono-code text-[11px] uppercase">
-              <th class="py-2.5 px-3 border-b border-r border-tinta">Integrante / Rol Reportado</th>
-              <th class="py-2.5 px-3 border-b border-r border-tinta">Informes Disponibles</th>
-              <th class="py-2.5 px-3 border-b border-r border-tinta">Rutas PDF en Repositorio</th>
-              <th class="py-2.5 px-3 border-b border-tinta">Ficha de Perfil y Observación</th>
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Integrante / Rol Reportado</th>
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Informes Disponibles</th>
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Documento PDF</th>
+              <th class="py-2.5 px-3 border-b border-tinta bg-yolitli text-papel">Ficha y Observación Documental</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-zinc-300">
+          <tbody class="divide-y divide-zinc-300 bg-white">
             <tr>
-              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">
                 Regidora C. Alicia Andrés Anastacio<br />
-                <span class="font-mono-code text-[11px] text-zinc-600">Vinculada al ramo (sin mención de comisión en 1er informe)</span>
+                <span class="font-mono-code text-[11px] text-zinc-600">Sin mención de comisión en 1er informe</span>
               </td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">
                 1er informe (19 págs., sept. 2024 – ago. 2025).<br />
-                <span class="italic text-zinc-600">2do informe: No disponible en este acervo.</span>
+                <span class="italic text-zinc-600">2do informe: No obra en el acervo.</span>
               </td>
-              <td class="py-2.5 px-3 border-r border-zinc-300 font-mono-code text-[11px]">
-                <a href="./inventario/otros/1er_Inf-alicia.pdf" class="text-yolitli underline">./inventario/otros/1er_Inf-alicia.pdf</a>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-mono-code text-[11px] align-top ruta-link">
+                <a href="./inventario/otros/1er_Inf-alicia.pdf" class="text-yolitli underline">1er_Inf-alicia.pdf</a>
               </td>
-              <td class="py-2.5 px-3 text-[11px]">
-                <span class="font-mono-code"><a href="./inventario/otros/per-01-alicia-tep.png" class="text-yolitli underline">./inventario/otros/per-01-alicia-tep.png</a></span><br />
-                No nombra a la Comisión de Adultos Mayores ni reporta sesiones o dictámenes del ramo.
+              <td class="py-2.5 px-3 text-[11px] align-top ruta-link">
+                <a href="./inventario/otros/per-01-alicia-tep.png" class="text-yolitli font-mono-code underline">Ficha de perfil</a><br />
+                No refiere a la Comisión de Adultos Mayores ni reporta sesiones o dictámenes del ramo.
               </td>
             </tr>
             <tr>
-              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">
                 Regidora Lic. Gudelia Anastacio Torres<br />
                 <span class="font-mono-code text-[11px] text-zinc-600">Vocal de &ldquo;Adultos mayores&rdquo; (2do informe, p. 10)</span>
               </td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">
-                <span class="italic text-zinc-600">1er informe: No disponible en este acervo.</span><br />
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">
+                <span class="italic text-zinc-600">1er informe: No obra en el acervo.</span><br />
                 2do informe (17 págs.).
               </td>
-              <td class="py-2.5 px-3 border-r border-zinc-300 font-mono-code text-[11px]">
-                <a href="./inventario/otros/2do_Inf-gudelia.pdf" class="text-yolitli underline">./inventario/otros/2do_Inf-gudelia.pdf</a>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-mono-code text-[11px] align-top ruta-link">
+                <a href="./inventario/otros/2do_Inf-gudelia.pdf" class="text-yolitli underline">2do_Inf-gudelia.pdf</a>
               </td>
-              <td class="py-2.5 px-3 text-[11px]">
-                <span class="font-mono-code"><a href="./inventario/otros/per-01-gudelia-tep.png" class="text-yolitli underline">./inventario/otros/per-01-gudelia-tep.png</a></span><br />
-                Reconoce el cargo como vocal, pero en su listado de sesiones (p. 11) no reporta sesiones ni acuerdos de Adultos Mayores.
+              <td class="py-2.5 px-3 text-[11px] align-top ruta-link">
+                <a href="./inventario/otros/per-01-gudelia-tep.png" class="text-yolitli font-mono-code underline">Ficha de perfil</a><br />
+                Reconoce el cargo como vocal, pero en su relación de sesiones (p. 11) no consigna acuerdos de Adultos Mayores.
               </td>
             </tr>
             <tr>
-              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">
                 Regidor C. Abel Ponce Rubio<br />
                 <span class="font-mono-code text-[11px] text-zinc-600">Vinculado al caso (corte previo)</span>
               </td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">
                 1er informe (15 págs., sept. 2024 – ago. 2025).<br />
-                <span class="italic text-zinc-600">2do informe: No disponible en este acervo.</span>
+                <span class="italic text-zinc-600">2do informe: No obra en el acervo.</span>
               </td>
-              <td class="py-2.5 px-3 border-r border-zinc-300 font-mono-code text-[11px]">
-                <a href="./inventario/otros/1er-inf-abel.pdf" class="text-yolitli underline">./inventario/otros/1er-inf-abel.pdf</a>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-mono-code text-[11px] align-top ruta-link">
+                <a href="./inventario/otros/1er-inf-abel.pdf" class="text-yolitli underline">1er-inf-abel.pdf</a>
               </td>
-              <td class="py-2.5 px-3 text-[11px]">
-                <span class="font-mono-code"><a href="./inventario/otros/per-01-abel-tep.png" class="text-yolitli underline">./inventario/otros/per-01-abel-tep.png</a></span><br />
+              <td class="py-2.5 px-3 text-[11px] align-top ruta-link">
+                <a href="./inventario/otros/per-01-abel-tep.png" class="text-yolitli font-mono-code underline">Ficha de perfil</a><br />
                 Informe fotográfico con mención a <em>Protección Social</em> y apoyos aislados; sin referencia a la comisión.
               </td>
             </tr>
@@ -177,64 +195,64 @@
 
     <!-- SECCIÓN 2 -->
     <section id="seccion-2" class="mb-10">
-      <div class="flex items-baseline justify-between border-b-2 border-yolitli pb-2 mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
         <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
           2. Compromisos del Plan Municipal de Desarrollo (PMD 2024–2027)
         </h2>
-        <span class="font-mono-code text-xs text-oro font-bold">SECCIÓN 02</span>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 02</span>
       </div>
 
       <p class="text-sm leading-relaxed mb-4">
-        El cuaderno de referencia no incluye en este turno el texto literal ni los folios o claves programáticas específicas del PMD 2024–2027 para la Comisión de Adultos Mayores (tampoco constan números de oficio ni folios de la comisión). En términos del marco de análisis asentado en el expediente, los compromisos verificables frente a los informes disponibles se delimitan como sigue:
+        Las metas literales, claves programáticas y folios de oficio del PMD 2024–2027 correspondientes a la Comisión de Adultos Mayores no obran transcritos en el cuaderno consultado para esta nota. Conforme a la documentación revisada, los criterios de contraste se delimitan en tres puntos:
       </p>
 
       <ul class="list-disc pl-6 space-y-2.5 text-sm leading-relaxed bg-white border border-tinta p-4">
         <li>
-          <strong>Alineación programática pendiente de cita literal:</strong> Las metas, indicadores y líneas de acción del PMD 2024–2027 dirigidas específicamente a personas adultas mayores no figuran transcritas en el reporte pegado en este turno; su contrastación formal requiere incorporar el capítulo correspondiente del PMD.
+          <strong>Cita programática pendiente:</strong> Falta incorporar el capítulo específico del PMD 2024–2027 para personas adultas mayores con sus indicadores y metas verificables.
         </li>
         <li>
-          <strong>Articulación con asistencia social y cuidados:</strong> En los informes se registran entregas asistenciales (cobijas, despensas, ambulancias, medicamentos, muletas y apoyos económicos) y una propuesta en <em>Igualdad y Género</em> (26/01/2026) para apoyar a personas cuidadoras de familiares con enfermedades terminales y discapacidad, sin desglose de metas o indicadores del PMD.
+          <strong>Asistencia social y cuidados:</strong> Los informes registran apoyos materiales (cobijas, despensas, ambulancias, medicamentos, muletas y entregas económicas) y una propuesta en <em>Igualdad y Género</em> (26/01/2026) dirigida a personas cuidadoras de familiares con enfermedades terminales y discapacidad, sin desglose de metas del PMD.
         </li>
         <li>
-          <strong>Trazabilidad institucional y de comisiones:</strong> La evaluación de cumplimiento PMD exige actas de sesión, dictámenes, convocatorias y seguimiento presupuestal etiquetado, rubros ausentes en los tres informes revisados.
+          <strong>Trazabilidad edilicia:</strong> La valoración de cumplimiento exige actas de sesión, dictámenes, convocatorias y seguimiento presupuestal etiquetado, ausentes en los informes disponibles.
         </li>
       </ul>
     </section>
 
     <!-- SECCIÓN 3 -->
     <section id="seccion-3" class="mb-10">
-      <div class="flex items-baseline justify-between border-b-2 border-yolitli pb-2 mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
         <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
           3. Radiografía Visual
         </h2>
-        <span class="font-mono-code text-xs text-oro font-bold">SECCIÓN 03</span>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 03</span>
       </div>
 
       <p class="text-sm leading-relaxed mb-5">
-        Disponibilidad de informes anuales (3 de 6 esperados en dos años = 50% vs. 50% ausentes) y nivel de respaldo documental específico en materia de Adultos Mayores reportado en la fuente.
+        Proporción de informes anuales disponibles frente a los seis esperados en dos ejercicios (50% frente a 50%) y grado de respaldo documental específico en materia de Adultos Mayores.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
-        <div class="bg-white border border-tinta p-4">
+        <div class="bg-white border border-tinta p-4 overflow-x-auto">
           <h3 class="font-mono-code text-xs uppercase font-bold text-yolitli mb-3">
             A. Cobertura de Informes Anuales (de 6 Esperados)
           </h3>
           <div class="mermaid flex justify-center">
 pie showData
-    title Disponibilidad de informes anuales para los 3 integrantes (2024-2026)
-    "Informes disponibles en el acervo (3)" : 50
-    "Informes ausentes en este expediente (3)" : 50
+    title Disponibilidad de informes anuales (2024-2026)
+    "Disponibles en el acervo (3)" : 50
+    "Ausentes en el expediente (3)" : 50
           </div>
         </div>
 
-        <div class="bg-white border border-tinta p-4">
+        <div class="bg-white border border-tinta p-4 overflow-x-auto">
           <h3 class="font-mono-code text-xs uppercase font-bold text-yolitli mb-3">
             B. Respaldo Documental Específico en Adultos Mayores (%)
           </h3>
           <div class="mermaid flex justify-center">
 xychart-beta
-    title "Evidencia especifica de Adultos Mayores en los informes revisados (%)"
-    x-axis ["Cobertura informes", "Mencion comision", "Sesiones comision", "Iniciativas/dictamenes", "Alineacion PMD"]
+    title "Evidencia especifica en informes revisados (%)"
+    x-axis ["Cobertura informes", "Mencion comision", "Sesiones comision", "Dictamenes", "Alineacion PMD"]
     y-axis "Nivel documentado (%)" 0 --> 100
     bar [50, 33, 0, 0, 0]
           </div>
@@ -245,67 +263,67 @@ xychart-beta
         <span class="font-mono-code font-bold uppercase text-oro block mb-1">
           <i class="fa-solid fa-circle-info mr-1"></i> Nota técnica
         </span>
-        El 33% en <em>Mención expresa de la comisión</em> corresponde únicamente a que la Regidora Gudelia Anastacio Torres lista el cargo de vocal de &ldquo;Adultos mayores&rdquo; en la p. 10 de su 2do informe. Los rubros de sesiones de comisión, iniciativas/dictámenes y alineación a metas PMD permanecen en 0%. No constan folios, números de oficio ni el tamaño individual en MB de cada PDF en las fuentes de este turno.
+        El 33% en <em>Mención expresa de la comisión</em> responde únicamente a que la Regidora Gudelia Anastacio Torres lista el cargo de vocal de &ldquo;Adultos mayores&rdquo; en la página 10 de su 2do informe. Las sesiones de comisión, dictámenes y alineación programática permanecen en 0%. No constan folios, números de oficio ni tamaño individual en MB de cada archivo.
       </blockquote>
     </section>
 
     <!-- SECCIÓN 4 -->
     <section id="seccion-4" class="mb-10">
-      <div class="flex items-baseline justify-between border-b-2 border-yolitli pb-2 mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
         <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
           4. Hallazgos del Cruce Documental
         </h2>
-        <span class="font-mono-code text-xs text-oro font-bold">SECCIÓN 04</span>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 04</span>
       </div>
 
       <h3 class="font-editorial text-lg font-bold text-tinta mb-2">4.1 Lo reportado en 1er y 2do informes disponibles</h3>
       <div class="space-y-3 text-sm leading-relaxed bg-white border border-tinta p-4 mb-6">
         <p>
-          <strong>1er Informe — Regidora C. Alicia Andrés Anastacio (19 págs., sept. 2024 – ago. 2025):</strong> Reporta asistencia a 22 sesiones ordinarias, 11 extraordinarias y 1 solemne de Cabildo (aprobación de Ley de Ingresos y Presupuesto de Egresos 2025, comités de Salud y Transparencia, dos bombas de agua en Texcapa y Choquintla), sesiones del COPLADEM y acompañamientos comunitarios (cobijas y alimentos en La Palma el 23/01/2025; despensas y ambulancias en San Juan Ahuehueco y Cuatolol el 26/02/2025; medicamentos en cinco localidades el 27/03/2025; obsequios el 17/05/2025). No nombra a la Comisión de Adultos Mayores.
+          <strong>1er Informe — Regidora C. Alicia Andrés Anastacio (19 págs., sept. 2024 – ago. 2025):</strong> Registra asistencia a 22 sesiones ordinarias, 11 extraordinarias y 1 solemne de Cabildo (aprobación de Ley de Ingresos y Presupuesto de Egresos 2025, comités de Salud y Transparencia, dos bombas de agua en Texcapa y Choquintla), sesiones del COPLADEM y acompañamientos comunitarios (cobijas y alimentos en La Palma el 23/01/2025; despensas y ambulancias en San Juan Ahuehueco y Cuatolol el 26/02/2025; medicamentos en cinco localidades el 27/03/2025; obsequios el 17/05/2025). No nombra a la Comisión de Adultos Mayores.
         </p>
         <p>
-          <strong>2do Informe — Regidora Lic. Gudelia Anastacio Torres (17 págs.):</strong> Reporta 24 sesiones ordinarias, 8 extraordinarias y 1 solemne de Cabildo, más tres sesiones del COPLADEM (10 de febrero, 06 de mayo y 12 de agosto de 2026). En la p. 10 señala presidir <em>Atención a Pueblos y Comunidades Indígenas</em> y ser vocal de <em>Salud y sanidad</em>, <em>Educación y cultura</em>, <em>Adultos mayores</em> e <em>Igualdad y género</em>. En su listado de sesiones (p. 11) no consigna sesiones de Adultos Mayores; el antecedente más cercano es la sesión del 26/01/2026 en <em>Igualdad y género</em> sobre apoyo a personas cuidadoras de familiares con enfermedades terminales y discapacidad.
+          <strong>2do Informe — Regidora Lic. Gudelia Anastacio Torres (17 págs.):</strong> Consigna 24 sesiones ordinarias, 8 extraordinarias y 1 solemne de Cabildo, además de tres sesiones del COPLADEM (10 de febrero, 06 de mayo y 12 de agosto de 2026). En la página 10 indica presidir <em>Atención a Pueblos y Comunidades Indígenas</em> y ser vocal de <em>Salud y sanidad</em>, <em>Educación y cultura</em>, <em>Adultos mayores</em> e <em>Igualdad y género</em>. En su listado de sesiones (página 11) no figura sesión alguna de Adultos Mayores; el antecedente más cercano es la sesión del 26/01/2026 en <em>Igualdad y género</em> sobre apoyo a personas cuidadoras de familiares con enfermedades terminales y discapacidad.
         </p>
         <p>
-          <strong>1er Informe — Regidor C. Abel Ponce Rubio (15 págs., sept. 2024 – ago. 2025):</strong> Documento fotográfico sin índice ni dictámenes, con menciones a <em>Hacienda</em>, <em>Transparencia</em> y <em>Protección Social</em> (p. 8, sin fecha ni resolutivo), reuniones de salud (La Reforma y El Naranjal), festejo del Día del Niño en Chahuatitla, compra de muletas y apoyos económicos directos. Sin mención a la Comisión de Adultos Mayores.
+          <strong>1er Informe — Regidor C. Abel Ponce Rubio (15 págs., sept. 2024 – ago. 2025):</strong> Informe fotográfico sin índice ni dictámenes, con referencias a <em>Hacienda</em>, <em>Transparencia</em> y <em>Protección Social</em> (página 8, sin fecha ni resolutivo), reuniones de salud (La Reforma y El Naranjal), festejo del Día del Niño en Chahuatitla, compra de muletas y apoyos económicos directos. Sin mención a la Comisión de Adultos Mayores.
         </p>
       </div>
 
       <h3 class="font-editorial text-lg font-bold text-tinta mb-2">4.2 Tabla comparativa frente a PMD y transparencia / oficios</h3>
       <div class="overflow-x-auto border border-tinta bg-white">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <table class="w-full min-w-[680px] text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="bg-yolitli text-papel font-mono-code text-[11px] uppercase">
-              <th class="py-2.5 px-3 border-b border-r border-tinta">Eje / Dimensión</th>
-              <th class="py-2.5 px-3 border-b border-r border-tinta">Reportado en Informes</th>
-              <th class="py-2.5 px-3 border-b border-r border-tinta">Compromisos PMD 2024–2027</th>
-              <th class="py-2.5 px-3 border-b border-tinta">Transparencia y Oficios</th>
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Eje / Dimensión</th>
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Reportado en Informes</th>
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Compromisos PMD 2024–2027</th>
+              <th class="py-2.5 px-3 border-b border-tinta bg-yolitli text-papel">Transparencia y Oficios</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-zinc-300">
+          <tbody class="divide-y divide-zinc-300 bg-white">
             <tr>
-              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Sesiones y Dictámenes de Comisión</td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">Cero sesiones, acuerdos, iniciativas o dictámenes reportados para Adultos Mayores.</td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">Claves y metas literales del PMD para este sector no obran en las fuentes de este turno.</td>
-              <td class="py-2.5 px-3">Sin folios ni números de oficio registrados en el reporte.</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">Sesiones y Dictámenes</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Sin sesiones, acuerdos, iniciativas ni dictámenes reportados para Adultos Mayores.</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Metas y claves literales del PMD para este sector pendientes de incorporar.</td>
+              <td class="py-2.5 px-3 align-top">Sin folios ni números de oficio asentados en el acervo consultado.</td>
             </tr>
             <tr>
-              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Cuidados y Atención Social</td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">Entregas de cobijas, despensas, medicamentos, muletas y propuesta de cuidados (26/01/2026 en Igualdad y Género).</td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">Requiere cruce directo con indicadores y programas del PMD 2024–2027.</td>
-              <td class="py-2.5 px-3">Sin oficios de respuesta o remisión anexados en este turno.</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">Cuidados y Asistencia</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Entregas de cobijas, despensas, medicamentos, muletas y propuesta de cuidados (26/01/2026).</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Requiere contraste directo con programas y metas vigentes del PMD.</td>
+              <td class="py-2.5 px-3 align-top">Sin contestaciones u oficios de remisión anexados.</td>
             </tr>
             <tr>
-              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Cobertura Anual de Informes</td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">3 de 6 informes esperados (faltan 2do de Alicia y Abel; 1er de Gudelia).</td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">Evaluación incompleta del periodo 2024–2027 por ausencia documental.</td>
-              <td class="py-2.5 px-3">Sincronización Apps Script OK (4 archivos &le;12 MB, 0 errores); peso individual no consta.</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">Cobertura Anual</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">3 de 6 informes esperados (faltan 2do de Alicia y Abel; 1er de Gudelia).</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Evaluación parcial del periodo 2024–2027 por vacíos documentales.</td>
+              <td class="py-2.5 px-3 align-top">Carga documental completa sin incidencias; peso por archivo no reportado.</td>
             </tr>
             <tr>
-              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Identidad y Cargo</td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">Gudelia se identifica como vocal de &ldquo;Adultos mayores&rdquo; (p. 10); Alicia y Abel no refieren la comisión.</td>
-              <td class="py-2.5 px-3 border-r border-zinc-300">Pendiente confirmar presidencia y adscripción formal vigente.</td>
-              <td class="py-2.5 px-3">Fichas de perfil vinculadas en <code>./inventario/otros/</code>.</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">Adscripción y Cargo</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Gudelia figura como vocal de &ldquo;Adultos mayores&rdquo; (p. 10); Alicia y Abel no mencionan la comisión.</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Pendiente confirmar presidencia y vigencia formal de la integración.</td>
+              <td class="py-2.5 px-3 align-top">Fichas de perfil vinculadas en el repositorio.</td>
             </tr>
           </tbody>
         </table>
@@ -314,16 +332,16 @@ xychart-beta
 
     <!-- SECCIÓN 5 -->
     <section id="seccion-5" class="mb-8">
-      <div class="flex items-baseline justify-between border-b-2 border-yolitli pb-2 mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
         <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
           5. Agenda de Seguimiento para el Último Tramo (2026–2027)
         </h2>
-        <span class="font-mono-code text-xs text-oro font-bold">SECCIÓN 05</span>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 05</span>
       </div>
 
       <ol class="list-decimal pl-6 space-y-2.5 text-sm leading-relaxed bg-white border border-tinta p-4">
         <li>
-          <strong>Integración formal y actas:</strong> Confirmar quién ejerce la presidencia de la Comisión de Adultos Mayores y solicitar convocatorias, listas de asistencia, actas y dictámenes del periodo 2024–2026.
+          <strong>Integración formal y actas:</strong> Confirmar quién preside la Comisión de Adultos Mayores y solicitar convocatorias, listas de asistencia, actas y dictámenes del periodo 2024–2026.
         </li>
         <li>
           <strong>Cierre de informes faltantes:</strong> Recabar el 2do informe de Alicia Andrés Anastacio y Abel Ponce Rubio, así como el 1er informe de Gudelia Anastacio Torres.
@@ -332,7 +350,7 @@ xychart-beta
           <strong>Etiquetado programático y de cuidados:</strong> Distinguir apoyos asistenciales generales de políticas con enfoque de vejez y dar seguimiento al apoyo para personas cuidadoras planteado el 26/01/2026.
         </li>
         <li>
-          <strong>Incorporación de folios y metas PMD:</strong> Anexar al expediente los oficios formales, las metas literales del PMD 2024–2027 y el tamaño en MB de cada archivo si se requiere auditoría de carga.
+          <strong>Incorporación de folios y metas PMD:</strong> Anexar al expediente los oficios formales, las metas literales del PMD 2024–2027 y el tamaño en MB de cada archivo cuando se requiera control de carga.
         </li>
       </ol>
     </section>
@@ -340,7 +358,7 @@ xychart-beta
     <!-- PIE EDITORIAL -->
     <footer class="border-t-2 border-tinta pt-4 text-xs font-mono-code text-zinc-700 flex flex-wrap justify-between gap-2">
       <span>EXPEDIENTE SIERRA ALTA &bull; TEPEHUACÁN DE GUERRERO, HGO. &bull; COLECTIVO AZCAPALTIN / PROYECTO YOLITLI</span>
-      <span>ARCHIVO: 2026-12-20-nota-27.html</span>
+      <span>NOTA 28 &bull; ARCHIVO: 2026-12-20-nota-28.html</span>
     </footer>
   </main>
 
