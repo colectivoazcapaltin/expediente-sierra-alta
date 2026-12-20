@@ -822,5 +822,83 @@
     ],
     "estatus": "Pendiente de revisión curatorial",
     "licencia": "CC BY-NC-SA 4.0 (LFDA / INDAUTOR)"
+  },
+  {
+    "id": "1er-inf-alicia",
+    "clave_matriz": "AZC-YOL-v2 / BH-XXX / OBJ-XXX / PZA-XXX",
+    "titulo": "1Er Inf Alicia",
+    "categoria": "Documento / Ficha PDF",
+    "soporte": "PDF",
+    "ruta_github": "",
+    "ruta_ficha_pdf": "./inventario/otros/1er_Inf-alicia.pdf",
+    "miniatura": "./inventario/logos/logo_colazc.png",
+    "logo_institucional": "./inventario/logos/logo_colazc.png",
+    "fecha_emision": "Por verificar",
+    "fecha_incorporacion": "12 / 12 / 2026",
+    "expediente_folio": "Por verificar",
+    "jurisdiccion": "Sierra Alta de Hidalgo",
+    "instancia_emisora": "Colectivo Azcapaltin",
+    "autoria_doctrinal": "Colectivo Azcapaltin / Lugar de Hormigas · Línea conceptual y autoría de Mauro Brian Ulisses Corona Márquez",
+    "resumen_vitrina": "Pieza incorporada al acervo de Byblos (1er_Inf-alicia.pdf) pendiente de curaduría detallada.",
+    "contexto": "Registro generado automáticamente para el archivo inventario/otros/1er_Inf-alicia.pdf dentro del repositorio colectivoazcapaltin/expediente-sierra-alta. Completar cédula curatorial y verificar blindaje de datos personales conforme al Reglamento 04 antes de su difusión pública.",
+    "etiquetas": [
+      "Colectivo Azcapaltin",
+      "Proyecto Yolitli",
+      "Sierra Alta Hidalgo"
+    ],
+    "estatus": "Pendiente de revisión curatorial",
+    "licencia": "CC BY-NC-SA 4.0 (LFDA / INDAUTOR)"
+  },
+  {
+    "id": "2do-inf-gudelia",
+    "clave_matriz": "AZC-YOL-v2 / BH-XXX / OBJ-XXX / PZA-XXX",
+    "titulo": "2Do Inf Gudelia",
+    "categoria": "Documento / Ficha PDF",
+    "soporte": "PDF",
+    "ruta_github": "",
+    "ruta_ficha_pdf": "./inventario/otros/2do_Inf-gudelia.pdf",
+    "miniatura": "./inventario/logos/logo_colazc.png",
+    "logo_institucional": "./inventario/logos/logo_colazc.png",
+    "fecha_emision": "Por verificar",
+    "fecha_incorporacion": "12 / 12 / 2026",
+    "expediente_folio": "Por verificar",
+    "jurisdiccion": "Sierra Alta de Hidalgo",
+    "instancia_emisora": "Colectivo Azcapaltin",
+    "autoria_doctrinal": "Colectivo Azcapaltin / Lugar de Hormigas · Línea conceptual y autoría de Mauro Brian Ulisses Corona Márquez",
+    "resumen_vitrina": "Pieza incorporada al acervo de Byblos (2do_Inf-gudelia.pdf) pendiente de curaduría detallada.",
+    "contexto": "Registro generado automáticamente para el archivo inventario/otros/2do_Inf-gudelia.pdf dentro del repositorio colectivoazcapaltin/expediente-sierra-alta. Completar cédula curatorial y verificar blindaje de datos personales conforme al Reglamento 04 antes de su difusión pública.",
+    "etiquetas": [
+      "Colectivo Azcapaltin",
+      "Proyecto Yolitli",
+      "Sierra Alta Hidalgo"
+    ],
+    "estatus": "Pendiente de revisión curatorial",
+    "licencia": "CC BY-NC-SA 4.0 (LFDA / INDAUTOR)"
+  },
+  {
+    "id": "per-01-alicia-tep",
+    "clave_matriz": "AZC-YOL-v2 / BH-XXX / OBJ-XXX / PZA-XXX",
+    "titulo": "Per 01 Alicia Tep",
+    "categoria": "Fotografía / Evidencia Visual",
+    "soporte": "PNG",
+    "ruta_github": "./inventario/otros/per-01-alicia-tep.png",
+    "ruta_ficha_pdf": "",
+    "miniatura": "./inventario/otros/per-01-alicia-tep.png",
+    "logo_institucional": "./inventario/logos/logo_colazc.png",
+    "fecha_emision": "Por verificar",
+    "fecha_incorporacion": "12 / 12 / 2026",
+    "expediente_folio": "Por verificar",
+    "jurisdiccion": "Sierra Alta de Hidalgo",
+    "instancia_emisora": "Colectivo Azcapaltin",
+    "autoria_doctrinal": "Colectivo Azcapaltin / Lugar de Hormigas · Línea conceptual y autoría de Mauro Brian Ulisses Corona Márquez",
+    "resumen_vitrina": "Pieza incorporada al acervo de Byblos (per-01-alicia-tep.png) pendiente de curaduría detallada.",
+    "contexto": "Registro generado automáticamente para el archivo inventario/otros/per-01-alicia-tep.png dentro del repositorio colectivoazcapaltin/expediente-sierra-alta. Completar cédula curatorial y verificar blindaje de datos personales conforme al Reglamento 04 antes de su difusión pública.",
+    "etiquetas": [
+      "Colectivo Azcapaltin",
+      "Proyecto Yolitli",
+      "Sierra Alta Hidalgo"
+    ],
+    "estatus": "Pendiente de revisión curatorial",
+    "licencia": "CC BY-NC-SA 4.0 (LFDA / INDAUTOR)"
   }
 ]
