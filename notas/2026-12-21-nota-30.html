@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>Expediente Sierra Alta — Basura en Tepehuacán de Guerrero: Brecha de RSU y Pasivos Ambientales | Nota 30</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            papel: '#F7F5F0',
+            tinta: '#141413',
+            yolitli: '#1B3B2B',
+            oro: '#9E7B2F',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light only;
+      supported-color-schemes: light;
+      --bg-papel: #F7F5F0;
+      --ink-tinta: #141413;
+      --accent-yolitli: #1B3B2B;
+      --accent-oro: #9E7B2F;
+    }
+    html, body {
+      background-color: #F7F5F0 !important;
+      color: #141413 !important;
+      font-family: 'Merriweather', Georgia, serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body, main, section, header, footer, div, table, thead, tbody, tr, th, td, blockquote, ul, ol {
+        background-color: #F7F5F0 !important;
+        color: #141413 !important;
+      }
+      thead tr, th.bg-yolitli {
+        background-color: #1B3B2B !important;
+        color: #F7F5F0 !important;
+      }
+    }
+    h1, h2, h3, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .double-rule-bottom {
+      border-bottom: 3px double #141413;
+    }
+    .ruta-link {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body class="bg-papel text-tinta antialiased selection:bg-yolitli selection:text-papel">
+
+  <!-- BARRA SUPERIOR -->
+  <div class="w-full bg-papel border-b border-tinta">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <a href="../index.html" class="flex items-center gap-2.5 font-mono-code text-xs font-bold text-tinta hover:text-yolitli transition">
+        <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" class="w-7 h-7 object-contain bg-white border border-tinta p-0.5 shrink-0" onerror="this.style.display='none'" />
+        <span>&larr; VOLVER A PORTADA</span>
+      </a>
+      <div class="flex flex-wrap items-center gap-2 font-mono-code text-[10px] uppercase">
+        <span class="bg-yolitli text-papel px-2 py-0.5 font-bold">EXPEDIENTE SIERRA ALTA &bull; GESTIÓN AMBIENTAL Y RSU</span>
+        <span class="border border-oro text-oro px-2 py-0.5 font-bold">NOTA 30 &bull; 21 de diciembre de 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-8 py-8">
+
+    <!-- CINTILLO DE METADATOS -->
+    <div class="flex flex-wrap justify-between items-center text-[11px] font-mono-code uppercase tracking-wider text-zinc-700 border-b border-tinta pb-2 mb-5 gap-2">
+      <span>EXPEDIENTE SIERRA ALTA &bull; TEPEHUACÁN DE GUERRERO, HGO. (COLECTIVO AZCAPALTIN / PROYECTO YOLITLI)</span>
+      <span>CORTE DOCUMENTAL: 21 DE DICIEMBRE DE 2026</span>
+    </div>
+
+    <!-- ENCABEZADO DE LA NOTA -->
+    <header class="double-rule-bottom pb-6 mb-8">
+      <div class="flex flex-wrap gap-2 mb-4 font-mono-code text-[10px] uppercase font-bold">
+        <span class="bg-yolitli text-papel px-2.5 py-1">Municipio: Tepehuacán de Guerrero, Hgo.</span>
+        <span class="bg-oro text-papel px-2.5 py-1">Eje: RSU &bull; NOM-083 / NMX-AA-061</span>
+        <span class="border border-yolitli text-yolitli px-2.5 py-1">Análisis Documental &bull; Cierre de Trienio</span>
+        <span class="border border-tinta text-tinta px-2.5 py-1">Nota 30</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-tinta leading-tight mb-3">
+        Basura en Tepehuacán de Guerrero: a ocho meses del cierre, lo que está acreditado, lo que no existe y lo que nadie ha explicado
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
+        Evaluación técnico-documental para lectores, academia y estudiantes de la Sierra Alta, la Huasteca y Pachuca sobre la brecha entre la planeación de residuos sólidos urbanos (RSU), la ausencia de confinamiento regularizado y la transferencia intertemporal de riesgo ambiental.
+      </p>
+    </header>
+
+    <!-- RESUMEN EJECUTIVO / ABSTRACT -->
+    <section id="abstract" class="mb-10 bg-white border border-tinta p-5">
+      <div class="font-mono-code text-[11px] uppercase font-bold text-oro mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-book-open"></i> Planteamiento Metodológico
+      </div>
+      <p class="text-sm leading-relaxed mb-3">
+        A ocho meses de que concluya la administración municipal de Tepehuacán de Guerrero, Hidalgo, la ciudadanía sigue sin una respuesta clara sobre dónde termina la basura que produce y qué pasivos ambientales dejará el actual trienio. En el cuaderno documental disponible no hay un expediente cerrado de disposición final ni un inventario consolidado de daños heredados; lo que sí hay es una brecha verificable entre el discurso de planeación, los trámites de muestreo y la ausencia de confinamiento regularizado.
+      </p>
+      <p class="text-xs font-mono-code text-zinc-600">
+        <strong>Palabras clave:</strong> Residuos Sólidos Urbanos (RSU) &bull; NOM-083-SEMARNAT-2003 &bull; NMX-AA-061-1985 &bull; Pasivos Ambientales &bull; Sesgo Territorial &bull; Sierra Alta de Hidalgo.
+      </p>
+    </section>
+
+    <!-- SECCIÓN 1: LO QUE SÍ ES -->
+    <section id="seccion-1" class="mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
+          1. Lo que SÍ es (evidencia acreditada en el cuaderno)
+        </h2>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 01</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="bg-white border border-tinta p-4">
+          <div class="font-mono-code text-[10px] uppercase font-bold text-yolitli mb-1">1.1 Incumplimiento Estructural</div>
+          <h3 class="font-editorial text-base font-bold text-tinta mb-2">Sin confinamiento regularizado bajo NOM-083</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-zinc-800">
+            Las constancias de Transparencia asentadas en el cuaderno señalan que, por las características específicas de la <strong>NOM-083-SEMARNAT-2003</strong>, en el municipio no se gestionaron ni regularizaron espacios dedicados al confinamiento de residuos sólidos urbanos (RSU).
+          </p>
+        </article>
+
+        <article class="bg-white border border-tinta p-4">
+          <div class="font-mono-code text-[10px] uppercase font-bold text-yolitli mb-1">1.2 Ausencia de Línea Base</div>
+          <h3 class="font-editorial text-base font-bold text-tinta mb-2">Expediente de pasivos ambientales en blanco</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-zinc-800">
+            El inventario de tiraderos a cielo abierto, tiraderos clandestinos o pasivos ambientales no registra precedentes de administraciones anteriores y figura en integración, sin información relevante acreditada en el acervo.
+          </p>
+        </article>
+
+        <article class="bg-white border border-tinta p-4">
+          <div class="font-mono-code text-[10px] uppercase font-bold text-yolitli mb-1">1.3 Alcance del Muestreo</div>
+          <h3 class="font-editorial text-base font-bold text-tinta mb-2">Anuencia estatal y acotamiento territorial</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-zinc-800">
+            El cuaderno registra la anuencia vinculada al oficio <strong>SEMARNATH/DGCC/DMIR/02123/2026</strong> (27 de julio de 2026) para modificar el estudio de composición porcentual bajo la <strong>NMX-AA-061-1985</strong> —insumo para el EGCR y el PMPGIRSU—, junto con la solicitud <strong>MTG/DEM/2026/00280</strong> para restringir el muestreo a la cabecera municipal.
+          </p>
+        </article>
+
+        <article class="bg-white border border-tinta p-4">
+          <div class="font-mono-code text-[10px] uppercase font-bold text-yolitli mb-1">1.4 Inconsistencia Interna</div>
+          <h3 class="font-editorial text-base font-bold text-tinta mb-2">Contradicción discursiva en el repositorio</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-zinc-800">
+            Mientras unos registros hablan de un &ldquo;relleno sanitario&rdquo; con manejo mensual que busca elevarse a semanal para evitar multas, otros asientan de forma expresa la falta de confinamiento regularizado.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-4 bg-white border border-tinta p-4">
+        <div class="font-mono-code text-[10px] uppercase font-bold text-yolitli mb-1">1.5 Transparencia y Participación</div>
+        <p class="text-xs sm:text-sm leading-relaxed text-zinc-800">
+          <strong>Denuncias bajo reserva y brecha de archivo:</strong> Ecología Municipal reporta trámites de denuncia popular bajo los <strong>artículos 189–191 de la LGEEPA</strong> con carácter anónimo a petición de parte, y la auditoría documental del cuaderno advierte faltantes o cargas incompletas de instrumentos clave frente al indexador.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: LO QUE NO ES -->
+    <section id="seccion-2" class="mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
+          2. Lo que NO es (delimitación para blindaje académico y editorial)
+        </h2>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 02</span>
+      </div>
+
+      <p class="text-sm leading-relaxed mb-4">
+        Para evitar lecturas militantes sin sustento o descalificaciones por imprecisión técnica, esta nota delimita tres fronteras metodológicas:
+      </p>
+
+      <ul class="list-disc pl-6 space-y-2.5 text-sm leading-relaxed bg-white border border-tinta p-5">
+        <li>
+          <strong>No es &ldquo;prueba definitiva de un delito penal&rdquo; por sí sola:</strong> Que no exista un confinamiento regularizado o que el expediente carezca de antecedentes previos acredita un riesgo normativo y un vacío de gestión, no una sentencia ni una responsabilidad penal individual ya fincada.
+        </li>
+        <li>
+          <strong>No es &ldquo;cancelación total de la planeación ambiental&rdquo;:</strong> La anuencia estatal para ajustar el estudio de composición conforme a la NMX-AA-061-1985 existe como acto administrativo mencionado en el cuaderno; el cuestionamiento técnico recae en su alcance territorial y en la falta de cierre del pasivo.
+        </li>
+        <li>
+          <strong>No es &ldquo;expediente completo auditado al 100%&rdquo;:</strong> Varios insumos del cuaderno son extractos, índices de carpetas, referencias cruzadas o chats previos; afirmar lo contrario debilitaría la credibilidad de la investigación.
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECCIÓN 3: DIAGRAMA Y MATRIZ DE RIESGO -->
+    <section id="seccion-3" class="mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
+          3. Por qué la gravedad es real a ocho meses del final: transferencia de riesgo
+        </h2>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 03</span>
+      </div>
+
+      <div class="bg-white border border-tinta p-4 overflow-x-auto mb-5">
+        <div class="font-mono-code text-[11px] uppercase font-bold text-yolitli mb-2">
+          Modelo Conceptual: Brecha de Gestión y Riesgo Heredado
+        </div>
+        <div class="mermaid flex justify-center">
+flowchart LR
+    A["Disposición sin<br/>NOM-083 regularizada"] --> D["Pasivo ambiental<br/>sin línea base"]
+    B["Muestreo acotado<br/>a cabecera municipal"] --> C["Sesgo en diseño de<br/>EGCR y PMPGIRSU"]
+    C --> D
+    D --> E["Transferencia de riesgo<br/>al próximo trienio (2027)"]
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-tinta bg-white">
+        <table class="w-full min-w-[680px] text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-yolitli text-papel font-mono-code text-[11px] uppercase">
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Dimensión</th>
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Qué ocurre hoy según el cuaderno</th>
+              <th class="py-2.5 px-3 border-b border-tinta bg-yolitli text-papel">Riesgo para el cierre de gestión</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-300 bg-white">
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">Disposición final</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Discrepancia entre mención de relleno y ausencia de confinamiento regularizado (NOM-083).</td>
+              <td class="py-2.5 px-3 align-top">Sanciones, observaciones o litigios ambientales sin respaldo documental sólido.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">Diagnóstico (EGCR / PMPGIRSU)</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Anuencia estatal para modificar muestreo (<span class="font-mono-code text-[11px]">SEMARNATH/DGCC/DMIR/02123/2026</span>) y solicitud para acotarlo a la cabecera (<span class="font-mono-code text-[11px]">MTG/DEM/2026/00280</span>).</td>
+              <td class="py-2.5 px-3 align-top">Sesgo territorial: políticas diseñadas sin capturar la realidad de comunidades con distintos niveles de marginación.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">Memoria y territorio</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Carpeta de pasivos sin antecedentes; Atlas de Riesgos con alertas geológicas/hidrometeorológicas.</td>
+              <td class="py-2.5 px-3 align-top">Heredar un problema sin línea base dificulta exigir cuentas a administraciones pasadas o futuras.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: HOJA DE RUTA DE INVESTIGACIÓN -->
+    <section id="seccion-4" class="mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
+          4. Lo que falta para blindar la investigación antes del cierre editorial
+        </h2>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 04</span>
+      </div>
+
+      <ol class="list-decimal pl-6 space-y-2.5 text-sm leading-relaxed bg-white border border-tinta p-5">
+        <li>
+          <strong>Oficios íntegros:</strong> Cotejar el texto completo de <span class="font-mono-code text-xs">SEMARNATH/DGCC/DMIR/02123/2026</span> y <span class="font-mono-code text-xs">MTG/DEM/2026/00280</span> (fechas, firmantes, anexos técnicos y condiciones exactas de la anuencia).
+        </li>
+        <li>
+          <strong>Estatus externo:</strong> Confirmar si existen procedimientos, inspecciones o denuncias activas ante PROFEPA o SEMARNATH.
+        </li>
+        <li>
+          <strong>Cruce geográfico:</strong> Superponer los puntos de recolección y disposición señalados en el municipio con <span class="font-mono-code text-xs">ATLAS DE RIESGO TEPEHUACÁN DE GUERRERO.pdf</span>.
+        </li>
+        <li>
+          <strong>Derecho de réplica documentado:</strong> Pedir postura por escrito sobre qué sitio opera hoy, con qué permisos y qué porcentaje de localidades quedará fuera del muestreo.
+        </li>
+      </ol>
+
+      <blockquote class="mt-5 border-l-4 border-oro bg-white border border-tinta p-4 text-xs leading-relaxed text-zinc-700">
+        <span class="font-mono-code font-bold uppercase text-oro block mb-1">
+          <i class="fa-solid fa-circle-info mr-1"></i> Nota de trazabilidad
+        </span>
+        Este análisis se apoya exclusivamente en los extractos y referencias del cuaderno del Colectivo Azcapaltin. Los documentos no anexos en texto íntegro requieren cotejo directo antes de cualquier conclusión definitiva o cierre editorial.
+      </blockquote>
+    </section>
+
+    <!-- PIE EDITORIAL -->
+    <footer class="border-t-2 border-tinta pt-4 text-xs font-mono-code text-zinc-700 flex flex-wrap justify-between gap-2">
+      <span>EXPEDIENTE SIERRA ALTA &bull; TEPEHUACÁN DE GUERRERO, HGO. &bull; COLECTIVO AZCAPALTIN / PROYECTO YOLITLI</span>
+      <span>NOTA 30 &bull; ARCHIVO: 2026-12-21-nota-30.html</span>
+    </footer>
+  </main>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        background: '#FFFFFF',
+        primaryColor: '#F7F5F0',
+        primaryTextColor: '#141413',
+        primaryBorderColor: '#141413',
+        lineColor: '#1B3B2B',
+        secondaryColor: '#9E7B2F',
+        tertiaryColor: '#F7F5F0',
+        fontFamily: 'JetBrains Mono, monospace',
+      },
+    });
+  </script>
+</body>
+</html>
