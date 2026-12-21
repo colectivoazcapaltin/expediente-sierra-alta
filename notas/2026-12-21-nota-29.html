@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>Expediente Sierra Alta — El archivo que no existe y la fecha que no cuadra | Nota 29</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            papel: '#F7F5F0',
+            tinta: '#141413',
+            yolitli: '#1B3B2B',
+            oro: '#9E7B2F',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light only;
+      supported-color-schemes: light;
+      --bg-papel: #F7F5F0;
+      --ink-tinta: #141413;
+      --accent-yolitli: #1B3B2B;
+      --accent-oro: #9E7B2F;
+    }
+    html, body {
+      background-color: #F7F5F0 !important;
+      color: #141413 !important;
+      font-family: 'Merriweather', Georgia, serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body, main, section, header, footer, div, table, thead, tbody, tr, th, td, blockquote, ul, ol {
+        background-color: #F7F5F0 !important;
+        color: #141413 !important;
+      }
+      thead tr, th.bg-yolitli {
+        background-color: #1B3B2B !important;
+        color: #F7F5F0 !important;
+      }
+    }
+    h1, h2, h3, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .double-rule-bottom {
+      border-bottom: 3px double #141413;
+    }
+    .ruta-link {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body class="bg-papel text-tinta antialiased selection:bg-yolitli selection:text-papel">
+
+  <!-- BARRA SUPERIOR -->
+  <div class="w-full bg-papel border-b border-tinta">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <a href="../index.html" class="flex items-center gap-2.5 font-mono-code text-xs font-bold text-tinta hover:text-yolitli transition">
+        <img src="../inventario/logos/logo_colazc.png" alt="Logo Colectivo Azcapaltin" class="w-7 h-7 object-contain bg-white border border-tinta p-0.5 shrink-0" onerror="this.style.display='none'" />
+        <span>&larr; VOLVER A PORTADA</span>
+      </a>
+      <div class="flex flex-wrap items-center gap-2 font-mono-code text-[10px] uppercase">
+        <span class="bg-yolitli text-papel px-2 py-0.5 font-bold">EXPEDIENTE SIERRA ALTA &bull; TRANSPARENCIA Y CONSULTA</span>
+        <span class="border border-oro text-oro px-2 py-0.5 font-bold">NOTA 29 &bull; 21 de diciembre de 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-8 py-8">
+
+    <!-- CINTILLO DE METADATOS -->
+    <div class="flex flex-wrap justify-between items-center text-[11px] font-mono-code uppercase tracking-wider text-zinc-700 border-b border-tinta pb-2 mb-5 gap-2">
+      <span>EXPEDIENTE SIERRA ALTA &bull; HIDALGO / HUEJUTLA DE REYES (COLECTIVO AZCAPALTIN / PROYECTO YOLITLI)</span>
+      <span>CORTE DOCUMENTAL: 21 DE DICIEMBRE DE 2026</span>
+    </div>
+
+    <!-- ENCABEZADO DE LA NOTA -->
+    <header class="double-rule-bottom pb-6 mb-8">
+      <div class="flex flex-wrap gap-2 mb-4 font-mono-code text-[10px] uppercase font-bold">
+        <span class="bg-yolitli text-papel px-2.5 py-1">Oficio: LXVI/CPIA/103/2026</span>
+        <span class="bg-oro text-papel px-2.5 py-1">Folio: 400030200146926</span>
+        <span class="border border-yolitli text-yolitli px-2.5 py-1">Cámara de Diputados &bull; LXVI Legislatura</span>
+        <span class="border border-tinta text-tinta px-2.5 py-1">Nota 29</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-tinta leading-tight mb-3">
+        El archivo que no existe y la fecha que no cuadra
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
+        Análisis documental del oficio <strong>LXVI/CPIA/103/2026</strong>, con el que la Comisión de Pueblos Indígenas y Afromexicanos responde sobre la consulta previa en Hidalgo, la asamblea del 27 de septiembre de 2026 en Huejutla de Reyes y el expediente <strong>CNDH/4/2026/2820/R</strong>.
+      </p>
+    </header>
+
+    <!-- SECCIÓN 1: CRÓNICA / LECTURA CRUDA -->
+    <section id="seccion-1" class="mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
+          1. La puerta cerrada con llave por dentro
+        </h2>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 01</span>
+      </div>
+
+      <div class="space-y-4 text-sm leading-relaxed bg-white border border-tinta p-5">
+        <p>
+          Hay silencios administrativos que parecen descuido y otros que se sienten como intemperie. El oficio <strong>LXVI/CPIA/103/2026</strong>, firmado por Víctor Manuel Ángeles García como enlace de transparencia de la Comisión de Pueblos Indígenas y Afromexicanos de la Cámara de Diputados en respuesta al folio <strong>400030200146926</strong>, es el retrato exacto de una puerta cerrada con llave por dentro.
+        </p>
+        <p>
+          Lo primero que estalla no es solo lo que niegan, sino el tiempo roto del documento: el oficio ostenta fecha del <strong>11 de mayo de 2026</strong>, pero contesta un requerimiento sobre lo ocurrido entre el <strong>29 de junio y el 1 de diciembre de 2026</strong> —incluyendo la asamblea del <strong>27 de septiembre de 2026</strong> en Huejutla de Reyes y el expediente <strong>CNDH/4/2026/2820/R</strong> (<strong>Oficio V4/058032</strong>)— y lleva sello de recepción de la Unidad de Transparencia del <strong>16 de diciembre de 2026</strong> (17:40 h). O el papel viajó al futuro, o la máquina de formatos escupe respuestas antes de mirar qué se pregunta.
+        </p>
+        <p>
+          Debajo de esa falla de origen está el fondo más amargo: <strong>cero rastro</strong>. No hay iniciativas ni minutas sobre la Ley General de Derechos de los Pueblos Indígenas y Afromexicanos vinculadas a Hidalgo; no hay anexos, memorias, constancias de consulta previa, acuerdos de turno, actas, órdenes del día, correspondencia ciudadana ni registro de reuniones o audiencias por lo ocurrido en Huejutla. Ni siquiera un inventario mínimo que diga qué sí existe en esa comisión.
+        </p>
+        <p>
+          Cuando el Estado no quiere responder, reparte culpas y cita leyes. Aquí la comisión empuja la carga técnica hacia el Instituto Nacional de los Pueblos Indígenas (INPI) bajo el artículo 4 de su ley, invoca el artículo 131 de la LGTAIP para delimitar su alcance y termina apoyándose en el segundo párrafo del artículo 141: la admisión seca de que, aun con facultades en la materia, a la fecha de atención no se han realizado las actividades requeridas. Al final, como limosna documental, deja el enlace al micrositio federal.
+        </p>
+        <p>
+          Para los pueblos y comunidades de la Sierra y la Huasteca, esto no es un &ldquo;detalle de trámite&rdquo;: es la confirmación de que la consulta previa, la memoria del conflicto y la interlocución legislativa pueden evaporarse entre un oficio mal fechado y un archivo en blanco.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: FICHA TÉCNICA Y DOCUMENTO -->
+    <section id="seccion-2" class="mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
+          2. Ficha Técnica y Expediente de Respaldo
+        </h2>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 02</span>
+      </div>
+
+      <div class="overflow-x-auto border border-tinta bg-white">
+        <table class="w-full min-w-[640px] text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-yolitli text-papel font-mono-code text-[11px] uppercase">
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Campo</th>
+              <th class="py-2.5 px-3 border-b border-tinta bg-yolitli text-papel">Dato Verificado en el Oficio</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-300 bg-white">
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold w-56">Oficio / Respuesta</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">LXVI/CPIA/103/2026 (4 págs.)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Folio de solicitud</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">400030200146926</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Expediente CNDH citado</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs">CNDH/4/2026/2820/R (Oficio V4/058032)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Emisor / Firmante</td>
+              <td class="py-2.5 px-3">Víctor Manuel Ángeles García — Enlace de Transparencia, Comisión de Pueblos Indígenas y Afromexicanos (Cámara de Diputados)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Destinataria</td>
+              <td class="py-2.5 px-3">Dra. Ileana Hidalgo Rioja — Titular de la Unidad de Transparencia</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Anacronismo de fechas</td>
+              <td class="py-2.5 px-3">Fechado: <strong>11 de mayo de 2026</strong> &bull; Periodo consultado: <strong>29 jun – 1 dic 2026</strong> &bull; Sello de recibido: <strong>16 dic 2026 (17:40 h)</strong></td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Documento PDF en repositorio</td>
+              <td class="py-2.5 px-3 font-mono-code text-xs ruta-link">
+                <a href="../inventario/PDF_consult/RS-1469.pdf" class="text-yolitli underline">../inventario/PDF_consult/RS-1469.pdf</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold">Micrositio citado en el oficio</td>
+              <td class="py-2.5 px-3 font-mono-code text-[11px] ruta-link">
+                <a href="https://web.diputados.gob.mx/inicio/comision/b13d305c-b35d-4d5f-b77f-799ed689973f" target="_blank" rel="noopener noreferrer" class="text-yolitli underline">web.diputados.gob.mx — Comisión de Pueblos Indígenas y Afromexicanos</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: LÍNEA DE TIEMPO ROTA -->
+    <section id="seccion-3" class="mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
+          3. El Tiempo Roto del Documento
+        </h2>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 03</span>
+      </div>
+
+      <div class="bg-white border border-tinta p-4 overflow-x-auto">
+        <div class="mermaid flex justify-center">
+flowchart LR
+    A["11 may 2026<br/>Fecha impresa<br/>en el oficio"] --> B["29 jun – 1 dic 2026<br/>Periodo real<br/>de la solicitud"]
+    B --> C["27 sep 2026<br/>Asamblea en<br/>Huejutla de Reyes"]
+    C --> D["16 dic 2026 (17:40)<br/>Sello de recibido<br/>Unidad de Transparencia"]
+        </div>
+      </div>
+
+      <blockquote class="mt-4 border-l-4 border-oro bg-white border border-tinta p-4 text-xs sm:text-sm leading-relaxed">
+        <span class="font-mono-code font-bold uppercase text-oro block mb-1">
+          <i class="fa-solid fa-triangle-exclamation mr-1"></i> Observación de integridad documental
+        </span>
+        Un oficio de respuesta oficial fechado 49 días antes de que inicie el periodo solicitado y más de siete meses antes del sello de recepción compromete su certeza jurídica y obliga a solicitar fe de erratas o aclaración formal dentro de la cadena de impugnación.
+      </blockquote>
+    </section>
+
+    <!-- SECCIÓN 4: LO SOLICITADO VS LO RESPONDIDO -->
+    <section id="seccion-4" class="mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-yolitli pb-2 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-yolitli">
+          4. Qué se pidió frente a qué entregó la Comisión
+        </h2>
+        <span class="font-mono-code text-xs text-oro font-bold shrink-0">SECCIÓN 04</span>
+      </div>
+
+      <div class="overflow-x-auto border border-tinta bg-white">
+        <table class="w-full min-w-[680px] text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-yolitli text-papel font-mono-code text-[11px] uppercase">
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Punto Solicitado</th>
+              <th class="py-2.5 px-3 border-b border-r border-tinta bg-yolitli text-papel">Respuesta Oficial</th>
+              <th class="py-2.5 px-3 border-b border-tinta bg-yolitli text-papel">Fundamento Invocado</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-300 bg-white">
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">1. Iniciativas, minutas, anexos, memorias y constancias de consulta previa en Hidalgo y Huejutla (27/09/2026).</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Inexistencia total en archivos físicos y digitales; deriva la responsabilidad técnica de la asamblea al INPI.</td>
+              <td class="py-2.5 px-3 align-top">Art. 4 Ley del INPI; Art. 131 y Art. 141 (2° párrafo) LGTAIP.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">2. Acuerdos de turno, actas, órdenes del día y escritos vinculados al expediente CNDH/4/2026/2820/R (Oficio V4/058032).</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">Sin registro documental, sin inventario, sin clasificación y sin constancias de reuniones o audiencias.</td>
+              <td class="py-2.5 px-3 align-top">Art. 39 Ley Orgánica del Congreso; Art. 131 y Art. 141 LGTAIP.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 border-r border-zinc-300 font-semibold align-top">3. Registros de correspondencia o recepción de escritos ciudadanos sobre la consulta previa en Hidalgo.</td>
+              <td class="py-2.5 px-3 border-r border-zinc-300 align-top">No se localizó ningún registro de entrega o recepción en el periodo del 29 de junio al 1 de diciembre de 2026.</td>
+              <td class="py-2.5 px-3 align-top">Remisión genérica al micrositio federal de la Comisión.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PIE EDITORIAL -->
+    <footer class="border-t-2 border-tinta pt-4 text-xs font-mono-code text-zinc-700 flex flex-wrap justify-between gap-2">
+      <span>EXPEDIENTE SIERRA ALTA &bull; COLECTIVO AZCAPALTIN / PROYECTO YOLITLI</span>
+      <span>NOTA 29 &bull; ARCHIVO: 2026-12-21-nota-29.html</span>
+    </footer>
+  </main>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        background: '#FFFFFF',
+        primaryColor: '#F7F5F0',
+        primaryTextColor: '#141413',
+        primaryBorderColor: '#141413',
+        lineColor: '#1B3B2B',
+        secondaryColor: '#9E7B2F',
+        tertiaryColor: '#F7F5F0',
+        fontFamily: 'JetBrains Mono, monospace',
+      },
+    });
+  </script>
+</body>
+</html>
